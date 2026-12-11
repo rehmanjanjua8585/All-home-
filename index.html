@@ -225,4 +225,69 @@ body{font-family:'Noto Nastaliq Urdu',system-ui,sans-serif;background:#08080a;co
   const st={mode:"srv",cat:"all",sel:new Set(["elec"]),rp:"ro"};
   const $=id=>document.getElementById(id);
 
-  function toast
+  function toast(m,err){const t=$('toast');t.textContent=m;t.className="rounded-xl px-4 py-3 text-sm font-semibold border "+(err?"bg-red-950/70 border-red-600 text-red-200":"bg-green-950/70 border-green-600 text-green-200");t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200);}
+  function copyVal(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>toast("کاپی ہو گیا!",0)).catch(()=>fb(v));else fb(v);}
+  function fb(v){const a=document.createElement('textarea');a.value=v;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast("کاپی ہو گیا!",0);}catch(e){}document.body.removeChild(a);}
+
+  function buildMsg(){
+    const n=$('cName').value.trim()||"---",p=$('cPhone').value.trim()||"---",a=$('cAddr').value.trim()||"---",t=$('vTime').value,nt=$('cNotes').value.trim();
+    if(st.mode==='srv'){
+      const s=CFG.srvs.filter(x=>st.sel.has(x.id)).map(x=>x.n).join('، ')||"منتخب نہیں";
+      return `السلام علیکم! آل ہوم کسٹمر سروسز\n• سروس: ${s}\n• نام: ${n}\n• فون: ${p}\n• پتہ: ${a}\n• وقت: ${t}`+(nt?`\n• تفصیل: ${nt}`:'');
+    }
+    const po=REP.find(x=>x.id===st.rp)||REP[0];
+    return `السلام علیکم! آل ہوم رئیل اسٹیٹ\n• مقصد: ${po.n}\n• قسم: ${$('reType').value}\n• رقبہ: ${$('reSize').value.trim()||"---"}\n• بجٹ: ${$('reBudget').value.trim()||"---"}\n• نام: ${n}\n• فون: ${p}\n• پتہ: ${a}`+(nt?`\n• تفصیل: ${nt}`:'');
+  }
+  function upPrev(){const m=buildMsg();$('msgPrev').textContent=m;const u="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(m);$('waLink').href=u;return u;}
+
+  function renderCats(){
+    const el=$('catPills');el.innerHTML='';
+    CATS.forEach(c=>{const b=document.createElement('button');b.type='button';const on=st.cat===c.id;b.className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border "+(on?"bg-red-600 border-red-600 text-white":"bg-neutral-900 border-neutral-800 text-neutral-300");b.textContent=c.n;b.onclick=()=>{st.cat=c.id;renderCats();renderSrvs();};el.appendChild(b);});
+  }
+  function renderSrvs(){
+    const g=$('srvGrid');g.innerHTML='';
+    (st.cat==='all'?CFG.srvs:CFG.srvs.filter(s=>s.c===st.cat)).forEach(s=>{
+      const on=st.sel.has(s.id),b=document.createElement('button');b.type='button';
+      b.className="text-start rounded-2xl p-4 border border-neutral-800 bg-neutral-950 flex items-start gap-3 "+(on?"card-sel":"");
+      b.innerHTML=`<span class="text-2xl shrink-0">${s.i}</span><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold text-white">${s.n}</h4><span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold shrink-0 ${on?"bg-red-600 border-red-600 text-white":"border-neutral-600 text-transparent"}">✓</span></div><p class="text-xs text-neutral-400 mt-1">${s.d}</p></div>`;
+      b.onclick=()=>{st.sel.has(s.id)?st.sel.delete(s.id):st.sel.add(s.id);renderSrvs();$('cntBadge').textContent=st.sel.size+" منتخب";upPrev();};
+      g.appendChild(b);
+    });
+  }
+  function renderRe(){
+    const el=$('rePurp');el.innerHTML='';
+    REP.forEach(p=>{const b=document.createElement('button');b.type='button';const on=st.rp===p.id;b.className="py-2.5 px-3 rounded-xl text-xs font-bold border text-center "+(on?"bg-red-600/20 border-red-600 text-white":"bg-black border-neutral-800 text-neutral-300");b.textContent=p.n;b.onclick=()=>{st.rp=p.id;renderRe();upPrev();};el.appendChild(b);});
+  }
+  function syncMode(){
+    const s=st.mode==='srv';
+    $('srvSec').classList.toggle('hidden',!s);$('reSec').classList.toggle('hidden',s);
+    $('mSrv').className="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold "+(s?"bg-red-600 text-white":"text-neutral-300");
+    $('mRe').className="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold "+(!s?"bg-red-600 text-white":"text-neutral-300");
+    upPrev();
+  }
+  function refresh(){$('epNum').textContent=CFG.ep;$('jcNum').textContent=CFG.jc;$('cntBadge').textContent=st.sel.size+" منتخب";renderCats();renderSrvs();renderRe();upPrev();}
+
+  $('mSrv').onclick=()=>{st.mode='srv';syncMode();};
+  $('mRe').onclick=()=>{st.mode='re';syncMode();};
+  ['cName','cPhone','vTime','cAddr','cNotes','reType','reSize','reBudget'].forEach(id=>{$(id).oninput=upPrev;$(id).onchange=upPrev;});
+  $('cpMsg').onclick=()=>copyVal(buildMsg());
+  $('cpEp').onclick=()=>copyVal(CFG.ep);
+  $('cpJc').onclick=()=>copyVal(CFG.jc);
+  $('bookForm').onsubmit=e=>{
+    e.preventDefault();
+    if(st.mode==='srv'&&!st.sel.size)return toast("کم از کم ایک سروس منتخب کریں۔",1);
+    if(!$('cName').value.trim()||!$('cPhone').value.trim()||!$('cAddr').value.trim())return toast("نام، فون نمبر اور پتہ لازمی درج کریں۔",1);
+    const u=upPrev();$('waRes').classList.remove('hidden');window.open(u,'_blank','noopener,noreferrer');
+  };
+  $('navSrv').onclick=()=>(st.mode==='srv'?$('srvSec'):$('reSec')).scrollIntoView({behavior:'smooth'});
+  $('navBook').onclick=()=>$('bookSec').scrollIntoView({behavior:'smooth'});
+  $('admBtn').onclick=()=>{$('pinIn').value='';$('pinForm').classList.remove('hidden');$('admPanel').classList.add('hidden');$('admModal').classList.remove('hidden');};
+  $('admClose').onclick=()=>$('admModal').classList.add('hidden');
+  $('pinForm').onsubmit=e=>{e.preventDefault();if($('pinIn').value.trim()===CFG.pin){$('pinForm').classList.add('hidden');$('admPanel').classList.remove('hidden');$('admEp').value=CFG.ep;$('admJc').value=CFG.jc;}else toast("غلط پن!",1);};
+  $('admSave').onclick=()=>{if($('admEp').value.trim())CFG.ep=$('admEp').value.trim();if($('admJc').value.trim())CFG.jc=$('admJc').value.trim();try{localStorage.setItem('ah_cfg',JSON.stringify({ep:CFG.ep,jc:CFG.jc}));}catch(e){}$('admModal').classList.add('hidden');refresh();toast("سیٹنگز محفوظ ہو گئیں!",0);};
+  $('admRst').onclick=()=>{try{localStorage.removeItem('ah_cfg');}catch(e){}CFG.ep="0333-8744688";CFG.jc="0321-6132488";$('admEp').value=CFG.ep;$('admJc').value=CFG.jc;refresh();};
+  syncMode();refresh();
+})();
+</script>
+</body>
+</html>
