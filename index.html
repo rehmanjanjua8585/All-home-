@@ -1,1 +1,477 @@
 
+```html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Home Customer Services — Booking App</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+      background-color: #08080a;
+      color: #ffffff;
+    }
+    .urdu-font {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+      line-height: 2;
+    }
+    .card-selected {
+      border-color: #D90000 !important;
+      background-color: rgba(217, 0, 0, 0.14) !important;
+      box-shadow: 0 0 0 1px #D90000, 0 8px 20px rgba(217, 0, 0, 0.25);
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur border-b border-red-700/60">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="data:image/jpeg;base64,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" alt="All Home Customer Services Logo" class="h-12 w-auto rounded-lg object-contain bg-black border border-neutral-800">
+        <div class="truncate">
+          <h1 class="text-sm font-extrabold tracking-wide text-white truncate">ALL HOME</h1>
+          <p class="text-[11px] font-semibold text-red-500 tracking-wider uppercase truncate">Customer Services</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-neutral-900 border border-neutral-700 hover:border-red-600 text-neutral-200 transition">
+          English
+        </button>
+        <a href="tel:+923216132488" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition">
+          <span data-i18n="callBtn">کال کریں</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-950 via-black to-red-950/40 border border-red-700/50 p-5 shadow-xl">
+      <div class="flex flex-col items-center text-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="All Home Logo" class="h-24 w-auto object-contain rounded-xl">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="heroTitle">گھر کی تمام سروسز اب ایک کلک پر</h2>
+        <p class="text-sm text-neutral-300 max-w-md" data-i18n="heroSub">اپنی مطلوبہ سروس منتخب کریں، تفصیلات درج کریں اور سیدھا واٹس ایپ پر فوری بکنگ کروائیں۔</p>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-700 text-neutral-200" data-i18n="badgeFast">تيز اور قابلِ اعتماد</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-700 text-neutral-200" data-i18n="badgeDirect">براہِ راست واٹس ایپ بکنگ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast / Notification Banner -->
+    <div id="toastBox" class="hidden rounded-xl px-4 py-3 text-sm font-semibold border transition-all" role="alert"></div>
+
+    <!-- Services Selection Section -->
+    <section id="servicesSection" class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span class="w-1.5 h-6 bg-red-600 rounded-full inline-block"></span>
+          <span data-i18n="selectServiceTitle">1. سروس منتخب کریں</span>
+        </h3>
+        <span id="selectedCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-red-600/20 text-red-400 border border-red-600/40">0 منتخب</span>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1"></div>
+
+      <!-- Service Cards Grid -->
+      <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="bookingSection" class="rounded-2xl bg-neutral-950 border border-neutral-800 p-5 space-y-4 shadow-lg">
+      <h3 class="text-lg font-bold text-white flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-red-600 rounded-full inline-block"></span>
+        <span data-i18n="bookingTitle">2. بکنگ کی تفصیلات درج کریں</span>
+      </h3>
+
+      <form id="bookingForm" class="space-y-4" novalidate>
+        <div>
+          <label for="customerName" class="block text-xs font-bold text-neutral-300 mb-1.5" data-i18n="lblName">آپ کا نام *</label>
+          <input id="customerName" type="text" required placeholder="مثال: محمد علی" class="w-full rounded-xl bg-black border border-neutral-700 focus:border-red-600 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="customerPhone" class="block text-xs font-bold text-neutral-300 mb-1.5" data-i18n="lblPhone">موبائل / واٹس ایپ نمبر *</label>
+            <input id="customerPhone" type="tel" required placeholder="0300-1234567" dir="ltr" class="w-full rounded-xl bg-black border border-neutral-700 focus:border-red-600 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 text-left">
+          </div>
+          <div>
+            <label for="visitTime" class="block text-xs font-bold text-neutral-300 mb-1.5" data-i18n="lblTime">مناسب وقت</label>
+            <select id="visitTime" class="w-full rounded-xl bg-black border border-neutral-700 focus:border-red-600 focus:outline-none px-3.5 py-2.5 text-sm text-white">
+              <option value="فوری / جلد از جلد (ASAP)" data-i18n-opt="timeAsap">فوری / جلد از جلد (ASAP)</option>
+              <option value="صبح (9 AM - 12 PM)" data-i18n-opt="timeMorning">صبح (9 AM - 12 PM)</option>
+              <option value="دوپہر (12 PM - 4 PM)" data-i18n-opt="timeAfternoon">دوپہر (12 PM - 4 PM)</option>
+              <option value="شام (4 PM - 8 PM)" data-i18n-opt="timeEvening">شام (4 PM - 8 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="customerAddress" class="block text-xs font-bold text-neutral-300 mb-1.5" data-i18n="lblAddress">مکمل پتہ / علاقہ *</label>
+          <input id="customerAddress" type="text" required placeholder="مکان نمبر، گلی، محلہ / سوسائٹی، شہر" class="w-full rounded-xl bg-black border border-neutral-700 focus:border-red-600 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
+        </div>
+
+        <div>
+          <label for="problemNotes" class="block text-xs font-bold text-neutral-300 mb-1.5" data-i18n="lblNotes">مسئلے کی تفصیل (اختیاری)</label>
+          <textarea id="problemNotes" rows="2" placeholder="مثلاً: اے سی کولنگ نہیں کر رہا، یا کمرے کی وائرنگ چیک کروانی ہے" class="w-full rounded-xl bg-black border border-neutral-700 focus:border-red-600 focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-neutral-500"></textarea>
+        </div>
+
+        <!-- Live WhatsApp Message Preview -->
+        <div class="rounded-xl bg-black border border-neutral-800 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-neutral-400" data-i18n="previewLabel">واٹس ایپ پیغام کا پری ویو:</span>
+            <button id="copyMsgBtn" type="button" class="text-xs font-bold text-red-400 hover:text-red-300 transition" data-i18n="copyBtn">کاپی کریں</button>
+          </div>
+          <pre id="msgPreview" class="text-xs text-neutral-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
+
+        <!-- Primary Submit CTA -->
+        <button id="submitWaBtn" type="submit" class="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-black font-extrabold text-base py-3.5 px-5 shadow-lg shadow-green-900/30 transition">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.25-1.672-1.25-3.188s.781-2.266 1.063-2.578c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+          </svg>
+          <span data-i18n="submitBtn">واٹس ایپ پر بکنگ بھیجیں</span>
+        </button>
+
+        <!-- Fallback Direct Link Box (shown after submit) -->
+        <div id="directLinkResult" class="hidden rounded-xl bg-green-950/40 border border-green-700/60 p-3.5 text-center space-y-2">
+          <p class="text-xs text-green-300 font-semibold" data-i18n="waOpenedNote">اگر واٹس ایپ خود بخود نہ کھلے تو نیچے دیے گئے بٹن پر کلک کریں:</p>
+          <a id="directWaAnchor" href="https://wa.me/923216132488" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg bg-[#25D366] text-black text-xs font-extrabold" data-i18n="openWaDirect">واٹس ایپ کھولیں</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Quick Direct Chat Card -->
+    <section class="rounded-2xl bg-neutral-950 border border-red-800/40 p-4 flex items-center justify-between gap-3">
+      <div>
+        <h4 class="text-sm font-bold text-white" data-i18n="quickHelpTitle">فوری معلومات چاہیے؟</h4>
+        <p class="text-xs text-neutral-400" dir="ltr">+92 321 6132488</p>
+      </div>
+      <a href="https://wa.me/923216132488?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%A2%D9%BE%20%DA%A9%DB%8C%20%DA%A9%DB%8C%D8%A7%20%DB%81%DB%8C%D9%84%D9%BE%20%DA%A9%D8%B1%20%D8%B3%DA%A9%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA%D8%9F%20%D8%A2%D9%84%20%DB%81%D9%88%D9%85%20%DA%A9%D8%B3%D9%B9%D9%85%D8%B1%20%D8%B3%D8%B1%D9%88%D8%B3%D8%B2" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 rounded-xl bg-neutral-900 border border-red-600 text-white text-xs font-bold hover:bg-red-600 transition" data-i18n="quickChatBtn">
+        براہِ راست چیٹ
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile App Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-black/95 backdrop-blur border-t border-neutral-800">
+    <div class="max-w-xl mx-auto grid grid-cols-3 text-center">
+      <button id="navServicesBtn" type="button" class="py-3 text-xs font-bold text-white hover:text-red-500 transition flex flex-col items-center gap-1">
+        <span>🛠️</span>
+        <span data-i18n="navServices">سروسز</span>
+      </button>
+      <button id="navBookingBtn" type="button" class="py-3 text-xs font-bold text-white hover:text-red-500 transition flex flex-col items-center gap-1">
+        <span>📝</span>
+        <span data-i18n="navBooking">بکنگ فارم</span>
+      </button>
+      <a href="https://wa.me/923216132488?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20%D9%85%DB%8C%DA%BA%20%D8%A2%D9%BE%20%DA%A9%DB%8C%20%DA%A9%DB%8C%D8%A7%20%DB%81%DB%8C%D9%84%D9%BE%20%DA%A9%D8%B1%20%D8%B3%DA%A9%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA%D8%9F%20%D8%A2%D9%84%20%DB%81%D9%88%D9%85%20%DA%A9%D8%B3%D9%B9%D9%85%D8%B1%20%D8%B3%D8%B1%D9%88%D8%B3%D8%B2" target="_blank" rel="noopener noreferrer" class="py-3 text-xs font-bold text-[#25D366] hover:text-green-400 transition flex flex-col items-center gap-1">
+        <span>💬</span>
+        <span data-i18n="navWa">واٹس ایپ</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const WA_NUMBER = "923216132488";
+
+      const SERVICES = [
+        { id: "elec", cat: "electrical", icon: "⚡", ur: "الیکٹریکل اور وائرنگ", en: "Electrical & Wiring", descUr: "بجلی کی خرابی، سوئچ بورڈ، UPS اور وائرنگ", descEn: "Faults, switchboards, UPS & full wiring" },
+        { id: "ac", cat: "appliances", icon: "❄️", ur: "AC سروس اور ریپیئر", en: "AC Service & Repair", descUr: "اے سی انسٹالیشن، گیس چارجنگ اور سروس", descEn: "Installation, gas refill & cooling service" },
+        { id: "plumb", cat: "plumbing", icon: "🔧", ur: "پلمبنگ اور واٹر فٹنگ", en: "Plumbing & Water Fitting", descUr: "پائپ لیکج، نلکے، ٹینکی اور موٹر ریپیئر", descEn: "Pipe leaks, taps, tank & water motor" },
+        { id: "app", cat: "appliances", icon: "🧺", ur: "ہوم اپلائنسز ریپیئر", en: "Home Appliances Repair", descUr: "فریج، واشنگ مشین اور مائیکروویو مرمت", descEn: "Fridge, washing machine & microwave" },
+        { id: "paint", cat: "maintenance", icon: "🎨", ur: "پینٹ اور ڈیکور", en: "Painting & Touch-ups", descUr: "کمرے، دیواریں اور ویدر شیٹ پینٹ", descEn: "Interior, exterior & wall touch-ups" },
+        { id: "carp", cat: "maintenance", icon: "🪚", ur: "کارپینٹر اور جنرل مرمت", en: "Carpenter & General Fix", descUr: "دروازے، لاکس، کیبنٹس اور گھریلو مرمت", descEn: "Doors, locks, cabinets & general repair" }
+      ];
+
+      const CATEGORIES = [
+        { id: "all", ur: "تمام", en: "All" },
+        { id: "electrical", ur: "الیکٹریکل", en: "Electrical" },
+        { id: "appliances", ur: "اپلائنسز / AC", en: "AC & Appliances" },
+        { id: "plumbing", ur: "پلمبنگ", en: "Plumbing" },
+        { id: "maintenance", ur: "مینٹیننس", en: "Maintenance" }
+      ];
+
+      const I18N = {
+        ur: {
+          callBtn: "کال کریں",
+          heroTitle: "گھر کی تمام سروسز اب ایک کلک پر",
+          heroSub: "اپنی مطلوبہ سروس منتخب کریں، تفصیلات درج کریں اور سیدھا واٹس ایپ پر فوری بکنگ کروائیں۔",
+          badgeFast: "تیز اور قابلِ اعتماد",
+          badgeDirect: "براہِ راست واٹس ایپ بکنگ",
+          selectServiceTitle: "1. سروس منتخب کریں",
+          bookingTitle: "2. بکنگ کی تفصیلات درج کریں",
+          lblName: "آپ کا نام *",
+          lblPhone: "موبائل / واٹس ایپ نمبر *",
+          lblTime: "مناسب وقت",
+          lblAddress: "مکمل پتہ / علاقہ *",
+          lblNotes: "مسئلے کی تفصیل (اختیاری)",
+          previewLabel: "واٹس ایپ پیغام کا پری ویو:",
+          copyBtn: "کاپی کریں",
+          submitBtn: "واٹس ایپ پر بکنگ بھیجیں",
+          waOpenedNote: "اگر واٹس ایپ خود بخود نہ کھلے تو نیچے دیے گئے بٹن پر کلک کریں:",
+          openWaDirect: "واٹس ایپ کھولیں",
+          quickHelpTitle: "فوری معلومات چاہیے؟",
+          quickChatBtn: "براہِ راست چیٹ",
+          navServices: "سروسز",
+          navBooking: "بکنگ فارم",
+          navWa: "واٹس ایپ",
+          langToggle: "English",
+          selectedSuffix: "منتخب",
+          errService: "براہِ کرم کم از کم ایک سروس منتخب کریں۔",
+          errFields: "براہِ کرم نام، فون نمبر اور پتہ لازمی درج کریں۔",
+          copiedOk: "پیغام کاپی ہو گیا ہے!"
+        },
+        en: {
+          callBtn: "Call Now",
+          heroTitle: "All Home Services in One Click",
+          heroSub: "Select your required service, enter your details, and send your booking straight to WhatsApp.",
+          badgeFast: "Fast & Reliable",
+          badgeDirect: "Direct WhatsApp Booking",
+          selectServiceTitle: "1. Select Service(s)",
+          bookingTitle: "2. Enter Booking Details",
+          lblName: "Your Name *",
+          lblPhone: "Mobile / WhatsApp Number *",
+          lblTime: "Preferred Time",
+          lblAddress: "Full Address / Area *",
+          lblNotes: "Problem Details (Optional)",
+          previewLabel: "WhatsApp Message Preview:",
+          copyBtn: "Copy Text",
+          submitBtn: "Send Booking on WhatsApp",
+          waOpenedNote: "If WhatsApp does not open automatically, tap the button below:",
+          openWaDirect: "Open WhatsApp",
+          quickHelpTitle: "Need Quick Help?",
+          quickChatBtn: "Direct Chat",
+          navServices: "Services",
+          navBooking: "Book Now",
+          navWa: "WhatsApp",
+          langToggle: "اردو",
+          selectedSuffix: "Selected",
+          errService: "Please select at least one service.",
+          errFields: "Please enter your name, phone number, and address.",
+          copiedOk: "Message copied!"
+        }
+      };
+
+      const state = {
+        lang: "ur",
+        activeCat: "all",
+        selectedIds: new Set(["elec"])
+      };
+
+      try {
+        const savedLang = localStorage.getItem("all_home_lang");
+        if (savedLang === "en" || savedLang === "ur") state.lang = savedLang;
+      } catch (e) {}
+
+      const el = {
+        langToggleBtn: document.getElementById("langToggleBtn"),
+        filterPills: document.getElementById("filterPills"),
+        servicesGrid: document.getElementById("servicesGrid"),
+        selectedCountBadge: document.getElementById("selectedCountBadge"),
+        bookingForm: document.getElementById("bookingForm"),
+        customerName: document.getElementById("customerName"),
+        customerPhone: document.getElementById("customerPhone"),
+        visitTime: document.getElementById("visitTime"),
+        customerAddress: document.getElementById("customerAddress"),
+        problemNotes: document.getElementById("problemNotes"),
+        msgPreview: document.getElementById("msgPreview"),
+        copyMsgBtn: document.getElementById("copyMsgBtn"),
+        toastBox: document.getElementById("toastBox"),
+        directLinkResult: document.getElementById("directLinkResult"),
+        directWaAnchor: document.getElementById("directWaAnchor"),
+        navServicesBtn: document.getElementById("navServicesBtn"),
+        navBookingBtn: document.getElementById("navBookingBtn"),
+        servicesSection: document.getElementById("servicesSection"),
+        bookingSection: document.getElementById("bookingSection")
+      };
+
+      function showToast(msg, isError) {
+        el.toastBox.textContent = msg;
+        el.toastBox.className = "rounded-xl px-4 py-3 text-sm font-semibold border transition-all " +
+          (isError ? "bg-red-950/70 border-red-600 text-red-200" : "bg-green-950/70 border-green-600 text-green-200");
+        el.toastBox.classList.remove("hidden");
+        setTimeout(() => { el.toastBox.classList.add("hidden"); }, 3500);
+      }
+
+      function buildBookingMessage() {
+        const selectedNames = SERVICES
+          .filter(s => state.selectedIds.has(s.id))
+          .map(s => state.lang === "ur" ? s.ur : s.en);
+        const srvText = selectedNames.length ? selectedNames.join(", ") : (state.lang === "ur" ? "منتخب نہیں" : "Not selected");
+        const name = el.customerName.value.trim() || "---";
+        const phone = el.customerPhone.value.trim() || "---";
+        const addr = el.customerAddress.value.trim() || "---";
+        const time = el.visitTime.value;
+        const notes = el.problemNotes.value.trim();
+
+        if (state.lang === "ur") {
+          let msg = "السلام علیکم! آل ہوم کسٹمر سروسز\n";
+          msg += "نئی سروس بکنگ:\n";
+          msg += "• سروس: " + srvText + "\n";
+          msg += "• نام: " + name + "\n";
+          msg += "• فون: " + phone + "\n";
+          msg += "• پتہ: " + addr + "\n";
+          msg += "• وقت: " + time;
+          if (notes) msg += "\n• تفصیل: " + notes;
+          return msg;
+        } else {
+          let msg = "Assalam o Alaikum! All Home Customer Services\n";
+          msg += "New Service Booking:\n";
+          msg += "• Service(s): " + srvText + "\n";
+          msg += "• Name: " + name + "\n";
+          msg += "• Phone: " + phone + "\n";
+          msg += "• Address: " + addr + "\n";
+          msg += "• Time: " + time;
+          if (notes) msg += "\n• Notes: " + notes;
+          return msg;
+        }
+      }
+
+      function updatePreview() {
+        const msg = buildBookingMessage();
+        el.msgPreview.textContent = msg;
+        const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        el.directWaAnchor.href = waUrl;
+        return waUrl;
+      }
+
+      function renderFilters() {
+        el.filterPills.innerHTML = "";
+        CATEGORIES.forEach(cat => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const active = state.activeCat === cat.id;
+          btn.className = "shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition " +
+            (active ? "bg-red-600 border-red-600 text-white" : "bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-600");
+          btn.textContent = state.lang === "ur" ? cat.ur : cat.en;
+          btn.addEventListener("click", () => {
+            state.activeCat = cat.id;
+            renderFilters();
+            renderServices();
+          });
+          el.filterPills.appendChild(btn);
+        });
+      }
+
+      function renderServices() {
+        el.servicesGrid.innerHTML = "";
+        const list = state.activeCat === "all" ? SERVICES : SERVICES.filter(s => s.cat === state.activeCat);
+        list.forEach(srv => {
+          const isSelected = state.selectedIds.has(srv.id);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "text-start rounded-2xl p-4 border border-neutral-800 bg-neutral-950 hover:border-neutral-600 transition flex items-start gap-3 " +
+            (isSelected ? "card-selected" : "");
+          card.innerHTML = `
+            <span class="text-2xl shrink-0 leading-none mt-0.5">${srv.icon}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-white">${state.lang === "ur" ? srv.ur : srv.en}</h4>
+                <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold shrink-0 ${isSelected ? "bg-red-600 border-red-600 text-white" : "border-neutral-600 text-transparent"}">✓</span>
+              </div>
+              <p class="text-xs text-neutral-400 mt-1">${state.lang === "ur" ? srv.descUr : srv.descEn}</p>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            if (state.selectedIds.has(srv.id)) state.selectedIds.delete(srv.id);
+            else state.selectedIds.add(srv.id);
+            renderServices();
+            updateCountBadge();
+            updatePreview();
+          });
+          el.servicesGrid.appendChild(card);
+        });
+      }
+
+      function updateCountBadge() {
+        const dict = I18N[state.lang];
+        el.selectedCountBadge.textContent = state.selectedIds.size + " " + dict.selectedSuffix;
+      }
+
+      function applyLanguage() {
+        const isUr = state.lang === "ur";
+        document.documentElement.lang = isUr ? "ur" : "en";
+        document.documentElement.dir = isUr ? "rtl" : "ltr";
+        const dict = I18N[state.lang];
+        el.langToggleBtn.textContent = dict.langToggle;
+        document.querySelectorAll("[data-i18n]").forEach(node => {
+          const key = node.getAttribute("data-i18n");
+          if (dict[key]) node.textContent = dict[key];
+        });
+        el.customerName.placeholder = isUr ? "مثال: محمد علی" : "e.g. Muhammad Ali";
+        el.customerAddress.placeholder = isUr ? "مکان نمبر، گلی، محلہ / سوسائٹی، شہر" : "House #, Street, Area, City";
+        el.problemNotes.placeholder = isUr ? "مثلاً: اے سی کولنگ نہیں کر رہا..." : "e.g. AC not cooling or wiring check...";
+        updateCountBadge();
+        renderFilters();
+        renderServices();
+        updatePreview();
+      }
+
+      el.langToggleBtn.addEventListener("click", () => {
+        state.lang = state.lang === "ur" ? "en" : "ur";
+        try { localStorage.setItem("all_home_lang", state.lang); } catch (e) {}
+        applyLanguage();
+      });
+
+      [el.customerName, el.customerPhone, el.visitTime, el.customerAddress, el.problemNotes].forEach(input => {
+        input.addEventListener("input", updatePreview);
+        input.addEventListener("change", updatePreview);
+      });
+
+      el.copyMsgBtn.addEventListener("click", () => {
+        const text = buildBookingMessage();
+        const dict = I18N[state.lang];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(dict.copiedOk, false)).catch(() => fallbackCopy(text, dict.copiedOk));
+        } else {
+          fallbackCopy(text, dict.copiedOk);
+        }
+      });
+
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(okMsg, false); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      el.bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dict = I18N[state.lang];
+        if (state.selectedIds.size === 0) {
+          showToast(dict.errService, true);
+          el.servicesSection.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (!el.customerName.value.trim() || !el.customerPhone.value.trim() || !el.customerAddress.value.trim()) {
+          showToast(dict.errFields, true);
+          return;
+        }
+        const waUrl = updatePreview();
+        el.directLinkResult.classList.remove("hidden");
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      el.navServicesBtn.addEventListener("click", () => el.servicesSection.scrollIntoView({ behavior: "smooth" }));
+      el.navBookingBtn.addEventListener("click", () => el.bookingSection.scrollIntoView({ behavior: "smooth" }));
+
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
+```
