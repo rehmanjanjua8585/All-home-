@@ -1,164 +1,71 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>آل ہوم کسٹمر سروسز</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
-body{font-family:'Noto Nastaliq Urdu',system-ui,sans-serif;background:#08080a;color:#fff}
-.card-sel{border-color:#D90000!important;background:rgba(217,0,0,.14)!important;box-shadow:0 0 0 1px #D90000,0 8px 20px rgba(217,0,0,.25)}
-.hide-sb::-webkit-scrollbar{display:none}.hide-sb{-ms-overflow-style:none;scrollbar-width:none}
-@keyframes splashFade{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
-#splash{animation:splashFade 2.2s ease forwards}
-</style>
-</head>
-<body class="min-h-screen pb-24 antialiased">
-<div id="splash" onclick="this.style.display='none'" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center px-6 text-center cursor-pointer">
-  <div class="relative flex flex-col items-center gap-4">
-    <div class="absolute -inset-6 rounded-full bg-red-600/20 blur-2xl pointer-events-none"></div>
-    <img id="splashLogo" src="data:image/jpeg;base64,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" alt="آل ہوم کسٹمر سروسز" class="relative w-64 sm:w-72 h-auto object-contain rounded-2xl shadow-2xl">
-    <div class="relative flex items-center gap-2 mt-2">
-      <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-      <span class="text-xs font-bold text-neutral-300">خوش آمدید — آل ہوم کسٹمر سروسز</span>
-    </div>
-  </div>
-</div>
-
-<header class="sticky top-0 z-40 bg-black/95 backdrop-blur border-b border-red-700/60">
-  <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <img data-logo src="" alt="لوگو" class="h-11 w-auto rounded-lg object-contain bg-black border border-neutral-800">
-      <div class="truncate">
-        <h1 class="text-sm font-extrabold text-white truncate">آل ہوم</h1>
-        <p class="text-[11px] font-semibold text-red-500 truncate">کسٹمر سروسز</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button id="admBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-neutral-900 border border-neutral-700 text-neutral-300">⚙️</button>
-      <a href="tel:+923216132488" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white">کال کریں</a>
-    </div>
-  </div>
-</header>
-
-<main class="max-w-xl mx-auto px-4 pt-5 space-y-6">
-  <div id="toast" class="hidden rounded-xl px-4 py-3 text-sm font-semibold border" role="alert"></div>
-
-  <section class="rounded-2xl bg-gradient-to-br from-neutral-950 via-black to-red-950/40 border border-red-700/50 p-5 text-center space-y-3 shadow-xl">
-    <img data-logo src="" alt="آل ہوم لوگو" class="h-20 w-auto mx-auto object-contain rounded-xl">
-    <h2 class="text-xl font-extrabold text-white">گھر کی تمام سروسز اور رئیل اسٹیٹ اب ایک کلک پر</h2>
-    <p class="text-sm text-neutral-300">اپنی مطلوبہ سروس یا پراپرٹی آپشن منتخب کریں، تفصیلات درج کریں اور سیدھا واٹس ایپ پر فوری بکنگ کروائیں۔</p>
-  </section>
-
-  <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-neutral-950 border border-neutral-800">
-    <button id="mSrv" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white">🛠️ ہوم سروسز</button>
-    <button id="mRe" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-neutral-300">🏠 رئیل اسٹیٹ / پراپرٹی</button>
-  </div>
-
-  <section id="srvSec" class="space-y-3">
-    <div class="flex items-center justify-between">
-      <h3 class="text-lg font-bold text-white flex items-center gap-2"><span class="w-1.5 h-6 bg-red-600 rounded-full"></span><span>1. سروس منتخب کریں</span></h3>
-      <span id="cntBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-red-600/20 text-red-400 border border-red-600/40">1 منتخب</span>
-    </div>
-    <div id="catPills" class="flex gap-2 overflow-x-auto hide-sb pb-1"></div>
-    <div id="srvGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-  </section>
-
-  <section id="reSec" class="hidden space-y-4 rounded-2xl bg-neutral-950 border border-red-700/40 p-5">
-    <h3 class="text-lg font-bold text-white flex items-center gap-2"><span class="w-1.5 h-6 bg-red-600 rounded-full"></span><span>1. پراپرٹی / رئیل اسٹیٹ کی تفصیل</span></h3>
-    <div id="rePurp" class="grid grid-cols-2 gap-2"></div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div>
-        <label for="reType" class="block text-xs font-bold text-neutral-300 mb-1.5">پراپرٹی کی قسم</label>
-        <select id="reType" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white">
-          <option value="گھر">گھر</option>
-          <option value="پلاٹ">پلاٹ</option>
-          <option value="فلیٹ / پورشن">فلیٹ / پورشن</option>
-          <option value="دکان / کمرشل">دکان / کمرشل</option>
-        </select>
-      </div>
-      <div>
-        <label for="reSize" class="block text-xs font-bold text-neutral-300 mb-1.5">رقبہ (مرلہ / کنال)</label>
-        <input id="reSize" type="text" placeholder="مثال: 5 مرلہ" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
-      </div>
-    </div>
-    <div>
-      <label for="reBudget" class="block text-xs font-bold text-neutral-300 mb-1.5">بجٹ / ڈیمانڈ (روپے میں)</label>
-      <input id="reBudget" type="text" placeholder="مثال: 85 لاکھ یا 35,000 ماہانہ کرایہ" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
-    </div>
-  </section>
-
-  <section id="bookSec" class="rounded-2xl bg-neutral-950 border border-neutral-800 p-5 space-y-4">
-    <h3 class="text-lg font-bold text-white flex items-center gap-2"><span class="w-1.5 h-6 bg-red-600 rounded-full"></span><span>2. بکنگ کی تفصیلات درج کریں</span></h3>
-    <form id="bookForm" class="space-y-4" novalidate>
-      <div>
-        <label for="cName" class="block text-xs font-bold text-neutral-300 mb-1.5">آپ کا نام *</label>
-        <input id="cName" type="text" required placeholder="مثال: محمد علی" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="cPhone" class="block text-xs font-bold text-neutral-300 mb-1.5">موبائل / واٹس ایپ نمبر *</label>
-          <input id="cPhone" type="tel" required placeholder="0300-1234567" dir="ltr" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 text-left">
-        </div>
-        <div>
-          <label for="vTime" class="block text-xs font-bold text-neutral-300 mb-1.5">مناسب وقت</label>
-          <select id="vTime" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white">
-            <option value="فوری / جلد از جلد">فوری / جلد از جلد</option>
-            <option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option>
-            <option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option>
-            <option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label for="cAddr" class="block text-xs font-bold text-neutral-300 mb-1.5">مکمل پتہ / علاقہ *</label>
-        <input id="cAddr" type="text" required placeholder="مکان نمبر، گلی، محلہ / سوسائٹی، شہر" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500">
-      </div>
-      <div>
-        <label for="cNotes" class="block text-xs font-bold text-neutral-300 mb-1.5">مزید تفصیل (اختیاری)</label>
-        <textarea id="cNotes" rows="2" placeholder="مثلاً: بجلی یا پلمبنگ کا کام، یا 5 مرلہ گھر کی تفصیل" class="w-full rounded-xl bg-black border border-neutral-700 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500"></textarea>
-      </div>
-      <div class="rounded-xl bg-black border border-neutral-800 p-3.5 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-neutral-400">واٹس ایپ پیغام کا پری ویو:</span>
-          <button id="cpMsg" type="button" class="text-xs font-bold text-red-400">کاپی کریں</button>
-        </div>
-        <pre id="msgPrev" class="text-xs text-neutral-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
-      </div>
-      <button type="submit" class="w-full flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold text-base py-3.5 px-5 transition">
-        <span>💬</span><span>واٹس ایپ پر بکنگ بھیجیں</span>
-      </button>
-      <div id="waRes" class="hidden rounded-xl bg-green-950/40 border border-green-700/60 p-3.5 text-center space-y-2">
-        <p class="text-xs text-green-300 font-semibold">اگر واٹس ایپ خود نہ کھلے تو نیچے کلک کریں:</p>
-        <a id="waLink" href="https://wa.me/923216132488" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg bg-[#25D366] text-black text-xs font-extrabold">واٹس ایپ کھولیں</a>
-      </div>
-    </form>
-  </section>
-
-  <section class="rounded-2xl bg-neutral-950 border border-neutral-800 p-5 space-y-3.5">
-    <h3 class="text-base font-bold text-white flex items-center gap-2"><span class="w-1.5 h-5 bg-red-600 rounded-full"></span><span>ادائیگی کے اکاؤنٹس (ایزی پیسہ اور جاز کیش)</span></h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="rounded-xl bg-black border border-green-700/60 p-3.5 space-y-1.5">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-green-600/20 text-green-400 border border-green-600/40">ایزی پیسہ (یوفون)</span>
-          <button id="cpEp" type="button" class="text-xs font-bold text-green-400">کاپی کریں</button>
-        </div>
-        <p id="epNum" class="text-lg font-extrabold text-white select-all" dir="ltr">0333-8744688</p>
-        <p class="text-xs text-neutral-300"><span class="text-neutral-400">اکاؤنٹ نام:</span> <strong class="text-white">رحمان جنجوعہ</strong></p>
-      </div>
-      <div class="rounded-xl bg-black border border-red-700/60 p-3.5 space-y-1.5">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-600/20 text-red-400 border border-red-600/40">جاز کیش</span>
-          <button id="cpJc" type="button" class="text-xs font-bold text-red-400">کاپی کریں</button>
-        </div>
-        <p id="jcNum" class="text-lg font-extrabold text-white select-all" dir="ltr">0321-6132488</p>
-        <p class="text-xs text-neutral-300"><span class="text-neutral-400">اکاؤنٹ نام:</span> <strong class="text-white">رحمان جنجوعہ</strong></p>
-      </div>
-    </div>
-    <a href="https://wa.me/923216132488?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%21%20%D8%A2%D9%84%20%DB%81%D9%88%D9%85%20%DA%A9%D8%B3%D9%B9%D9%85%D8%B1%20%D8%B3%D8%B1%D9%88%D8%B3%D8%B2%D8%8C%20%D9%85%DB%8C%DA%BA%20%D9%BE%DB%8C%D9%85%D9%86%D9%B9%20%DA%A9%DB%8C%20%D8%B1%D8%B3%DB%8C%D8%AF%20%D8%A8%DA%BE%DB%8C%D8%AC%20%D8%B1%DB%81%D8%A7%20%DB%81%D9%88%DA%BA%DB%94" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center rounded-xl bg-neutral-900 border border-[#25D366]/70 text-[#25D366] font-bold text-xs py-2.5 px-4">💬 ادائیگی کی رسید واٹس ایپ پر بھیجیں</a>
-  </section>
-
-  <section class="rounded-2xl bg-neutral-950 border border-red-800/40 p-4 flex items-center justify-between gap-3">
-    <div><h4 class="text-sm font-bold text-white">فوری معلومات چاہیے؟</h4><p class="text-xs text-neutral-400" dir="ltr">0321-6132488</p></div>
-    <a href=
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Nastaliq Urdu',system-ui,sans-serif;background:#08080a;color:#fff;padding-bottom:74px;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.h{display:none!important}.w{max-width:540px;margin:0 auto;padding:0 12px}
+.sp{position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;animation:spF 2.2s ease forwards;cursor:pointer}
+@keyframes spF{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}.sp img{width:210px;border-radius:14px;box-shadow:0 0 30px rgba(217,0,0,.4)}
+.hd{position:sticky;top:0;z-index:40;background:#000e;border-bottom:1px solid #d9000080}.r{display:flex;justify-content:space-between;align-items:center}
+.bt{border:none;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}.br{background:#D90000;color:#fff}.bd{background:#171717;border:1px solid #333;color:#ddd}.bg{background:#25D366;color:#000;font-weight:800}
+.bx{background:#0d0d10;border:1px solid #262626;border-radius:14px;padding:13px;margin-top:12px}.hr{background:linear-gradient(135deg,#0a0a0c,#000,#2a0505);border-color:#d9000073;text-align:center}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0d0d10;border:1px solid #262626;border-radius:12px;padding:5px;margin-top:12px}
+.t{padding:8px;border-radius:8px;border:none;background:none;color:#ddd;font-size:13px;font-weight:700;cursor:pointer}.t.on{background:#D90000;color:#fff}
+.h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:9px}.bar{width:4px;height:16px;background:#D90000;border-radius:4px;display:inline-block}
+.ps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.p{flex-shrink:0;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid #262626;background:#141416;color:#ddd;cursor:pointer}.p.on{background:#D90000;border-color:#D90000;color:#fff}
+.g2{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:500px){.g2{grid-template-columns:1fr 1fr}}
+.c{display:flex;align-items:flex-start;gap:8px;text-align:right;width:100%;padding:10px;border-radius:12px;border:1px solid #262626;background:#0d0d10;cursor:pointer}.c.on{border-color:#D90000;background:#d9000026;box-shadow:0 0 0 1px #D90000}
+.k{width:18px;height:18px;border-radius:50%;border:1px solid #555;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:transparent}.c.on .k{background:#D90000;border-color:#D90000;color:#fff}
+.f{width:100%;background:#000;border:1px solid #333;border-radius:8px;padding:8px 10px;font-size:13px;color:#fff;margin-top:4px}.l{display:block;font-size:12px;font-weight:700;color:#ccc;margin-top:8px}
+.pv{background:#000;border:1px solid #262626;border-radius:9px;padding:9px;margin:9px 0}.pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;color:#e5e5e5;margin-top:4px}
+.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#000f;border-top:1px solid #262626;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.nv button,.nv a{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.md{position:fixed;inset:0;z-index:50;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px}.ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
+.py{background:#000;border-radius:10px;padding:10px;border:1px solid}.cb{background:none;border:none;font-size:12px;font-weight:700;cursor:pointer}
+</style></head><body>
+<div id="sp" class="sp" onclick="this.style.display='none'"><img id="si" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCABcAIMDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAAAAECBQMEBgf/xAAvEAABBAECBAYBAwUBAAAAAAABAAIDBBEFEiExMnEGExQiUWFBI4GhFjORscHR/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAECAwQF/8QAJBEBAAIBAgYCAwAAAAAAAAAAAAECEQMSBBMhMVJhQaEiI9H/2gAMAwEAAhEDEQA/AOBd1HuoqTuo90kCQmkgEIQgEIQgEJoQJCaECQmhAkJpIBCaEDdzPdRUndR7qKATQskEL5pA1g/dJTWs2nEFFC+Z4YwZJWWzUfXIzxB/IW5I+OhHsiw6U8yoVbgf+lY9zXfkrPdPeOzt5GlH67T+X1Hprz1BFWjl353/AIxyWsQrC+x8cTWdUQOWu+PpV5VqzmHPr0il8RGCQhCsxCEIQCEIQCEIQCEIQSd1Hukm7qPdJBOJm94bnGTzKtWAQj09bBkx7n/Crq1WSwfbwA5kq2q1hXB45J5lZaloh6nAaN7T0jpPz/FXPXmicXPBIB6vla4VhfZOGvcZAY89OV0vhilWd4fkhnjaZ9RMjISQMja3/wBV6zmHFxFIpqTEfbmKlv2+TON0Z+fwsF2BsMg2O3NPEfSuq0LW+CdQc5g81tpg3EcR9KFJjHeDNSkLQXtnjAcRxA7qcYnKLa03pttGcfLn08LLUANyEEcDI3/a9Bboc48bPtmkPQGPg7A29PwpYvOULrjYb4f0Gtar14X2bkzy50rA7DQeQVzp1Go7xLFZFeNkNyj5zmFo2tdyOEHnCMLt/C+ish8W3WWGNMVTIaHDgST7f4W5Ujtx6Hak0ulDYsi89uHRtdhuftB54kt3Vp7FjUZX2o2RzA7XMY0NAI+gtJAIQhBJ3Ue6QTd1HukEFhGS3S3FvA7uayadYJcWSOyTyytanZEbHRPZuY78LZc2swFzqsrQDgkgjCytGcxh6elq4ml62jpHaWK9HEC5zZSX56Suq/qKtpUmlUoIa1mOCNu+Y8Swu6sLmQK0g3NrSOGcZAPP4UnxQRkNkpytLuQLSMq0TMRhjq6db23RaIdHJFRtUtYoQ6jViE1sSxukfwLea1qVCszRdQ0p2q0g+SWN7ZC/2kDmqJ3pGgl1Z4DTh2RyPwpNiru3baUx288NPBTu9MuRHnDHPUZp+qRRCzDYa1zXGSI5bzXUs1aIePHym6PR7CN2/wBmdv8Ahcy4VWMD3VZA08nEHBQ0VXNDm1ZCCcAgHiU3ejkR5wuQ2vruhwU/WwV7FSZ/912A5hPMFbw1akNWfDHZb5FXTnV2SE4D3fS5ryoA4t9HLuaMkFp4KI9KXBoqyZIzjBzj5Td6ORHnDr4dcouGlSCZjZ7EjXWjnp2NxxWs2SG9oVmrDqlepMbr5A58hblufpc0WVg9zPSS7gMkbTkI2V9od6OXa7kdpwU3ejkR5w1dSrekuvi9THZIwTLGcg/utRbFvYJiGMLAObTzytdWYTGJwEIQiEndR7qKk7qPdRQbulyQxWJDM4N3RuaxxGdriOBVhTtVWRNisW3EMna93tJ3gDhj6BVGjKC2msRela107TIJd7XxZBAJ9wP/ABZZNQZNJbe2zskc/Eb3An9PGMD4PJUmUZQXj9VqPheyWIyeY5pzyPtAAJ78crJqGowzw2BFMxrpJ9/55BoAx/K5/KMoLrV70FiBzIJRnc0PGD+phvB31+VkqXKtZ9J7p2mSEnDm5xtwcbh85VDlCC9q34IY3tlmG58uWubkhmBwPyeKgL1cxVGiXbKW+XNJjk0OJ4dxhUuUZQXVy3DOx7o7Plv8573EA5eD04WWS9C+7BKyxEY44w0Nfu9wxgg/B5qgRlBltGM2pPJc50e47S7nhYU0kAhCEEndR7qKk7qPdJAkJoQJCaECQmhAkJoQJCaECQmhAkJpIBCEIP/Z" alt="آل ہوم"><b style="font-size:12px;color:#ccc">خوش آمدید — آل ہوم کسٹمر سروسز</b></div>
+<header class="hd"><div class="w r" style="padding:8px 12px"><div style="display:flex;align-items:center;gap:8px"><img data-l src="" alt="لوگو" style="height:38px;border-radius:7px;border:1px solid #262626"><div><b style="font-size:14px;display:block">آل ہوم</b><span style="font-size:11px;color:#ef4444;font-weight:700">کسٹمر سروسز</span></div></div><div style="display:flex;gap:6px"><button id="aB" type="button" class="bt bd">⚙️</button><a href="tel:+923216132488" class="bt br">کال کریں</a></div></div></header>
+<main class="w">
+<div id="ts" class="ts h"></div>
+<section class="bx hr"><img data-l src="" alt="لوگو" style="height:64px;border-radius:10px;margin:0 auto 6px;display:block"><h2 style="font-size:16px;font-weight:800;margin-bottom:4px">گھر کی تمام سروسز اور رئیل اسٹیٹ اب ایک کلک پر</h2><p style="font-size:12px;color:#ccc">مطلوبہ سروس یا پراپرٹی آپشن چنیں اور سیدھا واٹس ایپ پر بکنگ کروائیں۔</p></section>
+<div class="tb"><button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button><button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ / پراپرٹی</button></div>
+<section id="sS" style="margin-top:12px"><div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span>1. سروس منتخب کریں</div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;background:#d9000033;color:#f87171;border:1px solid #d9000066">1 منتخب</span></div><div id="cs" class="ps"></div><div id="gd" class="g2"></div></section>
+<section id="rS" class="bx h"><div class="h3"><span class="bar"></span>1. پراپرٹی / رئیل اسٹیٹ</div><div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div><div class="g2"><div><label class="l">پراپرٹی کی قسم</label><select id="rT" class="f"><option>گھر</option><option>پلاٹ</option><option>فلیٹ / پورشن</option><option>دکان / کمرشل</option></select></div><div><label class="l">رقبہ (مرلہ / کنال)</label><input id="rZ" placeholder="5 مرلہ" class="f"></div></div><label class="l">بجٹ / ڈیمانڈ</label><input id="rB" placeholder="85 لاکھ یا 35,000 کرایہ" class="f"></section>
+<section id="bS" class="bx"><div class="h3"><span class="bar"></span>2. بکنگ کی تفصیلات</div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل / واٹس ایپ *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option>فوری / جلد از جلد</option><option>صبح (9 سے 12 بجے)</option><option>دوپہر (12 سے 4 بجے)</option><option>شام (4 سے 8 بجے)</option></select></div></div><label class="l">مکمل پتہ / علاقہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل (اختیاری)</label><textarea id="cD" rows="2" placeholder="کام کی تفصیل" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:#999">واٹس ایپ پیغام:</span><button id="cpM" type="button" class="cb" style="color:#f87171">کاپی</button></div><pre id="mP"></pre></div><button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ پر بکنگ بھیجیں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><div style="font-size:12px;color:#86efac;margin-bottom:5px">اگر واٹس ایپ نہ کھلے تو کلک کریں:</div><a id="wL" href="https://wa.me/923216132488" target="_blank" class="bt bg" style="display:inline-block">واٹس ایپ کھولیں</a></div></form></section>
+<section class="bx"><div class="h3"><span class="bar"></span>ایزی پیسہ اور جاز کیش</div><div class="g2"><div class="py" style="border-color:#16a34a99"><div class="r"><b style="font-size:11px;color:#4ade80">ایزی پیسہ (یوفون)</b><button id="cpE" type="button" class="cb" style="color:#4ade80">کاپی</button></div><div id="eN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0333-8744688</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div><div class="py" style="border-color:#d9000099"><div class="r"><b style="font-size:11px;color:#f87171">جاز کیش</b><button id="cpJ" type="button" class="cb" style="color:#f87171">کاپی</button></div><div id="jN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0321-6132488</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div></div><a href="https://wa.me/923216132488" target="_blank" class="bt" style="display:block;text-align:center;margin-top:8px;background:#171717;border:1px solid #25D366;color:#25D366">💬 رسید واٹس ایپ پر بھیجیں</a></section>
+<section class="bx r" style="gap:8px"><div><b style="font-size:13px;display:block">فوری معلومات؟</b><span dir="ltr" style="font-size:12px;color:#999">0321-6132488</span></div><a href="https://wa.me/923216132488" target="_blank" class="bt bd" style="border-color:#D90000;color:#fff">براہِ راست چیٹ</a></section>
+</main>
+<div id="aM" class="md h"><div class="bx" style="width:100%;max-width:340px;border-color:#D90000;margin:0"><div class="r" style="margin-bottom:6px"><b>ایڈمن سیٹنگز</b><button id="aC" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div><form id="pF"><label class="l">پن (1234):</label><div style="display:flex;gap:6px;margin-top:5px"><input id="pI" type="password" dir="ltr" class="f" style="margin:0;text-align:left"><button type="submit" class="bt br">کھولیں</button></div></form><div id="aP" class="h"><label class="l">ایزی پیسہ</label><input id="aE" dir="ltr" class="f"><label class="l">جاز کیش</label><input id="aJ" dir="ltr" class="f"><div style="display:flex;gap:6px;margin-top:9px"><button id="aS" type="button" class="bt bg" style="flex:1">محفوظ</button><button id="aR" type="button" class="bt bd">ڈیفالٹ</button></div></div></div></div>
+<nav class="nv"><button id="nS" type="button"><span>🛠️</span><span>سروسز</span></button><button id="nB" type="button"><span>📝</span><span>بکنگ</span></button><a href="https://wa.me/923216132488" target="_blank" style="color:#25D366"><span>💬</span><span>واٹس ایپ</span></a></nav>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},sp=$('sp'),si=$('si'),L=si?si.src:'';
+document.querySelectorAll('[data-l]').forEach(function(i){i.src=L;});
+if(sp){var hs=function(){sp.style.display='none';};sp.onclick=hs;setTimeout(hs,2000);}
+var C={wa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",pin:"1234",sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}]};
+try{var x=JSON.parse(localStorage.getItem('ah_cfg')||'null');if(x){if(x.ep)C.ep=x.ep;if(x.jc)C.jc=x.jc;}}catch(e){}
+var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
+var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا"},{id:"ri",n:"🏡 گھر کرایہ پر لینا"},{id:"sl",n:"🏠 پراپرٹی فروخت"},{id:"by",n:"🔑 پراپرٹی خرید"}];
+var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro"};
+function ts(t,er){var e=$('ts');e.textContent=t;e.style.background=er?'#7f1d1d99':'#14532d99';e.style.borderColor=er?'#dc2626':'#16a34a';e.classList.remove('h');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.add('h');},3000);}
+function cp(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});}
+function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"منتخب نہیں";return "السلام علیکم! آل ہوم\n• سروس: "+s+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+"\n• وقت: "+t+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "السلام علیکم! رئیل اسٹیٹ\n• مقصد: "+po.n+"\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}
+function up(){var m=mg();$('mP').textContent=m;var u="https://wa.me/"+C.wa+"?text="+encodeURIComponent(m);$('wL').href=u;return u;}
+function rC(){var el=$('cs');el.innerHTML='';CT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='p'+(st.c===k.id?' on':'');b.textContent=k.n;b.onclick=function(){st.c=k.id;rC();rS();};el.appendChild(b);});}
+function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:#999;margin-top:2px">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();$('cB').textContent=st.s.size+" منتخب";up();};g.appendChild(b);});}
+function rR(){var el=$('rP');el.innerHTML='';RP.forEach(function(k){var b=document.createElement('button');b.type='button';var on=st.r===k.id;b.className='bt';b.style.background=on?'#d9000033':'#000';b.style.border='1px solid '+(on?'#D90000':'#262626');b.style.color='#fff';b.textContent=k.n;b.onclick=function(){st.r=k.id;rR();up();};el.appendChild(b);});}
+function md(){var s=st.m==='srv';$('sS').classList.toggle('h',!s);$('rS').classList.toggle('h',s);$('mS').className='t'+(s?' on':'');$('mR').className='t'+(!s?' on':'');up();}
+function rf(){$('eN').textContent=C.ep;$('jN').textContent=C.jc;$('cB').textContent=st.s.size+" منتخب";rC();rS();rR();up();}
+$('mS').onclick=function(){st.m='srv';md();};$('mR').onclick=function(){st.m='re';md();};
+['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
+$('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$('cpJ').onclick=function(){cp(C.jc);};
+$('bF').onsubmit=function(e){e.preventDefault();if(st.m==='srv'&&!st.s.size)return ts("کم از کم ایک سروس چنیں۔",1);if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);var u=up();$('wR').classList.remove('h');window.open(u,'_blank','noopener,noreferrer');};
+$('nS').onclick=function(){(st.m==='srv'?$('sS'):$('rS')).scrollIntoView({behavior:'smooth'});};$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
+$('aB').onclick=function(){$('pI').value='';$('pF').classList.remove('h');$('aP').classList.add('h');$('aM').classList.remove('h');};$('aC').onclick=function(){$('aM').classList.add('h');};
+$('pF').onsubmit=function(e){e.preventDefault();if($('pI').value.trim()===C.pin){$('pF').classList.add('h');$('aP').classList.remove('h');$('aE').value=C.ep;$('aJ').value=C.jc;}else ts("غلط پن!",1);};
+$('aS').onclick=function(){if($('aE').value.trim())C.ep=$('aE').value.trim();if($('aJ').value.trim())C.jc=$('aJ').value.trim();try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc}));}catch(e){}$('aM').classList.add('h');rf();ts("محفوظ ہو گیا!",0);};
+$('aR').onclick=function(){try{localStorage.removeItem('ah_cfg');}catch(e){}C.ep="0333-8744688";C.jc="0321-6132488";$('aE').value=C.ep;$('aJ').value=C.jc;rf();};
+md();rf();
+})();
+</script></body></html>
