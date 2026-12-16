@@ -3,12 +3,12 @@
 <title>آل ہوم کسٹمر سروسز</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Nastaliq Urdu',system-ui,sans-serif;background:#08080a;color:#fff;padding-bottom:74px;line-height:1.55}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Nastaliq+Urdu',system-ui,sans-serif;background:#08080a;color:#fff;padding-bottom:74px;line-height:1.55}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.h{display:none!important}.w{max-width:540px;margin:0 auto;padding:0 12px}
 .sp{position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;animation:spF 2.2s ease forwards;cursor:pointer}
 @keyframes spF{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}.sp img{width:210px;border-radius:14px;box-shadow:0 0 30px rgba(217,0,0,.4)}
-.hd{position:sticky;top:0;z-index:40;background:#000e;border-bottom:1px solid #d9000080}.r{display:flex;justify-content:space-between;align-items:center}
-.bt{border:none;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}.br{background:#D90000;color:#fff}.bd{background:#171717;border:1px solid #333;color:#ddd}.bg{background:#25D366;color:#000;font-weight:800}
+.hd{position:sticky;top:0;z-index:40;background:#000e;border-bottom:1px solid #d9000080}.r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bt{border:none;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}.br{background:#D90000;color:#fff}.bd{background:#171717;border:1px solid #333;color:#ddd}.bg{background:#25D366;color:#000;font-weight:800}.ba{background:#facc15;color:#000;font-weight:800}
 .bx{background:#0d0d10;border:1px solid #262626;border-radius:14px;padding:13px;margin-top:12px}.hr{background:linear-gradient(135deg,#0a0a0c,#000,#2a0505);border-color:#d9000073;text-align:center}
 .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0d0d10;border:1px solid #262626;border-radius:12px;padding:5px;margin-top:12px}
 .t{padding:8px;border-radius:8px;border:none;background:none;color:#ddd;font-size:13px;font-weight:700;cursor:pointer}.t.on{background:#D90000;color:#fff}
@@ -22,7 +22,13 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#000f;border-top:1px solid #262626;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
 .nv button,.nv a{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .md{position:fixed;inset:0;z-index:50;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px}.ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
-.py{background:#000;border-radius:10px;padding:10px;border:1px solid}.cb{background:none;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.py{background:#000;border-radius:10px;padding:10px;border:1px solid}
+.cb{background:none;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.pc{background:#111115;border:1px solid #2b2b30;border-radius:12px;overflow:hidden;margin-top:10px}
+.pc img.pm{width:100%;height:175px;object-fit:cover;display:block;background:#18181c}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#d9000033;color:#fca5a5;border:1px solid #d9000077}
+.fee-box{background:#151208;border:1px solid #facc1566;border-radius:10px;padding:10px;font-size:12px;color:#fef08a;margin-top:8px}
+.intl-box{background:#0a1624;border:1px solid #38bdf866;border-radius:10px;padding:10px;font-size:12px;color:#bae6fd;margin-top:8px}
 </style></head><body>
 <div id="sp" class="sp" onclick="this.style.display='none'"><img id="si" src="data:image/jpeg;base64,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" alt="آل ہوم"><b style="font-size:12px;color:#ccc">خوش آمدید — آل ہوم کسٹمر سروسز</b></div>
 <header class="hd"><div class="w r" style="padding:8px 12px"><div style="display:flex;align-items:center;gap:8px"><img data-l src="" alt="لوگو" style="height:38px;border-radius:7px;border:1px solid #262626"><div><b style="font-size:14px;display:block">آل ہوم</b><span style="font-size:11px;color:#ef4444;font-weight:700">کسٹمر سروسز</span></div></div><div style="display:flex;gap:6px"><button id="aB" type="button" class="bt bd">⚙️</button><a href="tel:+923216132488" class="bt br">کال کریں</a></div></div></header>
@@ -31,9 +37,65 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <section class="bx hr"><img data-l src="" alt="لوگو" style="height:64px;border-radius:10px;margin:0 auto 6px;display:block"><h2 style="font-size:16px;font-weight:800;margin-bottom:4px">گھر کی تمام سروسز اور رئیل اسٹیٹ اب ایک کلک پر</h2><p style="font-size:12px;color:#ccc">مطلوبہ سروس یا پراپرٹی آپشن چنیں اور سیدھا واٹس ایپ پر بکنگ کروائیں۔</p></section>
 <div class="tb"><button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button><button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ / پراپرٹی</button></div>
 <section id="sS" style="margin-top:12px"><div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span>1. سروس منتخب کریں</div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;background:#d9000033;color:#f87171;border:1px solid #d9000066">1 منتخب</span></div><div id="cs" class="ps"></div><div id="gd" class="g2"></div></section>
-<section id="rS" class="bx h"><div class="h3"><span class="bar"></span>1. پراپرٹی / رئیل اسٹیٹ</div><div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div><div class="g2"><div><label class="l">پراپرٹی کی قسم</label><select id="rT" class="f"><option>گھر</option><option>پلاٹ</option><option>فلیٹ / پورشن</option><option>دکان / کمرشل</option></select></div><div><label class="l">رقبہ (مرلہ / کنال)</label><input id="rZ" placeholder="5 مرلہ" class="f"></div></div><label class="l">بجٹ / ڈیمانڈ</label><input id="rB" placeholder="85 لاکھ یا 35,000 کرایہ" class="f"></section>
+<section id="rS" class="bx h">
+  <div class="r" style="margin-bottom:6px">
+    <div class="h3" style="margin:0"><span class="bar"></span>1. پراپرٹی / رئیل اسٹیٹ</div>
+    <button id="tAdForm" type="button" class="bt ba">+ اپنا ایڈ لگوائیں</button>
+  </div>
+  <div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div>
+  <div id="rFeeNote" class="fee-box">کرایہ پر دینے یا لینے کے لیے فیس: <b>500 روپے</b></div>
+  <div class="g2">
+    <div><label class="l">پراپرٹی کی قسم</label><select id="rT" class="f"><option>گھر</option><option>پلاٹ</option><option>فلیٹ / پورشن</option><option>دکان / کمرشل</option></select></div>
+    <div><label class="l">رقبہ (مرلہ / کنال)</label><input id="rZ" placeholder="5 مرلہ" class="f"></div>
+  </div>
+  <label class="l">بجٹ / ڈیمانڈ / کرایہ آمدن</label><input id="rB" placeholder="مثلاً 1.15 کروڑ یا 35,000 کرایہ" class="f">
+
+  <div id="adBox" class="bx h" style="border-color:#facc1588;background:#12110b">
+    <div class="h3" style="color:#facc15"><span class="bar" style="background:#facc15"></span>اپنا گھر / پراپرٹی اشتہار لگوائیں</div>
+    <p style="font-size:12px;color:#ddd">تصویر، ویڈیو لنک اور تفصیل درج کریں۔ کرایہ (دینا/لینا) کے لیے <b>500 روپے</b> اور خرید و فروخت کے لیے <b>1,000 روپے</b> فیس ہے۔</p>
+    <label class="l">اشتہار کی قسم *</label>
+    <select id="adCat" class="f">
+      <option value="rent_out" data-fee="500">گھر کرائے پر دینا (فیس: 500 روپے)</option>
+      <option value="rent_in" data-fee="500">گھر کرایہ پر لینا (فیس: 500 روپے)</option>
+      <option value="sell" data-fee="1000">پراپرٹی فروخت / بیچنا (فیس: 1,000 روپے)</option>
+      <option value="buy" data-fee="1000">پراپرٹی خریدنا (فیس: 1,000 روپے)</option>
+    </select>
+    <div id="adFeeBadge" class="fee-box">مطلوبہ فیس: <b>500 روپے</b> — اکاؤنٹ نام: <b>رحمان جنجوعہ (Rehman Janjua)</b></div>
+    <label class="l">عنوان (گھر / پراپرٹی) *</label><input id="adTitle" placeholder="مثلاً: 5 مرلہ ڈبل اسٹوری گھر، کرایہ جاری" class="f">
+    <label class="l">قیمت / کرایہ / ماہانہ کرایہ تفصیل *</label><input id="adPrice" placeholder="مثلاً: قیمت 1 کروڑ 20 لاکھ / کرایہ 32,000" class="f">
+    <label class="l">گھر کی تصاویر منتخب کریں (فون سے)</label><input id="adImgs" type="file" accept="image/*" multiple class="f">
+    <div id="adImgNames" style="font-size:11px;color:#9ca3af;margin-top:4px">کوئی تصویر منتخب نہیں کی گئی (واٹس ایپ پر ساتھ بھیج سکیں گے)</div>
+    <label class="l">گھر کی ویڈیو کا لنک (یوٹیوب / فیس بک / ڈرائیو)</label><input id="adVid" type="url" dir="ltr" placeholder="https://..." class="f">
+    <label class="l">مکمل تفصیل / لوکیشن *</label><textarea id="adDesc" rows="2" placeholder="کمرے، باتھ روم، بجلی/گیس، گلی، علاقہ..." class="f"></textarea>
+    <button id="subAd" type="button" class="bt ba" style="width:100%;padding:10px;margin-top:10px;font-size:13px">📤 اشتہار اور فیس کی تفصیل واٹس ایپ پر بھیجیں</button>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="h3"><span class="bar"></span>موجودہ گھروں اور پراپرٹی کی لسٹ</div>
+    <div id="propList"></div>
+  </div>
+</section>
+
 <section id="bS" class="bx"><div class="h3"><span class="bar"></span>2. بکنگ کی تفصیلات</div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل / واٹس ایپ *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option>فوری / جلد از جلد</option><option>صبح (9 سے 12 بجے)</option><option>دوپہر (12 سے 4 بجے)</option><option>شام (4 سے 8 بجے)</option></select></div></div><label class="l">مکمل پتہ / علاقہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل (اختیاری)</label><textarea id="cD" rows="2" placeholder="کام کی تفصیل" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:#999">واٹس ایپ پیغام:</span><button id="cpM" type="button" class="cb" style="color:#f87171">کاپی</button></div><pre id="mP"></pre></div><button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ پر بکنگ بھیجیں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><div style="font-size:12px;color:#86efac;margin-bottom:5px">اگر واٹس ایپ نہ کھلے تو کلک کریں:</div><a id="wL" href="https://wa.me/923216132488" target="_blank" class="bt bg" style="display:inline-block">واٹس ایپ کھولیں</a></div></form></section>
-<section class="bx"><div class="h3"><span class="bar"></span>ایزی پیسہ اور جاز کیش</div><div class="g2"><div class="py" style="border-color:#16a34a99"><div class="r"><b style="font-size:11px;color:#4ade80">ایزی پیسہ (یوفون)</b><button id="cpE" type="button" class="cb" style="color:#4ade80">کاپی</button></div><div id="eN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0333-8744688</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div><div class="py" style="border-color:#d9000099"><div class="r"><b style="font-size:11px;color:#f87171">جاز کیش</b><button id="cpJ" type="button" class="cb" style="color:#f87171">کاپی</button></div><div id="jN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0321-6132488</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div></div><a href="https://wa.me/923216132488" target="_blank" class="bt" style="display:block;text-align:center;margin-top:8px;background:#171717;border:1px solid #25D366;color:#25D366">💬 رسید واٹس ایپ پر بھیجیں</a></section>
+
+<section class="bx">
+  <div class="h3"><span class="bar"></span>ایزی پیسہ اور جاز کیش</div>
+  <p style="font-size:11px;color:#cbd5e1;margin-bottom:8px">کرایہ (لینا/دینا): <b>500 روپے</b> | خرید و فروخت: <b>1,000 روپے</b> — اکاؤنٹ ہولڈر: <b>رحمان جنجوعہ (Rehman Janjua)</b></p>
+  <div class="g2">
+    <div class="py" style="border-color:#16a34a99"><div class="r"><b style="font-size:11px;color:#4ade80">ایزی پیسہ (یوفون)</b><button id="cpE" type="button" class="cb" style="color:#4ade80">کاپی</button></div><div id="eN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0333-8744688</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div>
+    <div class="py" style="border-color:#d9000099"><div class="r"><b style="font-size:11px;color:#f87171">جاز کیش</b><button id="cpJ" type="button" class="cb" style="color:#f87171">کاپی</button></div><div id="jN" dir="ltr" style="font-size:16px;font-weight:800;margin:2px 0">0321-6132488</div><div style="font-size:12px;color:#ccc">نام: <b>رحمان جنجوعہ</b></div></div>
+  </div>
+
+  <div class="intl-box">
+    <b>بیرونِ ملک (International / Overseas):</b> باہر ملک سے فیس یا ڈیل کے لیے بینک / IBAN تفصیل محفوظ رکھنے کے لیے ایپ پر عوامی طور پر ظاہر نہیں کی گئی — براہِ راست واٹس ایپ پر رابطہ کر کے IBAN تفصیل حاصل کریں۔
+  </div>
+
+  <div class="r" style="margin-top:8px">
+    <a href="https://wa.me/923216132488" target="_blank" class="bt" style="flex:1;text-align:center;background:#171717;border:1px solid #25D366;color:#25D366">💬 رسید واٹس ایپ پر بھیجیں</a>
+    <a id="intlWA" href="https://wa.me/923216132488?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85!%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A8%DB%8C%D8%B1%D9%88%D9%86%20%D9%85%D9%84%DA%A9%20%D8%B3%DB%92%20%D8%A7%D8%AF%D8%A7%D8%A6%DB%8C%DA%AF%DB%8C%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D8%A8%DB%8C%D9%86%DA%A9%20/%20IBAN%20%DA%A9%DB%8C%20%D8%AA%D9%81%D8%B5%DB%8C%D9%84%20%D8%AF%D8%B1%DA%A9%D8%A7%D8%B1%20%DB%81%DB%8C%DA%BA" target="_blank" class="bt bd" style="flex:1;border-color:#38bdf8;color:#7dd3fc;text-align:center">🌍 انٹرنیشنل (IBAN)</a>
+  </div>
+</section>
+
 <section class="bx r" style="gap:8px"><div><b style="font-size:13px;display:block">فوری معلومات؟</b><span dir="ltr" style="font-size:12px;color:#999">0321-6132488</span></div><a href="https://wa.me/923216132488" target="_blank" class="bt bd" style="border-color:#D90000;color:#fff">براہِ راست چیٹ</a></section>
 </main>
 <div id="aM" class="md h"><div class="bx" style="width:100%;max-width:340px;border-color:#D90000;margin:0"><div class="r" style="margin-bottom:6px"><b>ایڈمن سیٹنگز</b><button id="aC" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div><form id="pF"><label class="l">پن (1234):</label><div style="display:flex;gap:6px;margin-top:5px"><input id="pI" type="password" dir="ltr" class="f" style="margin:0;text-align:left"><button type="submit" class="bt br">کھولیں</button></div></form><div id="aP" class="h"><label class="l">ایزی پیسہ</label><input id="aE" dir="ltr" class="f"><label class="l">جاز کیش</label><input id="aJ" dir="ltr" class="f"><div style="display:flex;gap:6px;margin-top:9px"><button id="aS" type="button" class="bt bg" style="flex:1">محفوظ</button><button id="aR" type="button" class="bt bd">ڈیفالٹ</button></div></div></div></div>
@@ -43,132 +105,141 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 var $=function(i){return document.getElementById(i);},sp=$('sp'),si=$('si'),L=si?si.src:'';
 document.querySelectorAll('[data-l]').forEach(function(i){i.src=L;});
 if(sp){var hs=function(){sp.style.display='none';};sp.onclick=hs;setTimeout(hs,2000);}
-var C={wa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",pin:"1234",sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}]};
+
+var C={
+  wa:"923216132488",
+  ep:"0333-8744688",
+  jc:"0321-6132488",
+  holder:"رحمان جنجوعہ (Rehman Janjua)",
+  feeRent:500,
+  feeSale:1000,
+  pin:"1234",
+  sv:[
+    {id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},
+    {id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},
+    {id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},
+    {id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},
+    {id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},
+    {id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},
+    {id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},
+    {id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}
+  ],
+  props:[
+    {
+      tag:"برائے فروخت (کرایہ جاری)",
+      title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",
+      price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",
+      desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",
+      img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",
+      video:"https://www.youtube.com/"
+    }
+  ]
+};
+
 try{var x=JSON.parse(localStorage.getItem('ah_cfg')||'null');if(x){if(x.ep)C.ep=x.ep;if(x.jc)C.jc=x.jc;}}catch(e){}
 var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
-var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا"},{id:"ri",n:"🏡 گھر کرایہ پر لینا"},{id:"sl",n:"🏠 پراپرٹی فروخت"},{id:"by",n:"🔑 پراپرٹی خرید"}];
+var RP=[
+  {id:"ro",n:"📋 گھر کرائے پر دینا",fee:500},
+  {id:"ri",n:"🏡 گھر کرایہ پر لینا",fee:500},
+  {id:"sl",n:"🏠 پراپرٹی فروخت",fee:1000},
+  {id:"by",n:"🔑 پراپرٹی خرید",fee:1000}
+];
 var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro"};
+
 function ts(t,er){var e=$('ts');e.textContent=t;e.style.background=er?'#7f1d1d99':'#14532d99';e.style.borderColor=er?'#dc2626':'#16a34a';e.classList.remove('h');e.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){e.classList.add('h');},3000);}
 function cp(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});}
-function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"منتخب نہیں";return "السلام علیکم! آل ہوم\n• سروس: "+s+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+"\n• وقت: "+t+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "السلام علیکم! رئیل اسٹیٹ\n• مقصد: "+po.n+"\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}
+
+function mg(){
+  var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();
+  if(st.m==='srv'){
+    var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"منتخب نہیں";
+    return "السلام علیکم! آل ہوم\n• سروس: "+s+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+"\n• وقت: "+t+(d?"\n• تفصیل: "+d:"");
+  }
+  var po=RP.find(function(z){return z.id===st.r;})||RP[0];
+  return "السلام علیکم! رئیل اسٹیٹ\n• مقصد: "+po.n+"\n• لاگو فیس: "+po.fee+" روپے\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ/کرایہ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");
+}
+
 function up(){var m=mg();$('mP').textContent=m;var u="https://wa.me/"+C.wa+"?text="+encodeURIComponent(m);$('wL').href=u;return u;}
 function rC(){var el=$('cs');el.innerHTML='';CT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='p'+(st.c===k.id?' on':'');b.textContent=k.n;b.onclick=function(){st.c=k.id;rC();rS();};el.appendChild(b);});}
 function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:#999;margin-top:2px">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();$('cB').textContent=st.s.size+" منتخب";up();};g.appendChild(b);});}
-function rR(){var el=$('rP');el.innerHTML='';RP.forEach(function(k){var b=document.createElement('button');b.type='button';var on=st.r===k.id;b.className='bt';b.style.background=on?'#d9000033':'#000';b.style.border='1px solid '+(on?'#D90000':'#262626');b.style.color='#fff';b.textContent=k.n;b.onclick=function(){st.r=k.id;rR();up();};el.appendChild(b);});}
+
+function rR(){
+  var el=$('rP');el.innerHTML='';
+  RP.forEach(function(k){
+    var b=document.createElement('button');b.type='button';var on=st.r===k.id;
+    b.className='bt';b.style.background=on?'#d9000033':'#000';b.style.border='1px solid '+(on?'#D90000':'#262626');b.style.color='#fff';b.textContent=k.n;
+    b.onclick=function(){
+      st.r=k.id;
+      $('rFeeNote').innerHTML=k.n+' کے لیے فیس: <b>'+k.fee+' روپے</b> (اکاؤنٹ: <b>'+C.holder+'</b>)';
+      rR();up();
+    };
+    el.appendChild(b);
+  });
+}
+
+function rProps(){
+  var box=$('propList');if(!box)return;
+  box.innerHTML=C.props.map(function(ad){
+    var waMsg=encodeURIComponent("السلام علیکم! اس پراپرٹی کی تفصیل اور وزٹ کے لیے رابطہ:\n• "+ad.title+"\n• "+ad.price);
+    return '<div class="pc">'
+      +(ad.img?'<img class="pm" src="'+ad.img+'" alt="'+ad.title+'">':'')
+      +'<div style="padding:11px">'
+      +'<div class="r" style="margin-bottom:6px"><span class="tag">'+ad.tag+'</span></div>'
+      +'<b style="font-size:14px;display:block;margin-bottom:4px">'+ad.title+'</b>'
+      +'<div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:5px">'+ad.price+'</div>'
+      +'<p style="font-size:12px;color:#cbd5e1;margin-bottom:8px">'+ad.desc+'</p>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+      +(ad.video?'<a href="'+ad.video+'" target="_blank" rel="noopener noreferrer" class="bt bd" style="flex:1;text-align:center">▶ ویڈیو دیکھیں</a>':'')
+      +'<a href="https://wa.me/'+C.wa+'?text='+waMsg+'" target="_blank" rel="noopener noreferrer" class="bt bg" style="flex:1;text-align:center">واٹس ایپ رابطہ</a>'
+      +'</div></div></div>';
+  }).join('');
+}
+
+function syncAdFee(){
+  var opt=$('adCat').options[$('adCat').selectedIndex];
+  var fee=opt?opt.getAttribute('data-fee'):'500';
+  $('adFeeBadge').innerHTML='مطلوبہ فیس: <b>'+fee+' روپے</b> — اکاؤنٹ نام: <b>'+C.holder+'</b>';
+}
+
 function md(){var s=st.m==='srv';$('sS').classList.toggle('h',!s);$('rS').classList.toggle('h',s);$('mS').className='t'+(s?' on':'');$('mR').className='t'+(!s?' on':'');up();}
-function rf(){$('eN').textContent=C.ep;$('jN').textContent=C.jc;$('cB').textContent=st.s.size+" منتخب";rC();rS();rR();up();}
-$('mS').onclick=function(){st.m='srv';md();};$('mR').onclick=function(){st.m='re';md();};
+function rf(){$('eN').textContent=C.ep;$('jN').textContent=C.jc;$('cB').textContent=st.s.size+" منتخب";rC();rS();rR();rProps();syncAdFee();up();}
+
+$('mS').onclick=function(){st.m='srv';md();};
+$('mR').onclick=function(){st.m='re';md();};
+$('tAdForm').onclick=function(){$('adBox').classList.toggle('h');};
+$('adCat').onchange=syncAdFee;
+
+$('adImgs').onchange=function(){
+  var files=this.files;
+  if(!files||!files.length){$('adImgNames').textContent='کوئی تصویر منتخب نہیں کی گئی';return;}
+  var names=[];for(var i=0;i<files.length;i++)names.push(files[i].name);
+  $('adImgNames').textContent='منتخب تصاویر ('+files.length+'): '+names.join('، ');
+};
+
+$('subAd').onclick=function(){
+  var sel=$('adCat').options[$('adCat').selectedIndex];
+  var catText=sel.text;
+  var fee=sel.getAttribute('data-fee');
+  var title=$('adTitle').value.trim();
+  var price=$('adPrice').value.trim();
+  var vid=$('adVid').value.trim();
+  var desc=$('adDesc').value.trim();
+  var imgs=$('adImgNames').textContent;
+  if(!title||!price||!desc)return ts("عنوان، قیمت/کرایہ اور تفصیل درج کریں۔",1);
+  var text="السلام علیکم! آل ہوم پراپرٹی اشتہار:\n• قسم: "+catText+"\n• فیس: "+fee+" روپے ("+C.holder+")\n• عنوان: "+title+"\n• قیمت/کرایہ: "+price+"\n• تفصیل: "+desc+"\n• ویڈیو لنک: "+(vid||"واٹس ایپ پر بھیجوں گا")+"\n• تصاویر: "+imgs+"\n\nفیس کی رسید ساتھ بھیج رہا ہوں۔";
+  window.open("https://wa.me/"+C.wa+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+};
+
 ['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
 $('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$('cpJ').onclick=function(){cp(C.jc);};
 $('bF').onsubmit=function(e){e.preventDefault();if(st.m==='srv'&&!st.s.size)return ts("کم از کم ایک سروس چنیں۔",1);if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);var u=up();$('wR').classList.remove('h');window.open(u,'_blank','noopener,noreferrer');};
-$('nS').onclick=function(){(st.m==='srv'?$('sS'):$('rS')).scrollIntoView({behavior:'smooth'});};$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
-$('aB').onclick=function(){$('pI').value='';$('pF').classList.remove('h');$('aP').classList.add('h');$('aM').classList.remove('h');};$('aC').onclick=function(){$('aM').classList.add('h');};
+$('nS').onclick=function(){(st.m==='srv'?$('sS'):$('rS')).scrollIntoView({behavior:'smooth'});};
+$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
+$('aB').onclick=function(){$('pI').value='';$('pF').classList.remove('h');$('aP').classList.add('h');$('aM').classList.remove('h');};
+$('aC').onclick=function(){$('aM').classList.add('h');};
 $('pF').onsubmit=function(e){e.preventDefault();if($('pI').value.trim()===C.pin){$('pF').classList.add('h');$('aP').classList.remove('h');$('aE').value=C.ep;$('aJ').value=C.jc;}else ts("غلط پن!",1);};
 $('aS').onclick=function(){if($('aE').value.trim())C.ep=$('aE').value.trim();if($('aJ').value.trim())C.jc=$('aJ').value.trim();try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc}));}catch(e){}$('aM').classList.add('h');rf();ts("محفوظ ہو گیا!",0);};
 $('aR').onclick=function(){try{localStorage.removeItem('ah_cfg');}catch(e){}C.ep="0333-8744688";C.jc="0321-6132488";$('aE').value=C.ep;$('aJ').value=C.jc;rf();};
 md();rf();
-})();<!-- =========================================================
-     پراپرٹی اور گھروں کے اشتہارات کا نیا سیکشن
-     ========================================================= -->
-<section id="property-section" dir="rtl" style="max-width:760px; margin:24px auto; padding:16px; font-family:system-ui, -apple-system, sans-serif;">
-  <div style="background:#0f766e; color:#fff; padding:18px; border-radius:16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-    <div>
-      <h2 style="margin:0 0 4px 0; font-size:1.3rem;">🏠 پراپرٹی و گھر برائے فروخت / کرایہ</h2>
-      <p style="margin:0; font-size:0.9rem; opacity:0.92;">تصدیق شدہ گھر، کرایہ دار پراپرٹی اور ویڈیو ٹور دیکھیں</p>
-    </div>
-    <button onclick="togglePostAdForm()" style="background:#facc15; color:#0f172a; border:none; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer;">
-      + اپنا گھر یہاں لگوائیں
-    </button>
-  </div>
-
-  <!-- کسٹمر کے لیے ایڈ لگوانے اور ایزی پیسہ فیس کا فارم -->
-  <div id="postAdBox" style="display:none; background:#ffffff; border:2px solid #0f766e; border-radius:16px; padding:16px; margin-bottom:18px; box-shadow:0 6px 20px rgba(0,0,0,0.06);">
-    <h3 style="margin:0 0 8px 0; color:#115e59;">اپنے گھر کا اشتہار ایپ پر لگوائیں</h3>
-    <div style="background:#fef9c3; border:1px solid #fde047; padding:10px 12px; border-radius:10px; font-size:0.88rem; margin-bottom:12px; color:#713f12;">
-      <strong>اشتہار فیس: 500 روپے (30 دن کے لیے)</strong><br/>
-      ایزی پیسہ نمبر: <strong dir="ltr">0333-8744688</strong> (اکاؤنٹ نام: ال ہوم کسٹمر سروس)<br/>
-      فیس بھیج کر نیچے فارم بھریں اور واٹس ایپ پر اسکرین شاٹ بھیج دیں، آپ کا گھر فوراً ایپ پر لائیو کر دیا جائے گا۔
-    </div>
-
-    <div style="display:grid; gap:10px;">
-      <select id="adType" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;">
-        <option value="برائے فروخت (کرایہ پر چڑھا ہوا گھر)">برائے فروخت (کرایہ پر چڑھا ہوا گھر)</option>
-        <option value="برائے فروخت (خالی گھر / پلاٹ)">برائے فروخت (خالی گھر / پلاٹ)</option>
-        <option value="برائے کرایہ">برائے کرایہ</option>
-      </select>
-      <input type="text" id="adTitle" placeholder="گھر کا عنوان (مثلاً: 5 مرلہ ڈبل اسٹوری گھر، سیالکوٹ)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
-      <input type="text" id="adPrice" placeholder="قیمت یا ماہانہ کرایہ (مثلاً: قیمت 1 کروڑ 20 لاکھ / کرایہ 35,000)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
-      <input type="text" id="adDetails" placeholder="مکمل تفصیل (کمرے، باتھ روم، میٹر، لوکیشن)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
-      <input type="url" id="adVideoLink" placeholder="فیس بک یا یوٹیوب ویڈیو کا لنک (اگر بنائی ہو)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
-      <button onclick="sendAdToWhatsApp()" style="background:#16a34a; color:#fff; border:none; padding:12px; border-radius:10px; font-weight:700; font-size:0.95rem; cursor:pointer;">
-        تفصیل واٹس ایپ پر بھیجیں (ایڈ ایکٹو کروائیں)
-      </button>
-    </div>
-  </div>
-
-  <!-- لگائے گئے گھروں کی فہرست -->
-  <div id="propertyListContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;"></div>
-</section>
-
-<script>
-  const PROPERTY_WHATSAPP = "923216132488";
-
-  const PROPERTY_ADS = [
-    {
-      tag: "برائے فروخت (ماہانہ کرایہ جاری)",
-      title: "5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",
-      price: "قیمت: 1 کروڑ 15 لاکھ روپے (موجودہ کرایہ: 32,000/ماہ)",
-      details: "4 کمرے، 3 باتھ روم، 2 کچن، بجلی اور گیس میٹر نصب، کشادہ گلی، بہترین رہائشی لوکیشن۔",
-      image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",
-      videoUrl: "https://www.youtube.com/"
-    }
-  ];
-
-  function renderPropertyAds() {
-    const box = document.getElementById("propertyListContainer");
-    box.innerHTML = PROPERTY_ADS.map(ad => `
-      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,0.04);">
-        <div style="position:relative; height:190px; background:#e2e8f0;">
-          <img src="${ad.image}" alt="${ad.title}" style="width:100%; height:100%; object-fit:cover;" />
-          <span style="position:absolute; top:10px; right:10px; background:#0f766e; color:#fff; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">
-            ${ad.tag}
-          </span>
-        </div>
-        <div style="padding:14px;">
-          <h3 style="margin:0 0 6px 0; font-size:1.05rem; color:#0f172a;">${ad.title}</h3>
-          <div style="font-weight:800; color:#115e59; font-size:0.98rem; margin-bottom:6px;">${ad.price}</div>
-          <p style="margin:0 0 12px 0; font-size:0.86rem; color:#475569; line-height:1.5;">${ad.details}</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${ad.videoUrl ? `<a href="${ad.videoUrl}" target="_blank" style="flex:1; text-align:center; background:#1e293b; color:#fff; text-decoration:none; padding:9px 10px; border-radius:10px; font-size:0.85rem; font-weight:600;">▶ ویڈیو دیکھیں</a>` : ""}
-            <a href="https://wa.me/${PROPERTY_WHATSAPP}?text=${encodeURIComponent("السلام علیکم! مجھے اس پراپرٹی کی تفصیل اور وزٹ کرنا ہے:\n• " + ad.title + "\n• " + ad.price)}" target="_blank" style="flex:1; text-align:center; background:#16a34a; color:#fff; text-decoration:none; padding:9px 10px; border-radius:10px; font-size:0.85rem; font-weight:700;">واٹس ایپ رابطہ</a>
-          </div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function togglePostAdForm() {
-    const el = document.getElementById("postAdBox");
-    el.style.display = el.style.display === "none" ? "block" : "none";
-  }
-
-  function sendAdToWhatsApp() {
-    const type = document.getElementById("adType").value;
-    const title = document.getElementById("adTitle").value.trim();
-    const price = document.getElementById("adPrice").value.trim();
-    const details = document.getElementById("adDetails").value.trim();
-    const video = document.getElementById("adVideoLink").value.trim();
-
-    if (!title || !price) {
-      alert("براہِ کرم گھر کا عنوان اور قیمت ضرور لکھیں۔");
-      return;
-    }
-
-    const msg = `السلام علیکم! مجھے ال ہوم سروسز ایپ پر اپنا پراپرٹی اشتہار لگوانا ہے:\n• قسم: ${type}\n• عنوان: ${title}\n• قیمت/کرایہ: ${price}\n• تفصیل: ${details || "—"}\n• ویڈیو لنک: ${video || "نہیں دیا"}\n\nمیں اشتہار کی فیس ایزی پیسہ/جاز کیش پر بھیج کر اسکرین شاٹ شیئر کر رہا ہوں۔`;
-    window.open(`https://wa.me/${PROPERTY_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-  }
-
-  renderPropertyAds();
-</script>
-
+})();
 </script></body></html>
