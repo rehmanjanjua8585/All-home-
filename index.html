@@ -58,28 +58,28 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .py,.fee-box,.intl-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}.pc img{width:100%;height:170px;object-fit:cover;display:block}
 .mini-sel{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:5px 6px;font-size:11px;font-weight:700;cursor:pointer}
-.hd-logo{width:76px;height:40px;display:block;flex-shrink:0}
-.hero-logo{width:230px;max-width:84vw;height:auto;display:inline-block;margin-bottom:8px}
-.splash-logo{width:265px;max-width:88vw;height:auto}
+.hd-logo{width:92px;height:40px;display:block;flex-shrink:0}
+.hero-logo{width:260px;max-width:88vw;height:auto;display:inline-block;margin-bottom:8px}
+.splash-logo{width:295px;max-width:90vw;height:auto}
 </style></head><body data-theme="antique">
 <div id="fxLayer"></div>
 
-<!-- مکمل لوگو SVG ٹیمپلیٹ: بغیر فکسڈ بیک گراؤنڈ (تھیم کے مطابق رنگ بدلے گا) -->
+<!-- مکمل لوگو SVG ٹیمپلیٹ: سرخ چھت/پلگ + مکمل ALL HOME + CUSTOMER SERVICES -->
 <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
   <defs>
     <g id="ahLogoFull">
       <!-- سرخ چھت اور چمنی -->
-      <path d="M58 112 L148 38 L238 112 L219 112 L148 54 L77 112 Z" fill="#d9161e"/>
-      <rect x="196" y="42" width="17" height="28" rx="2" fill="#d9161e"/>
+      <path d="M44 112 L134 38 L224 112 L205 112 L134 54 L63 112 Z" fill="#d9161e"/>
+      <rect x="182" y="42" width="17" height="28" rx="2" fill="#d9161e"/>
       <!-- سرخ پلگ اور نیچے لکیر -->
-      <path d="M108 78 L134 78 L134 138 L108 138 Q91 138 91 121 L91 95 Q91 78 108 78 Z" fill="#d9161e"/>
-      <rect x="134" y="89" width="17" height="7" rx="2" fill="#d9161e"/>
-      <rect x="134" y="121" width="17" height="7" rx="2" fill="#d9161e"/>
-      <path d="M78 112 L78 152 Q78 172 98 172 L404 172 L404 181 L96 181 Q68 181 68 152 L68 112 Z" fill="#d9161e"/>
+      <path d="M94 78 L120 78 L120 138 L94 138 Q77 138 77 121 L77 95 Q77 78 94 78 Z" fill="#d9161e"/>
+      <rect x="120" y="89" width="17" height="7" rx="2" fill="#d9161e"/>
+      <rect x="120" y="121" width="17" height="7" rx="2" fill="#d9161e"/>
+      <path d="M64 112 L64 152 Q64 172 84 172 L476 172 L476 181 L82 181 Q54 181 54 152 L54 112 Z" fill="#d9161e"/>
       <!-- ALL HOME -->
-      <text x="158" y="148" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="45" letter-spacing="1.2">ALL HOME</text>
+      <text x="148" y="148" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="41" letter-spacing="1">ALL HOME</text>
       <!-- CUSTOMER SERVICES -->
-      <text x="252" y="213" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="26" letter-spacing="1.2">CUSTOMER SERVICES</text>
+      <text x="275" y="212" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="25" letter-spacing="1.2">CUSTOMER SERVICES</text>
     </g>
   </defs>
 </svg>
@@ -87,7 +87,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <!-- اوپننگ انٹرنس اسپلش -->
 <div id="introSplash" onclick="this.style.display='none'">
   <div class="intro-rise-spin">
-    <svg class="splash-logo" viewBox="0 0 460 220" role="img" aria-label="All Home Customer Services Logo">
+    <svg class="splash-logo" viewBox="0 0 520 220" role="img" aria-label="All Home Customer Services Logo">
       <use href="#ahLogoFull"></use>
     </svg>
     <div id="welcomeBanner" class="welcome-badge">Welcome to All Home Customer Services</div>
@@ -95,11 +95,11 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </div>
 </div>
 
-<header class="hd"><div class="w r" style="padding:8px 10px"><div style="display:flex;align-items:center;gap:7px;min-width:0"><svg class="hd-logo" viewBox="0 0 460 220" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg><div style="min-width:0"><b id="brandName" style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All Home Customer Services</b><span id="brandSub" style="font-size:10px;color:var(--a2);font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">آل ہوم کسٹمر سروسز</span></div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><select id="langSel" class="mini-sel"><option value="ur">اردو</option><option value="en">EN</option><option value="zh">中文</option><option value="da">DA</option><option value="ar">عربي</option><option value="es">ES</option><option value="fr">FR</option></select><button id="aB" type="button" class="bt bd">⚙️</button><a id="callBtn" href="tel:+923216132488" class="bt br">کال کریں</a></div></div></header>
+<header class="hd"><div class="w r" style="padding:8px 10px"><div style="display:flex;align-items:center;gap:7px;min-width:0"><svg class="hd-logo" viewBox="0 0 520 220" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg><div style="min-width:0"><b id="brandName" style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All Home Customer Services</b><span id="brandSub" style="font-size:10px;color:var(--a2);font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">آل ہوم کسٹمر سروسز</span></div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><select id="langSel" class="mini-sel"><option value="ur">اردو</option><option value="en">EN</option><option value="zh">中文</option><option value="da">DA</option><option value="ar">عربي</option><option value="es">ES</option><option value="fr">FR</option></select><button id="aB" type="button" class="bt bd">⚙️</button><a id="callBtn" href="tel:+923216132488" class="bt br">کال کریں</a></div></div></header>
 <main class="w">
 <div id="ts" class="ts h"></div>
 <section class="bx" style="text-align:center;border-color:var(--acc)">
-  <svg class="hero-logo" viewBox="0 0 460 220" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
+  <svg class="hero-logo" viewBox="0 0 520 220" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
   <h2 id="heroTitle" style="font-size:16px;font-weight:800;margin-bottom:4px">Welcome to All Home Customer Services</h2>
   <p id="heroSub" style="font-size:12px;color:var(--mu)">گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔</p>
 </section>
