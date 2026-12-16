@@ -33,7 +33,7 @@ body[data-theme="rose"]{--bg:radial-gradient(circle at top,#290812,#080204);--ca
   100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
 }
 .welcome-badge{
-  font-size:16px;font-weight:800;
+  font-size:15px;font-weight:800;
   color:#f3d26b;background:rgba(212,175,55,.12);
   border:1px solid rgba(212,175,55,.45);
   padding:6px 16px;border-radius:999px;
@@ -41,7 +41,7 @@ body[data-theme="rose"]{--bg:radial-gradient(circle at top,#290812,#080204);--ca
 
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.h{display:none!important}.w{max-width:540px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
 .hd{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--bd)}.r{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.bt{border:none;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.br{background:var(--acc);color:var(--at)}.bd{background:var(--c2);border:1px solid var(--bd)}.bg{background:#25D366;color:#05140a;font-weight:800}.ba{background:var(--a2);color:#171105;font-weight:800}
+.bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.br{background:var(--acc);color:var(--at)}.bd{background:var(--c2);border:1px solid var(--bd)}.bg{background:#25D366;color:#05140a;font-weight:800}.ba{background:var(--a2);color:#171105;font-weight:800}
 .bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px}
 .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
 .t{padding:8px;border-radius:8px;border:none;background:none;color:var(--mu);font-size:13px;font-weight:700;cursor:pointer}.t.on{background:var(--acc);color:var(--at)}
@@ -57,46 +57,52 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}.ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
 .py,.fee-box,.intl-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}.pc img{width:100%;height:170px;object-fit:cover;display:block}
-.mini-sel{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:5px 6px;font-size:11px;font-weight:700;cursor:pointer}
-.hd-logo{width:100px;height:40px;border-radius:7px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
-.hero-logo{width:280px;max-width:90vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.splash-logo{width:305px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
+.mini-sel{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:4px 5px;font-size:11px;font-weight:700;cursor:pointer}
+
+.hd-brand-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.hd-logo{width:88px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
+.hd-title-box{min-width:0;flex:1}
+.hd-title-main{font-size:10.5px;font-weight:800;line-height:1.2;display:block;white-space:normal;word-break:break-word}
+.hd-title-sub{font-size:9.5px;color:var(--a2);font-weight:700;line-height:1.25;display:block;white-space:normal}
+
+.hero-logo{width:290px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.splash-logo{width:315px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 </style></head><body data-theme="antique">
 <div id="fxLayer"></div>
 
-<!-- صاف اور متوازن لوگو: سیاہ بیک گراؤنڈ + سرخ چھت/پلگ/کیبل + مکمل ALL HOME + CUSTOMER SERVICES -->
+<!-- متوازن اور مکمل لوگو: سیاہ بیک گراؤنڈ + سرخ چھت/پلگ/کیبل + درمیانے سائز کے صاف ALL HOME + CUSTOMER SERVICES -->
 <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
   <defs>
     <g id="ahLogoFull">
-      <rect x="0" y="0" width="600" height="240" rx="18" fill="#050505"/>
+      <rect x="0" y="0" width="640" height="240" rx="18" fill="#050505"/>
       <!-- سرخ چھت اور چمنی -->
-      <path d="M40 104 L128 32 L216 104 L198 104 L128 46 L58 104 Z" fill="#d9161e"/>
-      <rect x="172" y="38" width="15" height="26" rx="2" fill="#d9161e"/>
+      <path d="M56 104 L148 30 L240 104 L220 104 L148 45 L76 104 Z" fill="#d9161e"/>
+      <rect x="196" y="36" width="16" height="28" rx="2" fill="#d9161e"/>
       <!-- بائیں کیبل، پلگ اور نیچے ریڈ لائن -->
-      <path d="M46 104 L46 142 Q46 162 66 162 L560 162 L560 170 L64 170 Q38 170 38 142 L38 104 Z" fill="#d9161e"/>
-      <path d="M84 78 L108 78 L108 136 L84 136 Q68 136 68 120 L68 94 Q68 78 84 78 Z" fill="#d9161e"/>
-      <rect x="108" y="88" width="16" height="6" rx="2" fill="#d9161e"/>
-      <rect x="108" y="120" width="16" height="6" rx="2" fill="#d9161e"/>
+      <path d="M64 104 L64 142 Q64 162 84 162 L588 162 L588 170 L82 170 Q56 170 56 142 L56 104 Z" fill="#d9161e"/>
+      <path d="M102 78 L128 78 L128 136 L102 136 Q86 136 86 120 L86 94 Q86 78 102 78 Z" fill="#d9161e"/>
+      <rect x="128" y="88" width="16" height="6" rx="2" fill="#d9161e"/>
+      <rect x="128" y="120" width="16" height="6" rx="2" fill="#d9161e"/>
 
-      <!-- ویکٹر حروف: A L L   H O M E -->
+      <!-- متوازن ویکٹر حروف (تھوڑے چھوٹے اور صاف): A L L   H O M E -->
       <!-- A -->
-      <path d="M138 142 L153 96 L165 96 L180 142 L169 142 L166 132 L151 132 L148 142 Z M154 123 L163 123 L159 108 Z" fill="#ffffff"/>
+      <path d="M158 140 L170 102 L180 102 L192 140 L183 140 L180.5 131.5 L169.5 131.5 L167 140 Z M171.5 124 L178.5 124 L175 111.5 Z" fill="#ffffff"/>
       <!-- L -->
-      <path d="M186 96 L197 96 L197 133 L214 133 L214 142 L186 142 Z" fill="#ffffff"/>
+      <path d="M198 102 L207 102 L207 132 L221 132 L221 140 L198 140 Z" fill="#ffffff"/>
       <!-- L -->
-      <path d="M220 96 L231 96 L231 133 L248 133 L248 142 L220 142 Z" fill="#ffffff"/>
+      <path d="M227 102 L236 102 L236 132 L250 132 L250 140 L227 140 Z" fill="#ffffff"/>
 
       <!-- H -->
-      <path d="M270 96 L281 96 L281 114 L296 114 L296 96 L307 96 L307 142 L296 142 L296 123 L281 123 L281 142 L270 142 Z" fill="#ffffff"/>
+      <path d="M270 102 L279 102 L279 117 L292 117 L292 102 L301 102 L301 140 L292 140 L292 125 L279 125 L279 140 L270 140 Z" fill="#ffffff"/>
       <!-- O -->
-      <path d="M335 95 C350 95 358 105 358 119 C358 133 350 143 335 143 C320 143 312 133 312 119 C312 105 320 95 335 95 Z M335 104 C327 104 323 110 323 119 C323 128 327 134 335 134 C343 134 347 128 347 119 C347 110 343 104 335 104 Z" fill="#ffffff"/>
+      <path d="M325 101 C338 101 345 109.5 345 121 C345 132.5 338 141 325 141 C312 141 305 132.5 305 121 C305 109.5 312 101 325 101 Z M325 108.5 C318 108.5 314.5 113.5 314.5 121 C314.5 128.5 318 133.5 325 133.5 C332 133.5 335.5 128.5 335.5 121 C335.5 113.5 332 108.5 325 108.5 Z" fill="#ffffff"/>
       <!-- M -->
-      <path d="M365 96 L378 96 L387 122 L396 96 L409 96 L409 142 L399 142 L399 112 L390 137 L384 137 L375 112 L375 142 L365 142 Z" fill="#ffffff"/>
+      <path d="M352 102 L363 102 L371 124 L379 102 L390 102 L390 140 L381.5 140 L381.5 115 L373.5 136 L368.5 136 L360.5 115 L360.5 140 L352 140 Z" fill="#ffffff"/>
       <!-- E -->
-      <path d="M417 96 L446 96 L446 105 L428 105 L428 114 L444 114 L444 123 L428 123 L428 133 L447 133 L447 142 L417 142 Z" fill="#ffffff"/>
+      <path d="M398 102 L422 102 L422 109.5 L407 109.5 L407 117 L420.5 117 L420.5 124.5 L407 124.5 L407 132.5 L423 132.5 L423 140 L398 140 Z" fill="#ffffff"/>
 
       <!-- CUSTOMER SERVICES -->
-      <text x="320" y="206" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="25" letter-spacing="1.2">CUSTOMER SERVICES</text>
+      <text x="342" y="206" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="23" letter-spacing="1.1">CUSTOMER SERVICES</text>
     </g>
   </defs>
 </svg>
@@ -104,7 +110,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <!-- اوپننگ انٹرنس اسپلش -->
 <div id="introSplash" onclick="this.style.display='none'">
   <div class="intro-rise-spin">
-    <svg class="splash-logo" viewBox="0 0 600 240" role="img" aria-label="All Home Customer Services Logo">
+    <svg class="splash-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Customer Services Logo">
       <use href="#ahLogoFull"></use>
     </svg>
     <div id="welcomeBanner" class="welcome-badge">Welcome to All Home Customer Services</div>
@@ -112,11 +118,27 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </div>
 </div>
 
-<header class="hd"><div class="w r" style="padding:8px 10px"><div style="display:flex;align-items:center;gap:7px;min-width:0"><svg class="hd-logo" viewBox="0 0 600 240" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg><div style="min-width:0"><b id="brandName" style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">All Home Customer Services</b><span id="brandSub" style="font-size:10px;color:var(--a2);font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">آل ہوم کسٹمر سروسز</span></div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><select id="langSel" class="mini-sel"><option value="ur">اردو</option><option value="en">EN</option><option value="zh">中文</option><option value="da">DA</option><option value="ar">عربي</option><option value="es">ES</option><option value="fr">FR</option></select><button id="aB" type="button" class="bt bd">⚙️</button><a id="callBtn" href="tel:+923216132488" class="bt br">کال کریں</a></div></div></header>
+<header class="hd">
+  <div class="w r" style="padding:7px 10px">
+    <div class="hd-brand-wrap">
+      <svg class="hd-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg>
+      <div class="hd-title-box">
+        <b id="brandName" class="hd-title-main">All Home Customer Services</b>
+        <span id="brandSub" class="hd-title-sub">آل ہوم کسٹمر سروسز</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+      <select id="langSel" class="mini-sel"><option value="ur">اردو</option><option value="en">EN</option><option value="zh">中文</option><option value="da">DA</option><option value="ar">عربي</option><option value="es">ES</option><option value="fr">FR</option></select>
+      <button id="aB" type="button" class="bt bd">⚙️</button>
+      <a id="callBtn" href="tel:+923216132488" class="bt br">کال کریں</a>
+    </div>
+  </div>
+</header>
+
 <main class="w">
 <div id="ts" class="ts h"></div>
 <section class="bx" style="text-align:center;border-color:var(--acc)">
-  <svg class="hero-logo" viewBox="0 0 600 240" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
+  <svg class="hero-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
   <h2 id="heroTitle" style="font-size:16px;font-weight:800;margin-bottom:4px">Welcome to All Home Customer Services</h2>
   <p id="heroSub" style="font-size:12px;color:var(--mu)">گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔</p>
 </section>
