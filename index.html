@@ -67,5 +67,108 @@ $('pF').onsubmit=function(e){e.preventDefault();if($('pI').value.trim()===C.pin)
 $('aS').onclick=function(){if($('aE').value.trim())C.ep=$('aE').value.trim();if($('aJ').value.trim())C.jc=$('aJ').value.trim();try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc}));}catch(e){}$('aM').classList.add('h');rf();ts("محفوظ ہو گیا!",0);};
 $('aR').onclick=function(){try{localStorage.removeItem('ah_cfg');}catch(e){}C.ep="0333-8744688";C.jc="0321-6132488";$('aE').value=C.ep;$('aJ').value=C.jc;rf();};
 md();rf();
-})();
+})();<!-- =========================================================
+     پراپرٹی اور گھروں کے اشتہارات کا نیا سیکشن
+     ========================================================= -->
+<section id="property-section" dir="rtl" style="max-width:760px; margin:24px auto; padding:16px; font-family:system-ui, -apple-system, sans-serif;">
+  <div style="background:#0f766e; color:#fff; padding:18px; border-radius:16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>
+      <h2 style="margin:0 0 4px 0; font-size:1.3rem;">🏠 پراپرٹی و گھر برائے فروخت / کرایہ</h2>
+      <p style="margin:0; font-size:0.9rem; opacity:0.92;">تصدیق شدہ گھر، کرایہ دار پراپرٹی اور ویڈیو ٹور دیکھیں</p>
+    </div>
+    <button onclick="togglePostAdForm()" style="background:#facc15; color:#0f172a; border:none; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer;">
+      + اپنا گھر یہاں لگوائیں
+    </button>
+  </div>
+
+  <!-- کسٹمر کے لیے ایڈ لگوانے اور ایزی پیسہ فیس کا فارم -->
+  <div id="postAdBox" style="display:none; background:#ffffff; border:2px solid #0f766e; border-radius:16px; padding:16px; margin-bottom:18px; box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+    <h3 style="margin:0 0 8px 0; color:#115e59;">اپنے گھر کا اشتہار ایپ پر لگوائیں</h3>
+    <div style="background:#fef9c3; border:1px solid #fde047; padding:10px 12px; border-radius:10px; font-size:0.88rem; margin-bottom:12px; color:#713f12;">
+      <strong>اشتہار فیس: 500 روپے (30 دن کے لیے)</strong><br/>
+      ایزی پیسہ نمبر: <strong dir="ltr">0333-8744688</strong> (اکاؤنٹ نام: ال ہوم کسٹمر سروس)<br/>
+      فیس بھیج کر نیچے فارم بھریں اور واٹس ایپ پر اسکرین شاٹ بھیج دیں، آپ کا گھر فوراً ایپ پر لائیو کر دیا جائے گا۔
+    </div>
+
+    <div style="display:grid; gap:10px;">
+      <select id="adType" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;">
+        <option value="برائے فروخت (کرایہ پر چڑھا ہوا گھر)">برائے فروخت (کرایہ پر چڑھا ہوا گھر)</option>
+        <option value="برائے فروخت (خالی گھر / پلاٹ)">برائے فروخت (خالی گھر / پلاٹ)</option>
+        <option value="برائے کرایہ">برائے کرایہ</option>
+      </select>
+      <input type="text" id="adTitle" placeholder="گھر کا عنوان (مثلاً: 5 مرلہ ڈبل اسٹوری گھر، سیالکوٹ)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
+      <input type="text" id="adPrice" placeholder="قیمت یا ماہانہ کرایہ (مثلاً: قیمت 1 کروڑ 20 لاکھ / کرایہ 35,000)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
+      <input type="text" id="adDetails" placeholder="مکمل تفصیل (کمرے، باتھ روم، میٹر، لوکیشن)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
+      <input type="url" id="adVideoLink" placeholder="فیس بک یا یوٹیوب ویڈیو کا لنک (اگر بنائی ہو)" style="padding:10px; border:1px solid #cbd5e1; border-radius:10px;" />
+      <button onclick="sendAdToWhatsApp()" style="background:#16a34a; color:#fff; border:none; padding:12px; border-radius:10px; font-weight:700; font-size:0.95rem; cursor:pointer;">
+        تفصیل واٹس ایپ پر بھیجیں (ایڈ ایکٹو کروائیں)
+      </button>
+    </div>
+  </div>
+
+  <!-- لگائے گئے گھروں کی فہرست -->
+  <div id="propertyListContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;"></div>
+</section>
+
+<script>
+  const PROPERTY_WHATSAPP = "923216132488";
+
+  const PROPERTY_ADS = [
+    {
+      tag: "برائے فروخت (ماہانہ کرایہ جاری)",
+      title: "5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",
+      price: "قیمت: 1 کروڑ 15 لاکھ روپے (موجودہ کرایہ: 32,000/ماہ)",
+      details: "4 کمرے، 3 باتھ روم، 2 کچن، بجلی اور گیس میٹر نصب، کشادہ گلی، بہترین رہائشی لوکیشن۔",
+      image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",
+      videoUrl: "https://www.youtube.com/"
+    }
+  ];
+
+  function renderPropertyAds() {
+    const box = document.getElementById("propertyListContainer");
+    box.innerHTML = PROPERTY_ADS.map(ad => `
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,0.04);">
+        <div style="position:relative; height:190px; background:#e2e8f0;">
+          <img src="${ad.image}" alt="${ad.title}" style="width:100%; height:100%; object-fit:cover;" />
+          <span style="position:absolute; top:10px; right:10px; background:#0f766e; color:#fff; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">
+            ${ad.tag}
+          </span>
+        </div>
+        <div style="padding:14px;">
+          <h3 style="margin:0 0 6px 0; font-size:1.05rem; color:#0f172a;">${ad.title}</h3>
+          <div style="font-weight:800; color:#115e59; font-size:0.98rem; margin-bottom:6px;">${ad.price}</div>
+          <p style="margin:0 0 12px 0; font-size:0.86rem; color:#475569; line-height:1.5;">${ad.details}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${ad.videoUrl ? `<a href="${ad.videoUrl}" target="_blank" style="flex:1; text-align:center; background:#1e293b; color:#fff; text-decoration:none; padding:9px 10px; border-radius:10px; font-size:0.85rem; font-weight:600;">▶ ویڈیو دیکھیں</a>` : ""}
+            <a href="https://wa.me/${PROPERTY_WHATSAPP}?text=${encodeURIComponent("السلام علیکم! مجھے اس پراپرٹی کی تفصیل اور وزٹ کرنا ہے:\n• " + ad.title + "\n• " + ad.price)}" target="_blank" style="flex:1; text-align:center; background:#16a34a; color:#fff; text-decoration:none; padding:9px 10px; border-radius:10px; font-size:0.85rem; font-weight:700;">واٹس ایپ رابطہ</a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function togglePostAdForm() {
+    const el = document.getElementById("postAdBox");
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  }
+
+  function sendAdToWhatsApp() {
+    const type = document.getElementById("adType").value;
+    const title = document.getElementById("adTitle").value.trim();
+    const price = document.getElementById("adPrice").value.trim();
+    const details = document.getElementById("adDetails").value.trim();
+    const video = document.getElementById("adVideoLink").value.trim();
+
+    if (!title || !price) {
+      alert("براہِ کرم گھر کا عنوان اور قیمت ضرور لکھیں۔");
+      return;
+    }
+
+    const msg = `السلام علیکم! مجھے ال ہوم سروسز ایپ پر اپنا پراپرٹی اشتہار لگوانا ہے:\n• قسم: ${type}\n• عنوان: ${title}\n• قیمت/کرایہ: ${price}\n• تفصیل: ${details || "—"}\n• ویڈیو لنک: ${video || "نہیں دیا"}\n\nمیں اشتہار کی فیس ایزی پیسہ/جاز کیش پر بھیج کر اسکرین شاٹ شیئر کر رہا ہوں۔`;
+    window.open(`https://wa.me/${PROPERTY_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  renderPropertyAds();
+</script>
+
 </script></body></html>
