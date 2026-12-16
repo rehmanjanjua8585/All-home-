@@ -60,49 +60,60 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .mini-sel{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:4px 5px;font-size:11px;font-weight:700;cursor:pointer}
 
 .hd-brand-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
-.hd-logo{width:88px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
+.hd-logo{width:92px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
 .hd-title-box{min-width:0;flex:1}
 .hd-title-main{font-size:10.5px;font-weight:800;line-height:1.2;display:block;white-space:normal;word-break:break-word}
 .hd-title-sub{font-size:9.5px;color:var(--a2);font-weight:700;line-height:1.25;display:block;white-space:normal}
 
-.hero-logo{width:290px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.splash-logo{width:315px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
+.hero-logo{width:300px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.splash-logo{width:320px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 </style></head><body data-theme="antique">
 <div id="fxLayer"></div>
 
-<!-- متوازن اور مکمل لوگو: سیاہ بیک گراؤنڈ + سرخ چھت/پلگ/کیبل + درمیانے سائز کے صاف ALL HOME + CUSTOMER SERVICES -->
+<!-- الگ حصوں والا لوگو: سیاہ بیک گراؤنڈ + الگ چھت و چمنی + الگ تھری پن پلگ/شُو + کیبل + ALL HOME + CUSTOMER SERVICES -->
 <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
   <defs>
     <g id="ahLogoFull">
-      <rect x="0" y="0" width="640" height="240" rx="18" fill="#050505"/>
-      <!-- سرخ چھت اور چمنی -->
-      <path d="M56 104 L148 30 L240 104 L220 104 L148 45 L76 104 Z" fill="#d9161e"/>
-      <rect x="196" y="36" width="16" height="28" rx="2" fill="#d9161e"/>
-      <!-- بائیں کیبل، پلگ اور نیچے ریڈ لائن -->
-      <path d="M64 104 L64 142 Q64 162 84 162 L588 162 L588 170 L82 170 Q56 170 56 142 L56 104 Z" fill="#d9161e"/>
-      <path d="M102 78 L128 78 L128 136 L102 136 Q86 136 86 120 L86 94 Q86 78 102 78 Z" fill="#d9161e"/>
-      <rect x="128" y="88" width="16" height="6" rx="2" fill="#d9161e"/>
-      <rect x="128" y="120" width="16" height="6" rx="2" fill="#d9161e"/>
+      <rect x="0" y="0" width="660" height="245" rx="18" fill="#050505"/>
 
-      <!-- متوازن ویکٹر حروف (تھوڑے چھوٹے اور صاف): A L L   H O M E -->
+      <!-- 1. الگ سرخ چھت اور چمنی -->
+      <path d="M52 102 L146 28 L240 102 L222 102 L146 42 L70 102 Z" fill="#d9161e"/>
+      <rect x="196" y="34" width="16" height="28" rx="2" fill="#d9161e"/>
+
+      <!-- 2. الگ تھری پن شُو / پلگ (دانتوں کے ساتھ) -->
+      <g id="threePinShoe">
+        <!-- پلگ باڈی -->
+        <path d="M98 76 L128 76 L128 142 L98 142 Q80 142 80 124 L80 94 Q80 76 98 76 Z" fill="#d9161e"/>
+        <!-- اوپری پن -->
+        <rect x="128" y="84" width="17" height="6" rx="2" fill="#d9161e"/>
+        <!-- درمیانی پن -->
+        <rect x="128" y="106" width="17" height="6" rx="2" fill="#d9161e"/>
+        <!-- نچلی پن -->
+        <rect x="128" y="128" width="17" height="6" rx="2" fill="#d9161e"/>
+      </g>
+
+      <!-- 3. کیبل اور نیچے کی سرخ لکیر -->
+      <path d="M58 102 L58 148 Q58 168 78 168 L606 168 L606 176 L76 176 Q50 176 50 148 L50 102 Z" fill="#d9161e"/>
+
+      <!-- 4. ویکٹر حروف (تھوڑے چھوٹے اور متوازن): A L L   H O M E -->
       <!-- A -->
-      <path d="M158 140 L170 102 L180 102 L192 140 L183 140 L180.5 131.5 L169.5 131.5 L167 140 Z M171.5 124 L178.5 124 L175 111.5 Z" fill="#ffffff"/>
+      <path d="M166 142 L178 105 L188 105 L200 142 L191 142 L188.5 133.5 L177.5 133.5 L175 142 Z M179.5 126 L186.5 126 L183 114 Z" fill="#ffffff"/>
       <!-- L -->
-      <path d="M198 102 L207 102 L207 132 L221 132 L221 140 L198 140 Z" fill="#ffffff"/>
+      <path d="M206 105 L215 105 L215 134 L229 134 L229 142 L206 142 Z" fill="#ffffff"/>
       <!-- L -->
-      <path d="M227 102 L236 102 L236 132 L250 132 L250 140 L227 140 Z" fill="#ffffff"/>
+      <path d="M235 105 L244 105 L244 134 L258 134 L258 142 L235 142 Z" fill="#ffffff"/>
 
       <!-- H -->
-      <path d="M270 102 L279 102 L279 117 L292 117 L292 102 L301 102 L301 140 L292 140 L292 125 L279 125 L279 140 L270 140 Z" fill="#ffffff"/>
+      <path d="M278 105 L287 105 L287 120 L300 120 L300 105 L309 105 L309 142 L300 142 L300 127 L287 127 L287 142 L278 142 Z" fill="#ffffff"/>
       <!-- O -->
-      <path d="M325 101 C338 101 345 109.5 345 121 C345 132.5 338 141 325 141 C312 141 305 132.5 305 121 C305 109.5 312 101 325 101 Z M325 108.5 C318 108.5 314.5 113.5 314.5 121 C314.5 128.5 318 133.5 325 133.5 C332 133.5 335.5 128.5 335.5 121 C335.5 113.5 332 108.5 325 108.5 Z" fill="#ffffff"/>
+      <path d="M333 104 C346 104 353 112.5 353 123.5 C353 134.5 346 143 333 143 C320 143 313 134.5 313 123.5 C313 112.5 320 104 333 104 Z M333 111.5 C326 111.5 322.5 116.5 322.5 123.5 C322.5 130.5 326 135.5 333 135.5 C340 135.5 343.5 130.5 343.5 123.5 C343.5 116.5 340 111.5 333 111.5 Z" fill="#ffffff"/>
       <!-- M -->
-      <path d="M352 102 L363 102 L371 124 L379 102 L390 102 L390 140 L381.5 140 L381.5 115 L373.5 136 L368.5 136 L360.5 115 L360.5 140 L352 140 Z" fill="#ffffff"/>
+      <path d="M360 105 L371 105 L379 126.5 L387 105 L398 105 L398 142 L389.5 142 L389.5 117.5 L381.5 138 L376.5 138 L368.5 117.5 L368.5 142 L360 142 Z" fill="#ffffff"/>
       <!-- E -->
-      <path d="M398 102 L422 102 L422 109.5 L407 109.5 L407 117 L420.5 117 L420.5 124.5 L407 124.5 L407 132.5 L423 132.5 L423 140 L398 140 Z" fill="#ffffff"/>
+      <path d="M406 105 L430 105 L430 112.5 L415 112.5 L415 120 L428.5 120 L428.5 127.5 L415 127.5 L415 134.5 L431 134.5 L431 142 L406 142 Z" fill="#ffffff"/>
 
-      <!-- CUSTOMER SERVICES -->
-      <text x="342" y="206" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="23" letter-spacing="1.1">CUSTOMER SERVICES</text>
+      <!-- 5. CUSTOMER SERVICES -->
+      <text x="352" y="212" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="23" letter-spacing="1.1">CUSTOMER SERVICES</text>
     </g>
   </defs>
 </svg>
@@ -110,7 +121,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <!-- اوپننگ انٹرنس اسپلش -->
 <div id="introSplash" onclick="this.style.display='none'">
   <div class="intro-rise-spin">
-    <svg class="splash-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Customer Services Logo">
+    <svg class="splash-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services Logo">
       <use href="#ahLogoFull"></use>
     </svg>
     <div id="welcomeBanner" class="welcome-badge">Welcome to All Home Customer Services</div>
@@ -121,7 +132,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <header class="hd">
   <div class="w r" style="padding:7px 10px">
     <div class="hd-brand-wrap">
-      <svg class="hd-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg>
+      <svg class="hd-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg>
       <div class="hd-title-box">
         <b id="brandName" class="hd-title-main">All Home Customer Services</b>
         <span id="brandSub" class="hd-title-sub">آل ہوم کسٹمر سروسز</span>
@@ -138,7 +149,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <main class="w">
 <div id="ts" class="ts h"></div>
 <section class="bx" style="text-align:center;border-color:var(--acc)">
-  <svg class="hero-logo" viewBox="0 0 640 240" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
+  <svg class="hero-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
   <h2 id="heroTitle" style="font-size:16px;font-weight:800;margin-bottom:4px">Welcome to All Home Customer Services</h2>
   <p id="heroSub" style="font-size:12px;color:var(--mu)">گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔</p>
 </section>
