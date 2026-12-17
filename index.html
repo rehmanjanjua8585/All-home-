@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>آل ہوم کسٹمر سروسز — All Home Customer Services</title>
+<html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>All Home کسٹمر سروس — All Home Customer Services</title>
+<meta name="theme-color" content="#d4af37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="All Home کسٹمر سروس">
+<link id="pwaManifestLink" rel="manifest">
+<link id="appleIconLink" rel="apple-touch-icon">
 <style>
 :root{--bg:radial-gradient(circle at top,#1c160a,#070605);--card:#13100b;--c2:#1a150f;--bd:#5c461c;--acc:#d4af37;--a2:#f3d26b;--at:#140f03;--tx:#f7f3e8;--mu:#cbbd9b;--inp:#0b0906}
 body[data-theme="crimson"]{--bg:radial-gradient(circle at top,#26090c,#070304);--card:#16090c;--c2:#1f0d11;--bd:#6e1d28;--acc:#e11d48;--a2:#fda4af;--at:#fff;--tx:#fff5f6;--mu:#e2b8be;--inp:#0c0406}
@@ -120,8 +126,8 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     <div class="hd-brand-wrap">
       <svg class="hd-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Logo"><use href="#ahLogoFull"></use></svg>
       <div class="hd-title-box">
-        <b id="brandName" class="hd-title-main">All Home Customer Services</b>
-        <span id="brandSub" class="hd-title-sub">آل ہوم کسٹمر سروسز</span>
+        <b id="brandName" class="hd-title-main">All Home کسٹمر سروس</b>
+        <span id="brandSub" class="hd-title-sub">All Home Customer Services</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
@@ -136,8 +142,17 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <div id="ts" class="ts h"></div>
 <section class="bx" style="text-align:center;border-color:var(--acc)">
   <svg class="hero-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services"><use href="#ahLogoFull"></use></svg>
-  <h2 id="heroTitle" style="font-size:16px;font-weight:800;margin-bottom:4px">Welcome to All Home Customer Services</h2>
+  <h2 id="heroTitle" style="font-size:16px;font-weight:800;margin-bottom:4px">Welcome to All Home کسٹمر سروس</h2>
   <p id="heroSub" style="font-size:12px;color:var(--mu)">گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔</p>
+  <div style="margin-top:8px">
+    <button id="installAppBtn" type="button" class="bt ba">📲 فون پر ایپ آئیکن بنائیں (Android / iPhone)</button>
+  </div>
+  <div id="iosGuideBox" class="fee-box h" style="text-align:right;margin-top:8px">
+    <b>آئیکن کیسے بنائیں؟</b><br>
+    • <b>Android (Chrome):</b> اوپر <b>⋮</b> (تین نقطے) دبائیں اور <b>Add to Home screen</b> یا <b>Install app</b> چنیں۔<br>
+    • <b>iPhone (Safari):</b> نیچے <b>Share (↑)</b> بٹن دبائیں اور <b>Add to Home Screen</b> چنیں۔<br>
+    آئیکن کا نام: <b>All Home کسٹمر سروس</b>
+  </div>
 </section>
 <div class="tb">
   <button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button>
@@ -172,7 +187,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 </section>
 
 <section id="memS" class="bx h" style="border-color:var(--acc)">
-  <div class="h3"><span class="bar"></span>Al-Home سالانہ ممبرشپ فارم</div>
+  <div class="h3"><span class="bar"></span>All Home سالانہ ممبرشپ فارم</div>
   <div class="fee-box" style="border-color:#22c55e;background:#0b2615">
     <b>ممبرشپ فیس: 2,000 روپے (1 سال کے لیے ویلڈ)</b><br>
     ایزی پیسہ نمبر: <b id="memEpNum" dir="ltr">0333-8744688</b> (<b>رحمان جنجوعہ</b>)<br>
@@ -226,7 +241,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       <button id="atSet" type="button" class="t">⚙️ سیٹنگز</button>
     </div>
 
-    <!-- فولڈر 1: تمام ممبرز کا ریکارڈ بائے نیم / نمبر / ایڈریس -->
     <div id="adminFolderPane">
       <div class="g4">
         <div class="stat-box"><b id="stTot">0</b><span>ٹوٹل</span></div>
@@ -246,7 +260,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       </div>
     </div>
 
-    <!-- فولڈر 2: خود نیا ممبر ایڈ کرنے کا فارم -->
     <div id="adminAddPane" class="h">
       <div class="bx" style="background:var(--c2);padding:10px;margin-top:6px">
         <b style="font-size:13px;color:var(--a2)">➕ نیا ممبر خود شامل کریں</b>
@@ -264,7 +277,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       </div>
     </div>
 
-    <!-- فولڈر 3: ایڈمن سیٹنگز -->
     <div id="adminSetPane" class="h">
       <label class="l">نیا خفیہ پن / کوڈ تبدیل کریں</label><input id="aPin" type="password" dir="ltr" placeholder="نیا پن لکھیں" class="f">
       <label class="l">ایپ تھیم (صرف ایڈمن)</label><select id="themeSel" class="f"><option value="antique">اینٹیک گولڈ (Antique)</option><option value="crimson">شاہی سرخ (Crimson)</option><option value="ivory">آئیوری لائٹ (Ivory)</option><option value="emerald">زمردی (Emerald)</option><option value="heart">دل والا (Hearts)</option><option value="rawzah">روضہ مبارک — اسٹل</option><option value="rose">گلاب والا (Roses)</option></select>
@@ -290,17 +302,74 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
+
+/* آئیکن اور PWA Manifest خودکار سیٹ اپ (All Home کسٹمر سروس) */
+function makeIconDataUrl(size){
+  var cv=document.createElement('canvas');cv.width=size;cv.height=size;
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle='#050505';ctx.fillRect(0,0,size,size);
+  ctx.strokeStyle='#d4af37';ctx.lineWidth=Math.max(4,Math.round(size*0.03));
+  ctx.strokeRect(ctx.lineWidth/2,ctx.lineWidth/2,size-ctx.lineWidth,size-ctx.lineWidth);
+  ctx.fillStyle='#d9161e';
+  ctx.beginPath();
+  ctx.moveTo(size*0.2,size*0.36);ctx.lineTo(size*0.5,size*0.14);ctx.lineTo(size*0.8,size*0.36);
+  ctx.lineTo(size*0.72,size*0.36);ctx.lineTo(size*0.5,size*0.2);ctx.lineTo(size*0.28,size*0.36);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f3d26b';
+  ctx.font='bold '+Math.round(size*0.14)+'px system-ui,sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('All Home',size*0.5,size*0.52);
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold '+Math.round(size*0.085)+'px system-ui,sans-serif';
+  ctx.fillText('کسٹمر سروس',size*0.5,size*0.72);
+  return cv.toDataURL('image/png');
+}
+try{
+  var ic192=makeIconDataUrl(192), ic512=makeIconDataUrl(512);
+  if($('appleIconLink'))$('appleIconLink').href=ic192;
+  var manifestObj={
+    name:"All Home کسٹمر سروس — All Home Customer Services",
+    short_name:"All Home کسٹمر سروس",
+    start_url:"./",
+    scope:"./",
+    display:"standalone",
+    background_color:"#070605",
+    theme_color:"#d4af37",
+    icons:[
+      {src:ic192,sizes:"192x192",type:"image/png"},
+      {src:ic512,sizes:"512x512",type:"image/png"}
+    ]
+  };
+  var mBlob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
+  if($('pwaManifestLink'))$('pwaManifestLink').href=URL.createObjectURL(mBlob);
+}catch(e){}
+
+var deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredInstallPrompt=e;
+});
+if($('installAppBtn')){
+  $('installAppBtn').onclick=function(){
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(function(){deferredInstallPrompt=null;});
+    }else{
+      $('iosGuideBox').classList.toggle('h');
+    }
+  };
+}
+
 var C={wa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",holder:"رحمان جنجوعہ (Rehman Janjua)",scriptUrl:"",pin:"1234",
 sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}],
 props:[{tag:"برائے فروخت (کرایہ جاری)",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",video:"https://www.youtube.com/"}]};
 var I18N={
-ur:{dir:"rtl",brand:"All Home Customer Services",sub:"آل ہوم کسٹمر سروسز",call:"کال کریں",heroT:"Welcome to All Home Customer Services",heroS:"گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"موجودہ گھروں اور پراپرٹی کی لسٹ",bookT:"2. بکنگ کی تفصیلات",payT:"ایزی پیسہ اور جاز کیش",navS:"سروسز",navB:"بکنگ",navW:"واٹس ایپ",suf:"منتخب"},
-en:{dir:"ltr",brand:"All Home Customer Services",sub:"Complete Home & Property Solutions",call:"Call",heroT:"Welcome to All Home Customer Services",heroS:"All home facilities and real estate in one click; pick a service or property and book on WhatsApp.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Real Estate",addAdBtn:"+ Post Ad",propListT:"Available Properties",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",navW:"WhatsApp",suf:"selected"},
-zh:{dir:"ltr",brand:"All Home Customer Services",sub:"家庭服务与房产平台",call:"致电",heroT:"Welcome to All Home Customer Services",heroS:"一站式家庭设施与房产服务，直接在 WhatsApp 预约。",tabS:"🛠️ 家庭服务",tabR:"🏠 房产",tabM:"👑 会员",srvStep:"1. 选择服务",reStep:"1. 房产",addAdBtn:"+ 发布广告",propListT:"现有房源",bookT:"2. 预约信息",payT:"EasyPaisa 与 JazzCash",navS:"服务",navB:"预约",navW:"WhatsApp",suf:"已选"},
-da:{dir:"ltr",brand:"All Home Customer Services",sub:"Hjemmeservice & Ejendomme",call:"Ring",heroT:"Welcome to All Home Customer Services",heroS:"Alle hjemmefaciliteter og ejendomme med ét klik; vælg og book via WhatsApp.",tabS:"🛠️ Hjemmeservice",tabR:"🏠 Ejendomme",tabM:"👑 Medlemskab",srvStep:"1. Vælg service",reStep:"1. Ejendomme",addAdBtn:"+ Indryk annonce",propListT:"Aktuelle boliger",bookT:"2. Bookingdetaljer",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",navW:"WhatsApp",suf:"valgt"},
-ar:{dir:"rtl",brand:"All Home Customer Services",sub:"آل ہوم لخدمات العملاء",call:"اتصال",heroT:"Welcome to All Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات بنقرة واحدة؛ اختر واحجز عبر واتساب.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات",addAdBtn:"+ أضف إعلانك",propListT:"العقارات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",navW:"واتساب",suf:"محدد"},
-es:{dir:"ltr",brand:"All Home Customer Services",sub:"Servicios del Hogar y Propiedades",call:"Llamar",heroT:"Welcome to All Home Customer Services",heroS:"Facilidades del hogar y bienes raíces en un clic; elige y reserva por WhatsApp.",tabS:"🛠️ Servicios",tabR:"🏠 Bienes Raíces",tabM:"👑 Membresía",srvStep:"1. Seleccionar servicio",reStep:"1. Bienes raíces",addAdBtn:"+ Publicar",propListT:"Propiedades disponibles",bookT:"2. Reserva",payT:"EasyPaisa y JazzCash",navS:"Servicios",navB:"Reserva",navW:"WhatsApp",suf:"seleccionados"},
-fr:{dir:"ltr",brand:"All Home Customer Services",sub:"Services Maison et Immobilier",call:"Appeler",heroT:"Welcome to All Home Customer Services",heroS:"Facilités maison et immobilier en un clic; choisissez et réservez sur WhatsApp.",tabS:"🛠️ Services",tabR:"🏠 Immobilier",tabM:"👑 Adhésion",srvStep:"1. Choisir service",reStep:"1. Immobilier",addAdBtn:"+ Publier",propListT:"Biens disponibles",bookT:"2. Réservation",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Réserver",navW:"WhatsApp",suf:"sélectionnés"}};
+ur:{dir:"rtl",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"کال کریں",heroT:"Welcome to All Home کسٹمر سروس",heroS:"گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں اور واٹس ایپ پر بکنگ کروائیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"موجودہ گھروں اور پراپرٹی کی لسٹ",bookT:"2. بکنگ کی تفصیلات",payT:"ایزی پیسہ اور جاز کیش",navS:"سروسز",navB:"بکنگ",navW:"واٹس ایپ",suf:"منتخب"},
+en:{dir:"ltr",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"Call",heroT:"Welcome to All Home کسٹمر سروس",heroS:"All home facilities and real estate in one click; pick a service or property and book on WhatsApp.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Real Estate",addAdBtn:"+ Post Ad",propListT:"Available Properties",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",navW:"WhatsApp",suf:"selected"},
+zh:{dir:"ltr",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"致电",heroT:"Welcome to All Home کسٹمر سروس",heroS:"一站式家庭设施与房产服务，直接在 WhatsApp 预约。",tabS:"🛠️ 家庭服务",tabR:"🏠 房产",tabM:"👑 会员",srvStep:"1. 选择服务",reStep:"1. 房产",addAdBtn:"+ 发布广告",propListT:"现有房源",bookT:"2. 预约信息",payT:"EasyPaisa 与 JazzCash",navS:"服务",navB:"预约",navW:"WhatsApp",suf:"已选"},
+da:{dir:"ltr",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"Ring",heroT:"Welcome to All Home کسٹمر سروس",heroS:"Alle hjemmefaciliteter og ejendomme med ét klik; vælg og book via WhatsApp.",tabS:"🛠️ Hjemmeservice",tabR:"🏠 Ejendomme",tabM:"👑 Medlemskab",srvStep:"1. Vælg service",reStep:"1. Ejendomme",addAdBtn:"+ Indryk annonce",propListT:"Aktuelle boliger",bookT:"2. Bookingdetaljer",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",navW:"WhatsApp",suf:"valgt"},
+ar:{dir:"rtl",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"اتصال",heroT:"Welcome to All Home کسٹمر سروس",heroS:"جميع التسهيلات المنزلية والعقارات بنقرة واحدة؛ اختر واحجز عبر واتساب.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات",addAdBtn:"+ أضف إعلانك",propListT:"العقارات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",navW:"واتساب",suf:"محدد"},
+es:{dir:"ltr",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"Llamar",heroT:"Welcome to All Home کسٹمر سروس",heroS:"Facilidades del hogar y bienes raíces en un clic; elige y reserva por WhatsApp.",tabS:"🛠️ Servicios",tabR:"🏠 Bienes Raíces",tabM:"👑 Membresía",srvStep:"1. Seleccionar servicio",reStep:"1. Bienes raíces",addAdBtn:"+ Publicar",propListT:"Propiedades disponibles",bookT:"2. Reserva",payT:"EasyPaisa y JazzCash",navS:"Servicios",navB:"Reserva",navW:"WhatsApp",suf:"seleccionados"},
+fr:{dir:"ltr",brand:"All Home کسٹمر سروس",sub:"All Home Customer Services",call:"Appeler",heroT:"Welcome to All Home کسٹمر سروس",heroS:"Facilités maison et immobilier en un clic; choisissez et réservez sur WhatsApp.",tabS:"🛠️ Services",tabR:"🏠 Immobilier",tabM:"👑 Adhésion",srvStep:"1. Choisir service",reStep:"1. Immobilier",addAdBtn:"+ Publier",propListT:"Biens disponibles",bookT:"2. Réservation",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Réserver",navW:"WhatsApp",suf:"sélectionnés"}};
 var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro",lang:"ur",theme:"antique"};
 var members=[];
 function loadMembers(){try{members=JSON.parse(localStorage.getItem('ah_members')||'[]');if(!Array.isArray(members))members=[];}catch(e){members=[];}}
@@ -323,7 +392,7 @@ function cp(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(func
 function renderFx(){var l=$('fxLayer');l.innerHTML='';if(st.theme==='rawzah')return;var sym=(st.theme==='heart')?'♥':(st.theme==='rose')?'🌹':'';if(!sym)return;for(var i=0;i<10;i++){var el=document.createElement('span');el.className='fx-item';el.textContent=sym;el.style.left=(i*10+3)+'%';el.style.fontSize=(14+(i%3)*4)+'px';el.style.animationDuration=(10+i)+'s';el.style.animationDelay=(i*0.9)+'s';if(st.theme==='heart')el.style.color='#fb7185';l.appendChild(el);}}
 function applyTheme(){document.body.setAttribute('data-theme',st.theme||'antique');if($('themeSel'))$('themeSel').value=st.theme||'antique';renderFx();}
 function applyLang(){var t=Lx();document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=t.brand;$('brandSub').textContent=t.sub;$('callBtn').textContent=t.call;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;$('navWA').textContent=t.navW;$('cB').textContent=st.s.size+" "+t.suf;}
-function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"---";return "السلام علیکم! All Home Customer Services\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "السلام علیکم! رئیل اسٹیٹ\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;}
+function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"---";return "السلام علیکم! All Home کسٹمر سروس\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "السلام علیکم! رئیل اسٹیٹ\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;}
 function up(){$('urgFeeNote').classList.toggle('h',$('vT').value.indexOf("فوری")!==0);var m=mg();$('mP').textContent=m;var u="https://wa.me/"+C.wa+"?text="+encodeURIComponent(m);$('wL').href=u;return u;}
 function rC(){var el=$('cs');el.innerHTML='';CT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='p'+(st.c===k.id?' on':'');b.textContent=k.n;b.onclick=function(){st.c=k.id;rC();rS();};el.appendChild(b);});}
 function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:var(--mu)">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();$('cB').textContent=st.s.size+" "+Lx().suf;up();};g.appendChild(b);});}
@@ -388,7 +457,7 @@ function renderMembers(){
 
 $('copyAllMemBtn').onclick=function(){
   if(!members.length)return ts("کاپی کرنے کے لیے کوئی ممبر موجود نہیں۔",1);
-  var lines=["All Home Customer Services — ممبرز ریکارڈ ("+todayStr()+")","ٹوٹل ممبرز: "+members.length,"--------------------------------"];
+  var lines=["All Home کسٹمر سروس — ممبرز ریکارڈ ("+todayStr()+")","ٹوٹل ممبرز: "+members.length,"--------------------------------"];
   members.forEach(function(m,i){
     var stCode=getMemStatus(m);
     var stTxt=stCode==='pending'?'Pending Approval':stCode==='approved'?'Approved':'Expired';
@@ -406,7 +475,7 @@ $('printAllMemBtn').onclick=function(){
   }).join('');
   var win=window.open('','_blank');
   if(!win)return ts("براہ کرم پاپ اپ (Popup) کی اجازت دیں۔",1);
-  win.document.write('<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>All Home Members List</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}h2{margin-bottom:4px}p{font-size:12px;color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#f0f0f0}@media print{button{display:none}}</style></head><body><h2>All Home Customer Services — ممبرز ریکارڈ</h2><p>تاریخ: '+todayStr()+' | ٹوٹل ممبرز: '+members.length+'</p><button onclick="window.print()" style="margin-bottom:12px;padding:7px 14px;cursor:pointer">🖨️ پرنٹ / PDF محفوظ کریں</button><table><thead><tr><th>#</th><th>ممبرشپ نمبر</th><th>نام</th><th>واٹس ایپ</th><th>مکان و پتہ</th><th>سٹیٹس</th><th>شروع</th><th>ایکسپائری</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');
+  win.document.write('<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>All Home کسٹمر سروس — Members List</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}h2{margin-bottom:4px}p{font-size:12px;color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#f0f0f0}@media print{button{display:none}}</style></head><body><h2>All Home کسٹمر سروس — ممبرز ریکارڈ</h2><p>تاریخ: '+todayStr()+' | ٹوٹل ممبرز: '+members.length+'</p><button onclick="window.print()" style="margin-bottom:12px;padding:7px 14px;cursor:pointer">🖨️ پرنٹ / PDF محفوظ کریں</button><table><thead><tr><th>#</th><th>ممبرشپ نمبر</th><th>نام</th><th>واٹس ایپ</th><th>مکان و پتہ</th><th>سٹیٹس</th><th>شروع</th><th>ایکسپائری</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');
   win.document.close();
 };
 
@@ -429,18 +498,18 @@ window._ahDel=function(id){
 window._ahWaWelcome=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
   var appUrl=location.href.split('#')[0];
-  var txt="Welcome to the Al-Home Customer Membership!\nStatus: Membership Approved\nMembership No: "+(m.memNo||'-')+"\nName: "+m.name+"\nHouse No: "+(m.house||'-')+"\nAddress: "+m.addr+"\nValid From: "+m.joinDate+"\nValid Till: "+m.expiryDate+"\nApp Link: "+appUrl;
+  var txt="Welcome to the All Home Customer Membership!\nStatus: Membership Approved\nMembership No: "+(m.memNo||'-')+"\nName: "+m.name+"\nHouse No: "+(m.house||'-')+"\nAddress: "+m.addr+"\nValid From: "+m.joinDate+"\nValid Till: "+m.expiryDate+"\nApp Link: "+appUrl;
   window.open("https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(txt),"_blank");
 };
 window._ahWaExp=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
-  var txt="Assalam-o-Alaikum "+m.name+", aap ki Al-Home Customer Membership (No: "+(m.memNo||'-')+") expire ho chuki hai. Kya aap apni membership renew karna chahte hain? Renew karwane ke liye Rs. 2,000 Easypaisa ("+C.ep+") send kar ke hum se rabta karein.";
+  var txt="Assalam-o-Alaikum "+m.name+", aap ki All Home Customer Membership (No: "+(m.memNo||'-')+") expire ho chuki hai. Kya aap apni membership renew karna chahte hain? Renew karwane ke liye Rs. 2,000 Easypaisa ("+C.ep+") send kar ke hum se rabta karein.";
   window.open("https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(txt),"_blank");
 };
 window._ahQr=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
   var appUrl=location.href.split('#')[0];
-  var data="Al-Home Customer Membership\nNo: "+(m.memNo||'-')+"\nName: "+m.name+"\nValid Till: "+m.expiryDate+"\n"+appUrl;
+  var data="All Home Customer Membership\nNo: "+(m.memNo||'-')+"\nName: "+m.name+"\nValid Till: "+m.expiryDate+"\n"+appUrl;
   var url="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(data);
   $('qrTitle').textContent="QR: "+(m.memNo||m.name);
   $('qrImg').src=url;$('qrDl').href=url;
@@ -463,7 +532,7 @@ $('memSearch').oninput=renderMembers;
 
 $('expJsonBtn').onclick=function(){
   var blob=new Blob([JSON.stringify(members,null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='al-home-members-backup.json';
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='all-home-members-backup.json';
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   ts("بیک اپ فائل ڈاؤن لوڈ ہو گئی!",0);
 };
@@ -508,7 +577,7 @@ $('dlAppBtn').onclick=function(){
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='al-home-app.html';
+  a.download='all-home-app.html';
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
   ts("ایپ فائل ڈاؤن لوڈ ہو گئی!",0);
