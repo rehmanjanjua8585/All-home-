@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .b-exp{background:#7f1d1d;color:#fca5a5;border:1px solid #ef4444}
 .mem-card{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:9px;margin-top:8px;font-size:12px}
 .mem-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.atabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 6px}
+.atabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0 6px}
 
 .hd-brand-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
 .hd-logo{width:92px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
@@ -171,7 +171,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   <div style="margin-top:14px"><div class="h3"><span class="bar"></span><span id="propListTitle">موجودہ گھروں اور پراپرٹی کی لسٹ</span></div><div id="propList"></div></div>
 </section>
 
-<!-- نیا پبلک ممبرشپ فارم (کسٹمرز کے لیے) -->
 <section id="memS" class="bx h" style="border-color:var(--acc)">
   <div class="h3"><span class="bar"></span>Al-Home سالانہ ممبرشپ فارم</div>
   <div class="fee-box" style="border-color:#22c55e;background:#0b2615">
@@ -210,7 +209,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 </section>
 </main>
 
-<!-- ایڈمن پینل (PIN Protected + ممبرز ریکارڈ + اپروول + QR + رینیو) -->
+<!-- ایڈمن پینل -->
 <div id="aM" class="md h"><div class="bx" style="width:100%;max-width:460px;border-color:var(--acc);margin:14px auto">
   <div class="r"><b>ایڈمن پینل</b><button id="aC" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
   <form id="pF">
@@ -222,43 +221,50 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </form>
   <div id="aP" class="h">
     <div class="atabs">
-      <button id="atMem" type="button" class="t on">👥 ممبرز ریکارڈ</button>
+      <button id="atFolder" type="button" class="t on">📁 ممبرز فولڈر</button>
+      <button id="atAdd" type="button" class="t">➕ ممبر ایڈ کریں</button>
       <button id="atSet" type="button" class="t">⚙️ سیٹنگز</button>
     </div>
 
-    <!-- ممبرز مینجمنٹ ٹیب -->
-    <div id="adminMemPane">
+    <!-- فولڈر 1: تمام ممبرز کا ریکارڈ بائے نیم / نمبر / ایڈریس -->
+    <div id="adminFolderPane">
       <div class="g4">
         <div class="stat-box"><b id="stTot">0</b><span>ٹوٹل</span></div>
         <div class="stat-box"><b id="stPend" style="color:#fbbf24">0</b><span>Pending</span></div>
         <div class="stat-box"><b id="stAct" style="color:#4ade80">0</b><span>Approved</span></div>
         <div class="stat-box"><b id="stExp" style="color:#f87171">0</b><span>Expired</span></div>
       </div>
-
-      <div class="bx" style="background:var(--c2);padding:10px;margin-top:8px">
-        <b style="font-size:12px;color:var(--a2)">+ نیا ممبر شامل کریں (ایڈمن انٹری)</b>
-        <div class="g2">
-          <input id="amNo" placeholder="ممبرشپ نمبر (مثلاً AH-001)" class="f">
-          <input id="amName" placeholder="کسٹمر کا نام *" class="f">
-        </div>
-        <div class="g2">
-          <input id="amPhone" type="tel" dir="ltr" placeholder="واٹس ایپ: 923001234567 *" class="f">
-          <input id="amHouse" placeholder="مکان نمبر" class="f">
-        </div>
-        <input id="amAddr" placeholder="مکمل پتہ *" class="f">
-        <button id="amAddBtn" type="button" class="bt bg" style="width:100%;margin-top:8px;padding:8px">💾 محفوظ کریں اور Approved بنائیں (1 سال)</button>
+      <div style="display:flex;gap:6px;margin:8px 0">
+        <button id="copyAllMemBtn" type="button" class="bt ba" style="flex:1">📋 کاپی سب ممبرز</button>
+        <button id="printAllMemBtn" type="button" class="bt br" style="flex:1">🖨️ پرنٹ / PDF لسٹ</button>
       </div>
-
-      <input id="memSearch" placeholder="🔍 تلاش کریں (نام، نمبر، یا ممبرشپ نمبر)..." class="f" style="margin-top:10px">
-      <div id="memList" style="max-height:320px;overflow-y:auto;margin-top:6px"></div>
-
+      <input id="memSearch" placeholder="🔍 نام، ممبرشپ نمبر، فون یا ایڈریس سے تلاش کریں..." class="f">
+      <div id="memList" style="max-height:340px;overflow-y:auto;margin-top:6px"></div>
       <div style="display:flex;gap:6px;margin-top:10px">
         <button id="expJsonBtn" type="button" class="bt bd" style="flex:1">⬇️ بیک اپ سیو (.json)</button>
         <label class="bt bd" style="flex:1;text-align:center;cursor:pointer">⬆️ بیک اپ لوڈ<input id="impJsonInp" type="file" accept=".json" class="h"></label>
       </div>
     </div>
 
-    <!-- سیٹنگز ٹیب -->
+    <!-- فولڈر 2: خود نیا ممبر ایڈ کرنے کا فارم -->
+    <div id="adminAddPane" class="h">
+      <div class="bx" style="background:var(--c2);padding:10px;margin-top:6px">
+        <b style="font-size:13px;color:var(--a2)">➕ نیا ممبر خود شامل کریں</b>
+        <label class="l">ممبرشپ نمبر</label>
+        <input id="amNo" placeholder="مثلاً AH-001" class="f">
+        <label class="l">کسٹمر کا مکمل نام *</label>
+        <input id="amName" placeholder="مثلاً: محمد علی" class="f">
+        <div class="g2">
+          <div><label class="l">موبائل / واٹس ایپ نمبر *</label><input id="amPhone" type="tel" dir="ltr" placeholder="923001234567" class="f"></div>
+          <div><label class="l">مکان نمبر (House No.)</label><input id="amHouse" placeholder="مکان نمبر 12" class="f"></div>
+        </div>
+        <label class="l">مکمل گھر کا پتہ *</label>
+        <input id="amAddr" placeholder="گلی، محلہ، شہر" class="f">
+        <button id="amAddBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 ممبر محفوظ کریں (1 سال ویلڈ)</button>
+      </div>
+    </div>
+
+    <!-- فولڈر 3: ایڈمن سیٹنگز -->
     <div id="adminSetPane" class="h">
       <label class="l">نیا خفیہ پن / کوڈ تبدیل کریں</label><input id="aPin" type="password" dir="ltr" placeholder="نیا پن لکھیں" class="f">
       <label class="l">ایپ تھیم (صرف ایڈمن)</label><select id="themeSel" class="f"><option value="antique">اینٹیک گولڈ (Antique)</option><option value="crimson">شاہی سرخ (Crimson)</option><option value="ivory">آئیوری لائٹ (Ivory)</option><option value="emerald">زمردی (Emerald)</option><option value="heart">دل والا (Hearts)</option><option value="rawzah">روضہ مبارک — اسٹل</option><option value="rose">گلاب والا (Roses)</option></select>
@@ -335,7 +341,6 @@ function md(){
 }
 function rf(){$('eN').textContent=C.ep;$('memEpNum').textContent=C.ep;$('jN').textContent=C.jc;applyTheme();applyLang();rC();rS();rR();rProps();up();}
 
-/* پبلک ممبرشپ فارم سبمٹ */
 $('memAppForm').onsubmit=function(e){
   e.preventDefault();
   var nm=$('maName').value.trim(), hs=$('maHouse').value.trim(), ph=$('maPhone').value.trim(), ad=$('maAddr').value.trim(), tid=$('maTid').value.trim();
@@ -351,7 +356,6 @@ $('memAppForm').onsubmit=function(e){
   ts("درخواست جمع ہو گئی! تصدیق کے بعد Approved ہوگی۔",0);
 };
 
-/* ایڈمن ممبر لسٹ رینڈر */
 function renderMembers(){
   var q=($('memSearch').value||'').trim().toLowerCase();
   var pend=0,act=0,exp=0;
@@ -368,7 +372,7 @@ function renderMembers(){
     var stCode=getMemStatus(m);
     var bHtml=stCode==='pending'?'<span class="badge b-pend">Pending Approval</span>':stCode==='approved'?'<span class="badge b-ok">Membership Approved</span>':'<span class="badge b-exp">Expired</span>';
     return '<div class="mem-card">'+
-      '<div class="r"><b>'+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div>'+
+      '<div class="r"><b>👤 '+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div>'+
       '<div style="color:var(--mu);margin-top:3px">📱 <span dir="ltr">'+m.phone+'</span> | 🏠 '+(m.house||'-')+', '+m.addr+'</div>'+
       (m.tid?'<div style="font-size:11px;color:var(--a2)">TID: '+m.tid+'</div>':'')+
       '<div style="font-size:11px;margin-top:2px">شروع: <b>'+(m.joinDate||'-')+'</b> | ایکسپائری: <b>'+(m.expiryDate||'---')+'</b></div>'+
@@ -381,6 +385,30 @@ function renderMembers(){
       '</div></div>';
   }).join('');
 }
+
+$('copyAllMemBtn').onclick=function(){
+  if(!members.length)return ts("کاپی کرنے کے لیے کوئی ممبر موجود نہیں۔",1);
+  var lines=["All Home Customer Services — ممبرز ریکارڈ ("+todayStr()+")","ٹوٹل ممبرز: "+members.length,"--------------------------------"];
+  members.forEach(function(m,i){
+    var stCode=getMemStatus(m);
+    var stTxt=stCode==='pending'?'Pending Approval':stCode==='approved'?'Approved':'Expired';
+    lines.push((i+1)+". "+m.name+" ("+(m.memNo||'-')+") — "+stTxt+"\n   فون: "+m.phone+" | مکان: "+(m.house||'-')+"\n   پتہ: "+m.addr+"\n   شروع: "+(m.joinDate||'-')+" | ایکسپائری: "+(m.expiryDate||'-'));
+  });
+  cp(lines.join('\n'));
+};
+
+$('printAllMemBtn').onclick=function(){
+  if(!members.length)return ts("پرنٹ کرنے کے لیے کوئی ممبر موجود نہیں۔",1);
+  var rows=members.map(function(m,i){
+    var stCode=getMemStatus(m);
+    var stTxt=stCode==='pending'?'Pending':stCode==='approved'?'Approved':'Expired';
+    return '<tr><td>'+(i+1)+'</td><td>'+(m.memNo||'-')+'</td><td>'+m.name+'</td><td dir="ltr">'+m.phone+'</td><td>'+(m.house||'-')+', '+m.addr+'</td><td>'+stTxt+'</td><td>'+(m.joinDate||'-')+'</td><td>'+(m.expiryDate||'-')+'</td></tr>';
+  }).join('');
+  var win=window.open('','_blank');
+  if(!win)return ts("براہ کرم پاپ اپ (Popup) کی اجازت دیں۔",1);
+  win.document.write('<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>All Home Members List</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}h2{margin-bottom:4px}p{font-size:12px;color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#f0f0f0}@media print{button{display:none}}</style></head><body><h2>All Home Customer Services — ممبرز ریکارڈ</h2><p>تاریخ: '+todayStr()+' | ٹوٹل ممبرز: '+members.length+'</p><button onclick="window.print()" style="margin-bottom:12px;padding:7px 14px;cursor:pointer">🖨️ پرنٹ / PDF محفوظ کریں</button><table><thead><tr><th>#</th><th>ممبرشپ نمبر</th><th>نام</th><th>واٹس ایپ</th><th>مکان و پتہ</th><th>سٹیٹس</th><th>شروع</th><th>ایکسپائری</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');
+  win.document.close();
+};
 
 window._ahApprove=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
@@ -426,9 +454,10 @@ $('amAddBtn').onclick=function(){
   if(!nm||!ph||!ad)return ts("نام، واٹس ایپ نمبر اور پتہ درج کریں۔",1);
   var jd=todayStr();
   members.unshift({id:Date.now(),memNo:no||('AH-'+String(members.length+1).padStart(3,'0')),name:nm,house:hs,phone:ph,addr:ad,tid:'Admin Added',status:'approved',joinDate:jd,expiryDate:addOneYear(jd)});
-  saveMembers();renderMembers();
+  saveMembers();
   $('amNo').value='';$('amName').value='';$('amPhone').value='';$('amHouse').value='';$('amAddr').value='';
-  ts("ممبر Approved سٹیٹس کے ساتھ محفوظ ہو گیا!",0);
+  $('atFolder').click();
+  ts("ممبر محفوظ ہو گیا اور ممبرز فولڈر میں شامل ہو گیا!",0);
 };
 $('memSearch').oninput=renderMembers;
 
@@ -445,8 +474,18 @@ $('impJsonInp').onchange=function(e){
   };r.readAsText(f);
 };
 
-$('atMem').onclick=function(){$('adminMemPane').classList.remove('h');$('adminSetPane').classList.add('h');$('atMem').classList.add('on');$('atSet').classList.remove('on');renderMembers();};
-$('atSet').onclick=function(){$('adminMemPane').classList.add('h');$('adminSetPane').classList.remove('h');$('atSet').classList.add('on');$('atMem').classList.remove('on');};
+function switchAdminTab(tab){
+  $('adminFolderPane').classList.toggle('h',tab!=='folder');
+  $('adminAddPane').classList.toggle('h',tab!=='add');
+  $('adminSetPane').classList.toggle('h',tab!=='set');
+  $('atFolder').classList.toggle('on',tab==='folder');
+  $('atAdd').classList.toggle('on',tab==='add');
+  $('atSet').classList.toggle('on',tab==='set');
+  if(tab==='folder')renderMembers();
+}
+$('atFolder').onclick=function(){switchAdminTab('folder');};
+$('atAdd').onclick=function(){switchAdminTab('add');};
+$('atSet').onclick=function(){switchAdminTab('set');};
 
 $('langSel').onchange=function(){st.lang=this.value;rf();};
 $('mS').onclick=function(){st.m='srv';md();};
@@ -461,7 +500,7 @@ $('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$(
 $('bF').onsubmit=function(e){e.preventDefault();if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);var u=up();$('wR').classList.remove('h');window.open(u,'_blank');};
 $('nS').onclick=function(){(st.m==='srv'?$('sS'):st.m==='re'?$('rS'):$('memS')).scrollIntoView({behavior:'smooth'});};$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
 $('aB').onclick=function(){$('pI').value='';$('pF').classList.remove('h');$('aP').classList.add('h');$('aM').classList.remove('h');};$('aC').onclick=function(){$('aM').classList.add('h');};
-$('pF').onsubmit=function(e){e.preventDefault();if($('pI').value.trim()===C.pin){$('pF').classList.add('h');$('aP').classList.remove('h');$('aPin').value=C.pin;$('themeSel').value=st.theme||'antique';$('aE').value=C.ep;$('aJ').value=C.jc;$('aG').value=C.scriptUrl||'';renderMembers();}else ts("غلط کوڈ!",1);};
+$('pF').onsubmit=function(e){e.preventDefault();if($('pI').value.trim()===C.pin){$('pF').classList.add('h');$('aP').classList.remove('h');$('aPin').value=C.pin;$('themeSel').value=st.theme||'antique';$('aE').value=C.ep;$('aJ').value=C.jc;$('aG').value=C.scriptUrl||'';switchAdminTab('folder');}else ts("غلط کوڈ!",1);};
 $('aS').onclick=function(){var np=$('aPin').value.trim();if(np)C.pin=np;st.theme=$('themeSel').value;if($('aE').value.trim())C.ep=$('aE').value.trim();if($('aJ').value.trim())C.jc=$('aJ').value.trim();C.scriptUrl=$('aG').value.trim();saveCfg();$('aM').classList.add('h');rf();ts("محفوظ ہو گیا!",0);};
 $('aR').onclick=function(){try{localStorage.removeItem('ah_cfg');}catch(e){}C.ep="0333-8744688";C.jc="0321-6132488";C.scriptUrl="";C.pin="1234";st.theme="antique";rf();ts("ڈیفالٹ بحال ہو گیا!",0);};
 $('dlAppBtn').onclick=function(){
