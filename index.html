@@ -288,6 +288,18 @@ button,input,select,textarea{font:inherit;color:inherit}
       </div>
       <div class="g2">
         <div>
+          <label class="l">گھر نمبر (House No.) *</label>
+          <input id="memHouse" placeholder="مثلاً مکان نمبر 12-B" class="f">
+        </div>
+        <div>
+          <label class="l">گلی نمبر (Street No.) *</label>
+          <input id="memStreet" placeholder="مثلاً گلی نمبر 4" class="f">
+        </div>
+      </div>
+      <label class="l">مکمل پتہ / محلہ (Address) *</label>
+      <input id="memAddress" placeholder="مثلاً ماڈل ٹاؤن، سیالکوٹ" class="f">
+      <div class="g2">
+        <div>
           <label class="l">ٹرانزیکشن / رسید کوڈ *</label>
           <input id="memTxId" type="text" dir="ltr" placeholder="مثلاً TX-88421" class="f">
         </div>
@@ -422,6 +434,9 @@ function memberWaMsg(m){
     "• ممبرشپ کوڈ: "+(m.code||'AHCS-0000')+"\n"+
     "• نام: "+m.name+"\n"+
     "• موبائل نمبر: "+(m.phone||'---')+"\n"+
+    "• گھر نمبر: "+(m.house||'---')+"\n"+
+    "• گلی نمبر: "+(m.street||'---')+"\n"+
+    "• مکمل پتہ: "+(m.address||'---')+"\n"+
     "• ویریفیکیشن: "+(m.verified?"Verified Member ✅":"Pending Verification ⏳")+"\n"+
     "• فیس/طریقہ: "+(m.method||'2,000 روپے ممبرشپ')+"\n"+
     "• رسید/کوڈ: "+(m.txId||'---')+"\n"+
@@ -494,12 +509,12 @@ var C={
     {tag:"برائے فروخت",title:"5 مرلہ ڈبل اسٹوری گھر",price:"قیمت: 1 کروڑ 15 لاکھ",desc:"4 کمرے، 3 باتھ روم، بہترین لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}
   ],
   members:[
-    {code:"AHCS-1001",name:"رحمان جنجوعہ",phone:"0321-6132488",method:"2,000 روپے ممبرشپ",txId:"ADMIN-01",area:"سیالکوٹ",verified:true,permanent:true,joinedAt:Date.now(),expiresAt:Date.now()+ONE_YEAR_MS}
+    {code:"AHCS-1001",name:"رحمان جنجوعہ",phone:"0321-6132488",house:"1",street:"Main",address:"سیالکوٹ",method:"2,000 روپے ممبرشپ",txId:"ADMIN-01",area:"سیالکوٹ",verified:true,permanent:true,joinedAt:Date.now(),expiresAt:Date.now()+ONE_YEAR_MS}
   ]
 };
 
 try{
-  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v7')||'null');
+  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v8')||'null');
   if(saved){
     if(saved.pin)C.pin=String(saved.pin);
     if(saved.theme)C.theme=saved.theme;
@@ -512,7 +527,7 @@ try{
 
 function saveOwnerCfg(){
   try{
-    localStorage.setItem('ah_owner_config_v7',JSON.stringify({
+    localStorage.setItem('ah_owner_config_v8',JSON.stringify({
       pin:C.pin,theme:C.theme,brand:C.brand,ep:C.ep,jc:C.jc,members:C.members
     }));
   }catch(e){}
@@ -577,6 +592,8 @@ function renderAdminVerifyList(){
       '<div class="r"><b style="color:var(--a2)" dir="ltr">'+(m.code||'AHCS-0000')+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified':'Pending')+'</span></div>'+
       '<div style="margin-top:2px"><b>نام:</b> '+m.name+'</div>'+
       '<div style="color:var(--mu);margin-top:2px"><b>موبائل:</b> <span dir="ltr">'+(m.phone||'')+'</span> | رسید: <span dir="ltr">'+(m.txId||'')+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:2px"><b>گھر نمبر:</b> '+(m.house||'---')+' | <b>گلی نمبر:</b> '+(m.street||'---')+'</div>'+
+      '<div style="color:var(--mu);margin-top:2px"><b>مکمل پتہ:</b> '+(m.address||'---')+'</div>'+
       '<div style="color:var(--a2);margin-top:2px"><b>آٹو ایکسپائر (1 سال):</b> '+expTxt+'</div>'+
       '<div class="r" style="margin-top:6px">'+
         '<button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 ویلکم میسج واٹس ایپ پر</button>'+
@@ -724,6 +741,8 @@ function rMembers(){
       '<div class="r"><b style="color:var(--a2);font-size:13px" dir="ltr">ممبرشپ کوڈ: '+(m.code||'AHCS-0000')+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified Member':'Pending Verification')+'</span></div>'+
       '<div style="margin-top:4px"><b>نام:</b> '+m.name+'</div>'+
       '<div style="color:var(--mu);margin-top:2px"><b>موبائل نمبر:</b> <span dir="ltr">'+(m.phone||'---')+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:2px"><b>گھر نمبر:</b> '+(m.house||'---')+' | <b>گلی نمبر:</b> '+(m.street||'---')+'</div>'+
+      '<div style="color:var(--mu);margin-top:2px"><b>مکمل پتہ:</b> '+(m.address||'---')+'</div>'+
       '<div style="color:var(--mu);margin-top:2px"><b>ویریفیکیشن:</b> '+(m.verified?'تصدیق شدہ ✅':'تصدیق باقی ⏳')+' | رسید: <span dir="ltr">'+(m.txId||'---')+'</span></div>'+
       '<div style="color:var(--a2);margin-top:2px;font-weight:700">📅 آٹو ایکسپائر (1 سال): '+expTxt+'</div>'+
       '<div style="margin-top:7px"><button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 Welcome میسج ممبر کے واٹس ایپ پر بھیجیں</button></div>'+
@@ -735,18 +754,21 @@ $('joinMemberBtn').onclick=function(){
   var code=($('memCode').value||'').trim() || genMemberCode();
   var nm=$('memName').value.trim();
   var ph=$('memPhone').value.trim();
+  var hs=$('memHouse').value.trim();
+  var stNo=$('memStreet').value.trim();
+  var addr=$('memAddress').value.trim();
   var tx=$('memTxId').value.trim();
   var mt=$('memPayMethod').value;
   var ar=$('memArea').value.trim()||'سیالکوٹ';
-  if(!nm || !ph || !tx)return ts("نام، موبائل نمبر اور 2,000 روپے فیس کا رسید کوڈ درج کریں۔",1);
+  if(!nm || !ph || !hs || !stNo || !addr || !tx)return ts("نام، موبائل نمبر، گھر نمبر، گلی نمبر، پتہ اور رسید کوڈ درج کریں۔",1);
   var now=Date.now();
   var exp=now+ONE_YEAR_MS;
-  C.members.push({code:code,name:nm,phone:ph,method:mt,txId:tx,area:ar,verified:false,permanent:false,joinedAt:now,expiresAt:exp});
+  C.members.push({code:code,name:nm,phone:ph,house:hs,street:stNo,address:addr,method:mt,txId:tx,area:ar,verified:false,permanent:false,joinedAt:now,expiresAt:exp});
   saveOwnerCfg();
   rMembers();
   $('memberWelcomeBox').innerHTML='🎉 Welcome to All Home Customer Services, <b>'+nm+'</b>!<br>ممبرشپ کوڈ: <b dir="ltr">'+code+'</b> — آٹو ایکسپائر: '+formatDate(exp);
   $('memberWelcomeBox').classList.remove('h');
-  $('memCode').value='';$('memName').value='';$('memPhone').value='';$('memTxId').value='';$('memArea').value='';
+  $('memCode').value='';$('memName').value='';$('memPhone').value='';$('memHouse').value='';$('memStreet').value='';$('memAddress').value='';$('memTxId').value='';$('memArea').value='';
   ts("Welcome to All Home Customer Services! ممبرشپ کوڈ "+code+" شامل ہو گیا۔",0);
 };
 
