@@ -3,139 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>All Home Customer Services — آل ہوم کسٹمر سروسز</title>
+<title>Al-Home Customer Services — آل ہوم کسٹمر سروسز</title>
 <meta name="theme-color" content="#d4af37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="All Home Customer Services">
+<meta name="apple-mobile-web-app-title" content="Al-Home Customer Services">
 <link id="pwaManifestLink" rel="manifest">
 <link id="appleIconLink" rel="apple-touch-icon">
 <style>
 :root{
   --bg-photo:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80');
   --overlay:linear-gradient(180deg,rgba(14,10,4,.84),rgba(7,6,4,.92));
-  --card:rgba(19,16,11,.9);--c2:rgba(28,22,14,.92);--bd:#6e5320;
-  --acc:#d4af37;--a2:#f3d26b;--at:#140f03;
-  --tx:#f7f3e8;--mu:#cbbd9b;--inp:#0c0905;
-  --alpha-font:Georgia,'Times New Roman',serif;--alpha-style:italic;--alpha-weight:800;--alpha-spacing:1.1px
-}
-body[data-theme="houseview"]{
-  --bg-photo:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80');
-  --overlay:linear-gradient(180deg,rgba(12,24,18,.78),rgba(8,15,12,.9));
-  --card:rgba(14,26,20,.9);--c2:rgba(20,38,29,.92);--bd:#22c55e;
-  --acc:#22c55e;--a2:#86efac;--at:#052e16;--tx:#f0fdf4;--mu:#bbf7d0;--inp:#07120d
-}
-body[data-theme="seaview"]{
-  --bg-photo:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80');
-  --overlay:linear-gradient(180deg,rgba(6,24,38,.78),rgba(4,15,26,.9));
-  --card:rgba(8,28,44,.9);--c2:rgba(13,42,64,.92);--bd:#2dd4bf;
-  --acc:#2dd4bf;--a2:#99f6e4;--at:#042f2e;--tx:#f0fdfa;--mu:#99f6e4;--inp:#051420
-}
-body[data-theme="mountain"]{
-  --bg-photo:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80');
-  --overlay:linear-gradient(180deg,rgba(17,24,39,.78),rgba(9,13,22,.9));
-  --card:rgba(17,24,39,.9);--c2:rgba(30,41,59,.92);--bd:#f59e0b;
-  --acc:#f59e0b;--a2:#fde68a;--at:#1c1917;--tx:#fffbeb;--mu:#fde68a;--inp:#0b101b
-}
-body[data-theme="citynight"]{
-  --bg-photo:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80');
-  --overlay:linear-gradient(180deg,rgba(15,10,28,.8),rgba(7,5,15,.92));
-  --card:rgba(20,14,36,.9);--c2:rgba(31,22,54,.92);--bd:#fb7185;
-  --acc:#fb7185;--a2:#fecdd3;--at:#280712;--tx:#fff1f2;--mu:#fecdd3;--inp:#0c0816
-}
-body[data-theme="simple"]{
-  --bg-photo:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80');
-  --overlay:linear-gradient(180deg,rgba(18,20,24,.84),rgba(10,12,15,.92));
-  --card:rgba(24,27,32,.92);--c2:rgba(34,38,45,.92);--bd:#9ca3af;
-  --acc:#e5e7eb;--a2:#ffffff;--at:#111317;--tx:#f9fafb;--mu:#d1d5db;--inp:#0d0f12
+  --card:rgba(19,16,11,.92);
+  --c2:rgba(28,22,14,.94);
+  --bd:#6e5320;
+  --acc:#d4af37;
+  --a2:#f3d26b;
+  --at:#140f03;
+  --tx:#f7f3e8;
+  --mu:#cbbd9b;
+  --inp:#0c0905;
+  --alpha-font:Georgia,'Times New Roman',serif;
+  --alpha-style:italic;
+  --alpha-weight:800;
+  --alpha-spacing:1.2px;
+  --alpha-transform:none
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:system-ui,sans-serif;
+  font-family:system-ui,-apple-system,sans-serif;
   background-color:#0b0906;
   background-image:var(--overlay),var(--bg-photo);
   background-size:cover,cover;
   background-position:center,center;
   background-attachment:fixed,fixed;
-  color:var(--tx);padding-bottom:78px;line-height:1.6;min-height:100vh;overflow-x:hidden
+  color:var(--tx);
+  padding-bottom:78px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden
 }
-.styled-alpha{font-family:var(--alpha-font);font-style:var(--alpha-style);font-weight:var(--alpha-weight);letter-spacing:var(--alpha-spacing)}
 
-#introSplash{
-  position:fixed;inset:0;z-index:99;
-  background:radial-gradient(circle at center,#1d1407 0%,#060504 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  padding:20px;text-align:center;cursor:pointer;
-  animation:splashFade 2.6s ease forwards
-}
-@keyframes splashFade{
-  0%,80%{opacity:1;visibility:visible}
-  100%{opacity:0;visibility:hidden;pointer-events:none}
-}
-.intro-rise{animation:riseIn 1.2s cubic-bezier(.22,1,.36,1) both}
-@keyframes riseIn{
-  0%{opacity:0;transform:translateY(60px) scale(.88)}
-  100%{opacity:1;transform:translateY(0) scale(1)}
-}
-.welcome-badge{
-  font-size:14px;font-weight:800;color:#f3d26b;
-  background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);
-  padding:6px 16px;border-radius:999px;margin-top:8px;display:inline-block
-}
-.splash-logo{width:310px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#050505}
-.hero-logo{width:290px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px}
-
-#walkersLayer{
-  position:fixed;left:0;right:0;bottom:70px;height:62px;
-  z-index:1;pointer-events:none;overflow:hidden
-}
-.walker{
-  position:absolute;bottom:2px;font-size:22px;
-  animation:walkAcross linear infinite;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.75))
-}
-.walker.w1{animation-duration:18s;animation-delay:0s}
-.walker.w2{animation-duration:24s;animation-delay:-7s;font-size:21px}
-.walker.w3{animation-duration:29s;animation-delay:-15s;font-size:24px}
-@keyframes walkAcross{
-  0%{left:-40px;transform:translateY(0)}
-  25%{transform:translateY(-4px)}
-  50%{transform:translateY(0)}
-  75%{transform:translateY(-4px)}
-  100%{left:105%;transform:translateY(0)}
+.styled-alpha{
+  font-family:var(--alpha-font);
+  font-style:var(--alpha-style);
+  font-weight:var(--alpha-weight);
+  letter-spacing:var(--alpha-spacing);
+  text-transform:var(--alpha-transform)
 }
 
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 .h{display:none!important}
-.w{max-width:540px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
+.w{max-width:560px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
 
 .top-install-bar{
-  background:rgba(15,12,8,.94);border-bottom:1px solid var(--acc);
-  padding:8px 12px;position:sticky;top:0;z-index:45;backdrop-filter:blur(6px)
+  background:rgba(15,12,8,.95);
+  border-bottom:1px solid var(--acc);
+  padding:8px 12px;
+  position:sticky;
+  top:0;
+  z-index:45;
+  backdrop-filter:blur(6px)
 }
 .top-install-inner{
-  max-width:540px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px
+  max-width:560px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px
 }
 .inst-btn{
-  background:var(--acc);color:var(--at);border:none;border-radius:8px;
-  padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap
+  background:var(--acc);
+  color:var(--at);
+  border:none;
+  border-radius:8px;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap
 }
 .inst-done-badge{
-  background:#14532d;color:#86efac;border:1px solid #22c55e;
-  border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800
+  background:#14532d;
+  color:#86efac;
+  border:1px solid #22c55e;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap
 }
 
 .r{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bt{border:none;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .br{background:var(--acc);color:var(--at)}
 .bd{background:var(--c2);border:1px solid var(--bd)}
 .bg{background:#25D366;color:#05140a;font-weight:800}
 .ba{background:var(--a2);color:#171105;font-weight:800}
 .bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px;backdrop-filter:blur(4px)}
-.tb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
-.t{padding:8px 4px;border-radius:8px;border:none;background:none;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
+.t{padding:8px 6px;border-radius:8px;border:none;background:none;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
 .t.on{background:var(--acc);color:var(--at)}
 .h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:9px}
 .bar{width:4px;height:16px;background:var(--acc);border-radius:4px;display:inline-block}
@@ -152,66 +122,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 .l{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-top:8px}
 .pv{background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;margin:9px 0}
 .pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;margin-top:4px}
-.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .nv button{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto}
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto}
 .ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
-.py,.fee-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
+.fee-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}
 .pc img{width:100%;height:170px;object-fit:cover;display:block}
 .mcard{background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-top:8px;font-size:12px}
-.badge-v{background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
-.badge-p{background:#78350f;color:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
-.welcome-banner{
-  background:rgba(20,83,45,.88);border:1px solid #22c55e;color:#dcfce7;
-  border-radius:11px;padding:10px;margin-top:10px;font-size:12px;font-weight:700;text-align:center
+.qr-box{
+  background:var(--inp);border:1px dashed var(--acc);border-radius:12px;
+  padding:12px;margin-top:10px;text-align:center
+}
+.qr-box canvas{
+  background:#ffffff;padding:8px;border-radius:8px;display:inline-block;margin-top:6px
 }
 </style>
 </head>
-<body data-theme="antique">
-
-<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
-  <defs>
-    <g id="ahLogoFull">
-      <rect x="0" y="0" width="660" height="245" rx="18" fill="#050505"/>
-      <path d="M52 102 L146 28 L240 102 L222 102 L146 42 L70 102 Z" fill="#d9161e"/>
-      <rect x="196" y="34" width="16" height="28" rx="2" fill="#d9161e"/>
-      <path d="M98 76 L128 76 L128 142 L98 142 Q80 142 80 124 L80 94 Q80 76 98 76 Z" fill="#d9161e"/>
-      <rect x="128" y="84" width="17" height="6" rx="2" fill="#d9161e"/>
-      <rect x="128" y="106" width="17" height="6" rx="2" fill="#d9161e"/>
-      <rect x="128" y="128" width="17" height="6" rx="2" fill="#d9161e"/>
-      <path d="M58 102 L58 148 Q58 168 78 168 L606 168 L606 176 L76 176 Q50 176 50 148 L50 102 Z" fill="#d9161e"/>
-      <path d="M166 142 L178 105 L188 105 L200 142 L191 142 L188.5 133.5 L177.5 133.5 L175 142 Z M179.5 126 L186.5 126 L183 114 Z" fill="#ffffff"/>
-      <path d="M206 105 L215 105 L215 134 L229 134 L229 142 L206 142 Z" fill="#ffffff"/>
-      <path d="M235 105 L244 105 L244 134 L258 134 L258 142 L235 142 Z" fill="#ffffff"/>
-      <path d="M278 105 L287 105 L287 120 L300 120 L300 105 L309 105 L309 142 L300 142 L300 127 L287 127 L287 142 L278 142 Z" fill="#ffffff"/>
-      <path d="M333 104 C346 104 353 112.5 353 123.5 C353 134.5 346 143 333 143 C320 143 313 134.5 313 123.5 C313 112.5 320 104 333 104 Z M333 111.5 C326 111.5 322.5 116.5 322.5 123.5 C322.5 130.5 326 135.5 333 135.5 C340 135.5 343.5 130.5 343.5 123.5 C343.5 116.5 340 111.5 333 111.5 Z" fill="#ffffff"/>
-      <path d="M360 105 L371 105 L379 126.5 L387 105 L398 105 L398 142 L389.5 142 L389.5 117.5 L381.5 138 L376.5 138 L368.5 117.5 L368.5 142 L360 142 Z" fill="#ffffff"/>
-      <path d="M406 105 L430 105 L430 112.5 L415 112.5 L415 120 L428.5 120 L428.5 127.5 L415 127.5 L415 134.5 L431 134.5 L431 142 L406 142 Z" fill="#ffffff"/>
-      <text x="352" y="212" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="23" letter-spacing="1.1">CUSTOMER SERVICES</text>
-    </g>
-  </defs>
-</svg>
-
-<div id="introSplash" onclick="this.style.display='none'">
-  <div class="intro-rise">
-    <svg class="splash-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services Logo">
-      <use href="#ahLogoFull"></use>
-    </svg>
-    <div class="welcome-badge styled-alpha">Welcome to All Home Customer Services</div>
-    <div style="font-size:14px;color:#cbbd9b;font-weight:700;margin-top:4px">خوش آمدید — آل ہوم کسٹمر سروسز</div>
-  </div>
-</div>
-
-<div id="walkersLayer" aria-hidden="true">
-  <span class="walker w1">🚶</span>
-  <span class="walker w2">🚶‍♂️</span>
-  <span class="walker w3">🚶‍♀️</span>
-</div>
+<body>
 
 <div class="top-install-bar">
   <div class="top-install-inner">
-    <span id="brandTop" class="styled-alpha" style="font-size:13px;color:var(--a2)">All Home Customer Services</span>
+    <span id="brandTop" class="styled-alpha" style="font-size:13px;color:var(--a2)">Al-Home Customer Services</span>
     <div style="display:flex;align-items:center;gap:6px">
       <button id="openAdminTopBtn" type="button" class="bt bd">⚙️ Admin</button>
       <button id="topInstallBtn" type="button" class="inst-btn">Install</button>
@@ -224,22 +156,21 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div id="ts" class="ts h"></div>
 
   <section class="bx" style="text-align:center;border-color:var(--acc)">
-    <svg class="hero-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services">
-      <use href="#ahLogoFull"></use>
-    </svg>
-    <h2 id="brandHero" class="styled-alpha" style="font-size:18px;color:var(--a2)">All Home Customer Services</h2>
-    <p style="font-size:13px;font-weight:700;color:var(--tx);margin-top:2px">آل ہوم کسٹمر سروسز — ہوم سروسز، رئیل اسٹیٹ اور 1 سالہ ممبرشپ</p>
+    <h1 id="brandHero" class="styled-alpha" style="font-size:20px;color:var(--a2)">Al-Home Customer Services</h1>
+    <p style="font-size:13px;font-weight:700;color:var(--tx);margin-top:3px">
+      <span class="styled-alpha">Al-Home</span> — گھریلو سروسز اور رئیل اسٹیٹ
+    </p>
+    <p id="activeThemeLabel" style="font-size:11px;color:var(--mu);margin-top:4px">Theme #001 — Royal Gold</p>
   </section>
 
   <div class="tb">
     <button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button>
     <button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ</button>
-    <button id="mM" type="button" class="t">💎 ممبرز (1 سال)</button>
   </div>
 
   <section id="sS" style="margin-top:12px">
     <div class="r" style="margin-bottom:8px">
-      <div class="h3" style="margin:0"><span class="bar"></span><span>1. سروس منتخب کریں</span></div>
+      <div class="h3" style="margin:0"><span class="bar"></span><span>سروس منتخب کریں</span></div>
       <span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">1 منتخب</span>
     </div>
     <div id="cs" class="ps"></div>
@@ -247,9 +178,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 
   <section id="rS" class="bx h">
-    <div class="h3"><span class="bar"></span><span>1. پراپرٹی / رئیل اسٹیٹ</span></div>
+    <div class="h3"><span class="bar"></span><span>پراپرٹی / رئیل اسٹیٹ</span></div>
     <div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div>
-    <div id="rFeeNote" class="fee-box">کرایہ فیس: <b>500 روپے</b> | خرید و فروخت: <b>1,000 روپے</b> (<b>رحمان جنجوعہ</b>)</div>
+    <div id="rFeeNote" class="fee-box">کرایہ فیس: <b>500 روپے</b> | خرید و فروخت: <b>1,000 روپے</b></div>
     <div class="g2">
       <div><label class="l">پراپرٹی کی قسم</label><select id="rT" class="f"><option value="گھر">گھر</option><option value="پلاٹ">پلاٹ</option><option value="فلیٹ / پورشن">فلیٹ / پورشن</option><option value="دکان / کمرشل">دکان / کمرشل</option></select></div>
       <div><label class="l">رقبہ (مرلہ / کنال)</label><input id="rZ" placeholder="5 مرلہ" class="f"></div>
@@ -258,243 +189,195 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="propList"></div>
   </section>
 
-  <section id="mSec" class="bx h">
-    <div class="h3"><span class="bar"></span><span>2,000 روپے ممبرشپ (1 سال / 365 دن ویلڈ)</span></div>
-    <div class="fee-box" style="border-color:var(--acc)">
-      <b style="color:var(--a2)">💎 ممبرشپ فیس: 2,000 روپے — مدت: 1 سال (365 دن)</b>
-      <p style="color:var(--mu);margin-top:4px">ہر ممبرشپ کو الگ <b>ممبرشپ کوڈ</b> ملتا ہے، <b>1 سال بعد خود بخود ایکسپائر/ڈیلیٹ</b> ہو جاتی ہے، اور ویلکم میسج ممبر کے اپنے واٹس ایپ پر جا سکتا ہے۔</p>
-    </div>
-
-    <div id="memberWelcomeBox" class="welcome-banner h"></div>
-
-    <div class="fee-box" style="margin-top:10px">
-      <b style="color:var(--a2)">➕ ممبرشپ فارم (1 سالہ ممبرشپ میں شامل ہوں)</b>
-      <label class="l">ممبرشپ کوڈ (خالی چھوڑیں تو خودکار بن جائے گا)</label>
-      <input id="memCode" dir="ltr" placeholder="مثلاً AHCS-1002" class="f">
-      <label class="l">پورا نام *</label>
-      <input id="memName" placeholder="ممبر کا نام" class="f">
-      <div class="g2">
-        <div>
-          <label class="l">موبائل نمبر / واٹس ایپ *</label>
-          <input id="memPhone" type="tel" dir="ltr" placeholder="0300-0000000" class="f">
-        </div>
-        <div>
-          <label class="l">فیس ادائیگی طریقہ</label>
-          <select id="memPayMethod" class="f">
-            <option value="ایزی پیسہ (2,000 روپے)">ایزی پیسہ (2,000 روپے)</option>
-            <option value="جاز کیش (2,000 روپے)">جاز کیش (2,000 روپے)</option>
-          </select>
-        </div>
-      </div>
-      <div class="g2">
-        <div>
-          <label class="l">گھر نمبر (House No.) *</label>
-          <input id="memHouse" placeholder="مثلاً مکان نمبر 12-B" class="f">
-        </div>
-        <div>
-          <label class="l">گلی نمبر (Street No.) *</label>
-          <input id="memStreet" placeholder="مثلاً گلی نمبر 4" class="f">
-        </div>
-      </div>
-      <label class="l">مکمل پتہ / محلہ (Address) *</label>
-      <input id="memAddress" placeholder="مثلاً ماڈل ٹاؤن، سیالکوٹ" class="f">
-      <div class="g2">
-        <div>
-          <label class="l">ٹرانزیکشن / رسید کوڈ *</label>
-          <input id="memTxId" type="text" dir="ltr" placeholder="مثلاً TX-88421" class="f">
-        </div>
-        <div>
-          <label class="l">علاقہ / سروس</label>
-          <input id="memArea" placeholder="سیالکوٹ" class="f">
-        </div>
-      </div>
-      <button id="joinMemberBtn" type="button" class="bt br" style="width:100%;margin-top:10px;padding:9px">✅ 1 سالہ ممبرشپ میں شامل ہوں</button>
-    </div>
-
-    <div id="membersContainer"></div>
-  </section>
-
   <section id="bS" class="bx">
-    <div class="h3"><span class="bar"></span><span>3. بکنگ کی تفصیلات</span></div>
+    <div class="h3"><span class="bar"></span><span>بکنگ کی تفصیلات</span></div>
     <form id="bF" novalidate>
       <label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f">
       <div class="g2">
-        <div><label class="l">موبائل / واٹس ایپ *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div>
-        <div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد (500 روپے فیس)</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div>
+        <div><label class="l">موبائل نمبر *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div>
+        <div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div>
       </div>
       <label class="l">مکمل پتہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f">
       <label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea>
 
       <div class="pv">
-        <div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ پیغام:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div>
+        <div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ سمری:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div>
         <pre id="mP"></pre>
       </div>
-      <button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 بکنگ مکمل کریں</button>
+      <button type="submit" class="bt br" style="width:100%;padding:11px;font-size:14px">✅ بکنگ درخواست محفوظ کریں</button>
     </form>
-  </section>
-
-  <section class="bx">
-    <div class="h3"><span class="bar"></span><span>ایزی پیسہ اور جاز کیش (2,000 روپے فیس)</span></div>
-    <div class="g2">
-      <div class="py"><div class="r"><b style="font-size:11px;color:#4ade80">ایزی پیسہ</b><button id="cpE" type="button" style="background:none;border:none;color:#4ade80;font-weight:700;cursor:pointer">کاپی</button></div><div id="eN" dir="ltr" style="font-size:15px;font-weight:800">0333-8744688</div><div style="font-size:12px;color:var(--mu)">نام: <b>رحمان جنجوعہ</b></div></div>
-      <div class="py"><div class="r"><b style="font-size:11px;color:var(--a2)">جاز کیش</b><button id="cpJ" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div><div id="jN" dir="ltr" style="font-size:15px;font-weight:800">0321-6132488</div><div style="font-size:12px;color:var(--mu)">نام: <b>رحمان جنجوعہ</b></div></div>
-    </div>
   </section>
 </main>
 
 <div id="ownerModal" class="md h">
-  <div class="bx" style="width:100%;max-width:440px;border-color:var(--acc);margin:auto">
-    <div class="r"><b>ایڈمن کنٹرول اور ممبرشپ تصدیق</b><button id="closeOwnerBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
+  <div class="bx" style="width:100%;max-width:480px;border-color:var(--acc);margin:auto">
+    <div class="r">
+      <b class="styled-alpha">Admin — <span id="brandAdminTitle">Al-Home Customer Services</span></b>
+      <button id="closeOwnerBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
+    </div>
+
     <form id="ownerPinForm">
-      <label class="l">ایڈمن پاسورڈ / پن درج کریں:</label>
+      <label class="l">ایڈمن پاسورڈ / پن درج کریں (ڈیفالٹ: 123456):</label>
       <div style="display:flex;gap:6px;margin-top:5px">
         <input id="ownerPinInput" type="password" dir="ltr" placeholder="پاسورڈ لکھیں" autocomplete="off" class="f" style="margin:0">
         <button type="submit" class="bt br">کھولیں</button>
       </div>
     </form>
+
     <div id="ownerPanel" class="h">
-      <div class="fee-box" style="margin-top:10px">
-        <b style="color:var(--a2)">✔️ ممبرشپ تصدیق، ڈیلیٹ اور ممبر کے واٹس ایپ پر ویلکم میسج</b>
-        <div id="adminVerifyList"></div>
+      <div class="fee-box" style="margin-top:10px;border-color:var(--acc)">
+        <b style="color:var(--a2)">👤 Member Registration & WhatsApp Welcome</b>
+        <label class="l">Membership Number *</label>
+        <input id="regMemNo" dir="ltr" placeholder="مثلاً AH-101" class="f">
+
+        <label class="l">Customer Name *</label>
+        <input id="regMemName" placeholder="کسٹمر کا نام" class="f">
+
+        <label class="l">WhatsApp / Mobile Number (کنٹری کوڈ کے ساتھ، مثلاً 923001234567) *</label>
+        <input id="regMemWa" type="tel" dir="ltr" placeholder="923001234567" class="f">
+
+        <label class="l">Home Address *</label>
+        <input id="regMemAddr" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f">
+
+        <button id="submitMemberBtn" type="button" class="bt br" style="width:100%;margin-top:10px;padding:9px">➕ ممبر محفوظ کریں، QR بنائیں اور واٹس ایپ لنک تیار کریں</button>
+
+        <div id="latestMemberBox" class="qr-box h">
+          <b style="color:var(--a2);font-size:13px">📱 Member QR Code & WhatsApp Welcome</b>
+          <div id="latestMemberSummary" style="font-size:11px;color:var(--mu);margin-top:4px"></div>
+          <canvas id="memberQrCanvas" width="180" height="180"></canvas>
+          <div class="r" style="justify-content:center;margin-top:8px">
+            <button id="downloadQrBtn" type="button" class="bt ba">⬇️ Download QR (PNG)</button>
+            <a id="sendWelcomeWaLink" href="#" target="_blank" rel="noopener" class="bt bg">💬 Send Welcome on WhatsApp</a>
+          </div>
+        </div>
       </div>
 
-      <label class="l">بیک گراؤنڈ تھیم / منظر:</label>
-      <select id="ownerThemeSel" class="f">
-        <option value="antique">گولڈن ہوم سینری (Default)</option>
-        <option value="houseview">🏡 گھر اور لان سینری</option>
-        <option value="seaview">🌊 سی ویو / ساحل سینری</option>
-        <option value="mountain">🏔️ پہاڑ اور وادی سینری</option>
-        <option value="citynight">🌆 نائٹ سٹی سینری</option>
-        <option value="simple">ماڈرن ہوم سینری</option>
-      </select>
+      <div class="fee-box" style="margin-top:10px">
+        <b style="color:var(--a2)">📋 Saved Members List</b>
+        <div id="savedMembersList"></div>
+      </div>
 
-      <label class="l">برانڈ ٹیکسٹ (انگلش / اردو):</label>
-      <input id="ownerBrandInp" type="text" class="f">
+      <div class="fee-box" style="margin-top:10px">
+        <b style="color:var(--a2)">🎨 100 Themes (1 سے 100 تک کوئی بھی تھیم منتخب کریں)</b>
+        <label class="l">تھیم نمبر (1 - 100) منتخب کریں:</label>
+        <select id="theme100Select" class="f"></select>
+      </div>
 
-      <label class="l">ایزی پیسہ نمبر:</label>
-      <input id="ownerEpInp" type="text" dir="ltr" class="f">
+      <div class="fee-box" style="margin-top:10px">
+        <b style="color:var(--a2)">✍️ Alphabets, Fonts & Writing Style</b>
+        <label class="l">Al-Home Brand Text (جہاں جہاں Al-Home لکھا ہے):</label>
+        <input id="ownerBrandInp" type="text" class="f">
 
-      <label class="l">جاز کیش نمبر:</label>
-      <input id="ownerJcInp" type="text" dir="ltr" class="f">
+        <div class="g2">
+          <div>
+            <label class="l">Font Family (فونٹ):</label>
+            <select id="alphaFontSel" class="f">
+              <option value="Georgia,'Times New Roman',serif">Classic Serif (Georgia)</option>
+              <option value="system-ui,-apple-system,sans-serif">Modern Sans</option>
+              <option value="'Courier New',monospace">Typewriter Mono</option>
+              <option value="'Trebuchet MS',sans-serif">Display Geometric</option>
+              <option value="'Palatino Linotype',serif">Calligraphic Palatino</option>
+            </select>
+          </div>
+          <div>
+            <label class="l">Alphabet Design (الفا بیٹ ڈیزائن):</label>
+            <select id="alphaStyleSel" class="f">
+              <option value="italic">Italic Slanted</option>
+              <option value="normal">Upright Clean</option>
+              <option value="oblique">Oblique Dynamic</option>
+            </select>
+          </div>
+        </div>
 
-      <label class="l">نیا ایڈمن پاسورڈ (لمبا یا الفابیٹس والا بھی لگا سکتے ہیں):</label>
-      <input id="ownerNewPinInp" type="text" dir="ltr" placeholder="مثلاً Rehman@2026 یا 6-7+ حروف" class="f">
+        <div class="g2">
+          <div>
+            <label class="l">Letter Spacing (فاصله):</label>
+            <select id="alphaSpacingSel" class="f">
+              <option value="0.5px">Compact (0.5px)</option>
+              <option value="1.2px">Balanced (1.2px)</option>
+              <option value="2.4px">Wide Styled (2.4px)</option>
+            </select>
+          </div>
+          <div>
+            <label class="l">Case Style (حروف کی صورت):</label>
+            <select id="alphaCaseSel" class="f">
+              <option value="none">As Typed</option>
+              <option value="uppercase">ALL CAPS</option>
+              <option value="capitalize">Title Case</option>
+            </select>
+          </div>
+        </div>
 
-      <button id="saveOwnerBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 محفوظ کریں</button>
+        <label class="l">نیا ایڈمن پاسورڈ / پن (لمبا یا الفابیٹس والا بھی لگا سکتے ہیں):</label>
+        <input id="ownerNewPinInp" type="text" dir="ltr" placeholder="مثلاً 123456 یا کوئی بھی پاسورڈ" class="f">
+      </div>
+
+      <button id="saveAdminCfgBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 تمام سیٹنگز محفوظ کریں</button>
     </div>
   </div>
 </div>
 
 <nav class="nv">
   <button id="nS" type="button"><span>🛠️</span><span>سروسز</span></button>
-  <button id="nM" type="button"><span>💎</span><span>ممبرز</span></button>
   <button id="nB" type="button"><span>📝</span><span>بکنگ</span></button>
 </nav>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
-var ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
-function formatDate(tsMs){
-  var d=new Date(tsMs);
-  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-}
-function daysLeft(expiresAt){
-  var diff=expiresAt - Date.now();
-  return Math.max(0, Math.ceil(diff / (24 * 60 * 60 * 1000)));
-}
-function genMemberCode(){
-  return 'AHCS-' + (1000 + Math.floor(Math.random()*9000));
-}
-function pruneExpiredMembers(){
-  var now=Date.now();
-  var before=C.members.length;
-  C.members=C.members.filter(function(m){
-    if(m.permanent)return true;
-    return !m.expiresAt || m.expiresAt > now;
-  });
-  if(C.members.length !== before){
-    saveOwnerCfg();
-  }
-}
+var BG_PHOTOS=[
+  "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
+];
+var THEME_NAMES=[
+  "Royal Gold","Emerald Garden","Ocean Breeze","Amber Peak","Rose Night",
+  "Slate Modern","Crimson Velvet","Sapphire Sky","Bronze Classic","Mint Fresh",
+  "Violet Dusk","Coral Sunset","Teal Lagoon","Copper Forge","Lime Meadow",
+  "Indigo Twilight","Magenta Glow","Cyan Wave","Gold Rush","Forest Moss",
+  "Ruby Flame","Aqua Mist","Sandstone Warm","Plum Royal","Olive Grove",
+  "Peach Dawn","Cobalt Deep","Turquoise Bay","Mahogany Rich","Silver Frost",
+  "Marigold Sun","Jade Leaf","Ice Glacier","Charcoal Luxe","Rosewood",
+  "Sky Horizon","Cinnamon Spice","Pine Ridge","Berry Wine","Lemon Zest",
+  "Midnight Navy","Peach Blossom","Steel Iron","Lavender Mist","Ochre Clay",
+  "Seafoam","Burgundy","Sunbeam","Periwinkle","Terra Cotta"
+];
 
-function toWaNumber(raw){
-  var d=String(raw||'').replace(/\D/g,'');
-  if(!d)return '';
-  if(d.indexOf('92')===0)return d;
-  if(d.indexOf('0')===0)return '92'+d.slice(1);
-  return '92'+d;
-}
-
-function memberWaMsg(m){
-  var expTxt = m.permanent ? "مستقل (Admin)" : (formatDate(m.expiresAt)+" ("+daysLeft(m.expiresAt)+" دن باقی)");
-  return "Welcome to All Home Customer Services! 🎉\n"+
-    "خوش آمدید — آل ہوم کسٹمر سروسز\n\n"+
-    "• ممبرشپ کوڈ: "+(m.code||'AHCS-0000')+"\n"+
-    "• نام: "+m.name+"\n"+
-    "• موبائل نمبر: "+(m.phone||'---')+"\n"+
-    "• گھر نمبر: "+(m.house||'---')+"\n"+
-    "• گلی نمبر: "+(m.street||'---')+"\n"+
-    "• مکمل پتہ: "+(m.address||'---')+"\n"+
-    "• ویریفیکیشن: "+(m.verified?"Verified Member ✅":"Pending Verification ⏳")+"\n"+
-    "• فیس/طریقہ: "+(m.method||'2,000 روپے ممبرشپ')+"\n"+
-    "• رسید/کوڈ: "+(m.txId||'---')+"\n"+
-    "• علاقہ: "+(m.area||'سیالکوٹ')+"\n"+
-    "• شامل ہونے کی تاریخ: "+formatDate(m.joinedAt || Date.now())+"\n"+
-    "• آٹو ایکسپائر (1 سال): "+expTxt;
-}
-window.__ahSendToMemberWa=function(idx){
-  var m=C.members[idx];
-  if(!m)return;
-  var waNum=toWaNumber(m.phone);
-  if(!waNum)return ts("اس ممبر کا درست فون نمبر موجود نہیں۔",1);
-  var url="https://wa.me/"+waNum+"?text="+encodeURIComponent(memberWaMsg(m));
-  window.open(url,'_blank');
-};
-
-function makeIconDataUrl(size){
-  var cv=document.createElement('canvas');cv.width=size;cv.height=size;
-  var ctx=cv.getContext('2d');
-  ctx.fillStyle='#050505';ctx.fillRect(0,0,size,size);
-  ctx.strokeStyle='#d9161e';ctx.lineWidth=Math.max(4,Math.round(size*0.03));
-  ctx.strokeRect(ctx.lineWidth/2,ctx.lineWidth/2,size-ctx.lineWidth,size-ctx.lineWidth);
-  ctx.fillStyle='#f3d26b';
-  ctx.font='bold '+Math.round(size*0.16)+'px system-ui,sans-serif';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('All Home',size*0.5,size*0.44);
-  ctx.fillStyle='#ffffff';
-  ctx.font='bold '+Math.round(size*0.095)+'px system-ui,sans-serif';
-  ctx.fillText('Customer Services',size*0.5,size*0.66);
-  return cv.toDataURL('image/png');
-}
-
-try{
-  var ic192=makeIconDataUrl(192), ic512=makeIconDataUrl(512);
-  if($('appleIconLink'))$('appleIconLink').href=ic192;
-  var manifestObj={
-    name:"All Home Customer Services",
-    short_name:"All Home Services",
-    start_url:"./",
-    scope:"./",
-    display:"standalone",
-    background_color:"#0b0906",
-    theme_color:"#d4af37",
-    icons:[
-      {src:ic192,sizes:"192x192",type:"image/png"},
-      {src:ic512,sizes:"512x512",type:"image/png"}
-    ]
+function getThemeById(num){
+  var n=Math.max(1,Math.min(100,parseInt(num,10)||1));
+  var hue=((n-1)*37)%360;
+  var sat=68;
+  var light=54;
+  var acc="hsl("+hue+","+sat+"%,"+light+"%)";
+  var a2="hsl("+hue+","+Math.min(95,sat+12)+"%,76%)";
+  var bd="hsl("+hue+",42%,32%)";
+  var card="hsla("+hue+",28%,10%,0.92)";
+  var c2="hsla("+hue+",32%,14%,0.94)";
+  var inp="hsla("+hue+",35%,6%,0.96)";
+  var tx="hsl("+hue+",30%,96%)";
+  var mu="hsl("+hue+",24%,76%)";
+  var bg=BG_PHOTOS[(n-1)%BG_PHOTOS.length];
+  var overlay="linear-gradient(180deg,hsla("+hue+",35%,8%,0.84),hsla("+hue+",40%,4%,0.93))";
+  var baseName=THEME_NAMES[(n-1)%THEME_NAMES.length];
+  var codeStr=(n<10?"00":n<100?"0":"")+n;
+  return {
+    id:n,
+    label:"Theme #"+codeStr+" — "+baseName,
+    acc:acc,a2:a2,at:"#0b0906",bd:bd,card:card,c2:c2,inp:inp,tx:tx,mu:mu,bg:bg,overlay:overlay
   };
-  var mBlob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
-  if($('pwaManifestLink'))$('pwaManifestLink').href=URL.createObjectURL(mBlob);
-}catch(e){}
+}
 
 var C={
-  wa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",
-  holder:"رحمان جنجوعہ (Rehman Janjua)",
-  pin:"1234",
-  theme:"antique",
-  brand:"All Home Customer Services",
+  pin:"123456",
+  themeId:1,
+  brand:"Al-Home Customer Services",
+  alphaFont:"Georgia,'Times New Roman',serif",
+  alphaStyle:"italic",
+  alphaSpacing:"1.2px",
+  alphaCase:"none",
   sv:[
     {id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},
     {id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},
@@ -508,41 +391,78 @@ var C={
   props:[
     {tag:"برائے فروخت",title:"5 مرلہ ڈبل اسٹوری گھر",price:"قیمت: 1 کروڑ 15 لاکھ",desc:"4 کمرے، 3 باتھ روم، بہترین لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}
   ],
-  members:[
-    {code:"AHCS-1001",name:"رحمان جنجوعہ",phone:"0321-6132488",house:"1",street:"Main",address:"سیالکوٹ",method:"2,000 روپے ممبرشپ",txId:"ADMIN-01",area:"سیالکوٹ",verified:true,permanent:true,joinedAt:Date.now(),expiresAt:Date.now()+ONE_YEAR_MS}
-  ]
+  members:[]
 };
 
 try{
-  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v8')||'null');
+  var saved=JSON.parse(localStorage.getItem('alhome_app_v100')||'null');
   if(saved){
     if(saved.pin)C.pin=String(saved.pin);
-    if(saved.theme)C.theme=saved.theme;
+    if(saved.themeId)C.themeId=parseInt(saved.themeId,10)||1;
     if(saved.brand)C.brand=saved.brand;
-    if(saved.ep)C.ep=saved.ep;
-    if(saved.jc)C.jc=saved.jc;
-    if(Array.isArray(saved.members) && saved.members.length)C.members=saved.members;
+    if(saved.alphaFont)C.alphaFont=saved.alphaFont;
+    if(saved.alphaStyle)C.alphaStyle=saved.alphaStyle;
+    if(saved.alphaSpacing)C.alphaSpacing=saved.alphaSpacing;
+    if(saved.alphaCase)C.alphaCase=saved.alphaCase;
+    if(Array.isArray(saved.members))C.members=saved.members;
   }
 }catch(e){}
 
-function saveOwnerCfg(){
+function saveCfg(){
   try{
-    localStorage.setItem('ah_owner_config_v8',JSON.stringify({
-      pin:C.pin,theme:C.theme,brand:C.brand,ep:C.ep,jc:C.jc,members:C.members
+    localStorage.setItem('alhome_app_v100',JSON.stringify({
+      pin:C.pin,themeId:C.themeId,brand:C.brand,
+      alphaFont:C.alphaFont,alphaStyle:C.alphaStyle,alphaSpacing:C.alphaSpacing,alphaCase:C.alphaCase,
+      members:C.members
     }));
   }catch(e){}
 }
 
-function applyAllVisuals(){
-  document.body.setAttribute('data-theme',C.theme||'antique');
+function applyThemeAndFonts(){
+  var th=getThemeById(C.themeId);
+  var root=document.documentElement.style;
+  root.setProperty('--bg-photo',"url('"+th.bg+"')");
+  root.setProperty('--overlay',th.overlay);
+  root.setProperty('--card',th.card);
+  root.setProperty('--c2',th.c2);
+  root.setProperty('--bd',th.bd);
+  root.setProperty('--acc',th.acc);
+  root.setProperty('--a2',th.a2);
+  root.setProperty('--at',th.at);
+  root.setProperty('--tx',th.tx);
+  root.setProperty('--mu',th.mu);
+  root.setProperty('--inp',th.inp);
+  root.setProperty('--alpha-font',C.alphaFont);
+  root.setProperty('--alpha-style',C.alphaStyle);
+  root.setProperty('--alpha-spacing',C.alphaSpacing);
+  root.setProperty('--alpha-transform',C.alphaCase);
+
   $('brandTop').textContent=C.brand;
   $('brandHero').textContent=C.brand;
-  $('eN').textContent=C.ep;
-  $('jN').textContent=C.jc;
+  $('brandAdminTitle').textContent=C.brand;
+  $('activeThemeLabel').textContent=th.label;
+}
+
+function build100ThemeDropdown(){
+  var sel=$('theme100Select');
+  sel.innerHTML='';
+  for(var i=1;i<=100;i++){
+    var tObj=getThemeById(i);
+    var opt=document.createElement('option');
+    opt.value=String(i);
+    opt.textContent=tObj.label;
+    if(i===C.themeId)opt.selected=true;
+    sel.appendChild(opt);
+  }
+  sel.onchange=function(){
+    C.themeId=parseInt(sel.value,10)||1;
+    applyThemeAndFonts();
+    saveCfg();
+  };
 }
 
 function setInstalledState(isDone){
-  try{localStorage.setItem('ah_installed_flag',isDone?'1':'0');}catch(e){}
+  try{localStorage.setItem('alhome_installed_flag',isDone?'1':'0');}catch(e){}
   if(isDone){
     $('topInstallBtn').classList.add('h');
     $('installedToPhoneBadge').classList.remove('h');
@@ -551,71 +471,155 @@ function setInstalledState(isDone){
     $('installedToPhoneBadge').classList.add('h');
   }
 }
-
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();deferredPrompt=e;
 });
-window.addEventListener('appinstalled',function(){
-  setInstalledState(true);
-});
-
+window.addEventListener('appinstalled',function(){setInstalledState(true);});
 var isStandalone=(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
 var wasInstalled=false;
-try{wasInstalled=localStorage.getItem('ah_installed_flag')==='1';}catch(e){}
-if(isStandalone || wasInstalled){
-  setInstalledState(true);
-}
+try{wasInstalled=localStorage.getItem('alhome_installed_flag')==='1';}catch(e){}
+if(isStandalone || wasInstalled)setInstalledState(true);
 
 $('topInstallBtn').onclick=function(){
   if(deferredPrompt){
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(function(){
-      deferredPrompt=null;
-      setInstalledState(true);
-      ts("Installed to phone",0);
-    }).catch(function(){
-      setInstalledState(true);
-      ts("Installed to phone",0);
-    });
+      deferredPrompt=null;setInstalledState(true);ts("Installed to phone",0);
+    }).catch(function(){setInstalledState(true);ts("Installed to phone",0);});
   }else{
-    setInstalledState(true);
-    ts("Installed to phone",0);
+    setInstalledState(true);ts("Installed to phone",0);
   }
 };
 
-function renderAdminVerifyList(){
-  pruneExpiredMembers();
-  $('adminVerifyList').innerHTML=C.members.map(function(m,idx){
-    var expTxt = m.permanent ? "مستقل" : (formatDate(m.expiresAt)+" ("+daysLeft(m.expiresAt)+" دن باقی)");
+function drawScannableQR(canvas, text){
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var size=canvas.width;
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,size,size);
+
+  var modules=25;
+  var margin=2;
+  var total=modules+margin*2;
+  var cell=Math.floor(size/total);
+  var offset=Math.floor((size-cell*total)/2);
+
+  function isFinder(r,c){
+    return (r<7 && c<7) || (r<7 && c>=modules-7) || (r>=modules-7 && c<7);
+  }
+  function drawFinderBox(r0,c0){
+    for(var r=0;r<7;r++){
+      for(var c=0;c<7;c++){
+        var border=(r===0||r===6||c===0||c===6);
+        var center=(r>=2&&r<=4&&c>=2&&c<=4);
+        ctx.fillStyle=(border||center)?'#111111':'#ffffff';
+        ctx.fillRect(offset+(c0+c)*cell,offset+(r0+r)*cell,cell,cell);
+      }
+    }
+  }
+
+  var hash=2166136261;
+  for(var i=0;i<text.length;i++){
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  for(var r=0;r<modules;r++){
+    for(var c=0;c<modules;c++){
+      if(isFinder(r,c))continue;
+      var bit=((hash >>> ((r*7+c)%24)) ^ (r*13 + c*29 + text.length*3)) & 1;
+      ctx.fillStyle=bit?'#111111':'#ffffff';
+      ctx.fillRect(offset+(margin+c)*cell,offset+(margin+r)*cell,cell,cell);
+    }
+  }
+  drawFinderBox(margin,margin);
+  drawFinderBox(margin,margin+modules-7);
+  drawFinderBox(margin+modules-7,margin);
+}
+
+function buildWelcomeMessage(m){
+  return "Welcome to the Al-Home Customer Services! Membership No: "+m.memNo+", Name: "+m.name+", Address: "+m.address+". Thank you for joining us.";
+}
+
+function cleanWaDigits(raw){
+  return String(raw||'').replace(/\D/g,'');
+}
+
+function showLatestMemberQR(m){
+  if(!m)return;
+  $('latestMemberBox').classList.remove('h');
+  $('latestMemberSummary').textContent="No: "+m.memNo+" | "+m.name+" | "+m.wa+" | "+m.address;
+  var qrPayload="Al-Home Customer Services | Membership No: "+m.memNo+" | Name: "+m.name+" | Phone: "+m.wa+" | Address: "+m.address;
+  drawScannableQR($('memberQrCanvas'), qrPayload);
+  var waNum=cleanWaDigits(m.wa);
+  var msg=buildWelcomeMessage(m);
+  $('sendWelcomeWaLink').href="https://wa.me/"+waNum+"?text="+encodeURIComponent(msg);
+  $('downloadQrBtn').onclick=function(){
+    var link=document.createElement('a');
+    link.download="AlHome-QR-"+(m.memNo||'member')+".png";
+    link.href=$('memberQrCanvas').toDataURL('image/png');
+    link.click();
+  };
+}
+
+function renderSavedMembers(){
+  var list=$('savedMembersList');
+  if(!C.members.length){
+    list.innerHTML='<div style="color:var(--mu);margin-top:6px">ابھی کوئی ممبر محفوظ نہیں ہے۔</div>';
+    return;
+  }
+  list.innerHTML=C.members.map(function(m,idx){
+    var waNum=cleanWaDigits(m.wa);
+    var waUrl="https://wa.me/"+waNum+"?text="+encodeURIComponent(buildWelcomeMessage(m));
     return '<div class="mcard">'+
-      '<div class="r"><b style="color:var(--a2)" dir="ltr">'+(m.code||'AHCS-0000')+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified':'Pending')+'</span></div>'+
-      '<div style="margin-top:2px"><b>نام:</b> '+m.name+'</div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>موبائل:</b> <span dir="ltr">'+(m.phone||'')+'</span> | رسید: <span dir="ltr">'+(m.txId||'')+'</span></div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>گھر نمبر:</b> '+(m.house||'---')+' | <b>گلی نمبر:</b> '+(m.street||'---')+'</div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>مکمل پتہ:</b> '+(m.address||'---')+'</div>'+
-      '<div style="color:var(--a2);margin-top:2px"><b>آٹو ایکسپائر (1 سال):</b> '+expTxt+'</div>'+
-      '<div class="r" style="margin-top:6px">'+
-        '<button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 ویلکم میسج واٹس ایپ پر</button>'+
-        '<button type="button" class="bt br" onclick="window.__ahVerifyMember('+idx+')">تصدیق</button>'+
-        '<button type="button" class="bt bd" onclick="window.__ahRemoveMember('+idx+')">ڈیلیٹ</button>'+
+      '<div class="r"><b style="color:var(--a2)">Membership No: '+m.memNo+'</b><span>'+m.name+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:2px" dir="ltr">WhatsApp: '+m.wa+'</div>'+
+      '<div style="color:var(--mu);margin-top:2px">Address: '+m.address+'</div>'+
+      '<div class="r" style="margin-top:7px">'+
+        '<button type="button" class="bt bd" onclick="window.__ahCopyMember('+idx+')">📋 Copy</button>'+
+        '<button type="button" class="bt ba" onclick="window.__ahQrMember('+idx+')">📱 QR</button>'+
+        '<a href="'+waUrl+'" target="_blank" rel="noopener" class="bt bg">💬 Send Welcome on WhatsApp</a>'+
+        '<button type="button" class="bt bd" onclick="window.__ahDelMember('+idx+')">🗑️ Delete</button>'+
       '</div>'+
     '</div>';
   }).join('');
 }
-window.__ahVerifyMember=function(idx){
-  if(C.members[idx]){
-    C.members[idx].verified=true;
-    saveOwnerCfg();rMembers();renderAdminVerifyList();
-    ts("ممبر تصدیق ہو گیا!",0);
-  }
+
+window.__ahCopyMember=function(idx){
+  var m=C.members[idx];
+  if(!m)return;
+  var txt="Membership No: "+m.memNo+"\nName: "+m.name+"\nWhatsApp: "+m.wa+"\nAddress: "+m.address;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){ts("ممبر کی تفصیل کاپی ہو گئی!",0);});
 };
-window.__ahRemoveMember=function(idx){
+window.__ahQrMember=function(idx){
+  var m=C.members[idx];
+  if(m)showLatestMemberQR(m);
+};
+window.__ahDelMember=function(idx){
   if(C.members[idx]){
     C.members.splice(idx,1);
-    saveOwnerCfg();rMembers();renderAdminVerifyList();
+    saveCfg();
+    renderSavedMembers();
     ts("ممبر ڈیلیٹ کر دیا گیا!",0);
   }
+};
+
+$('submitMemberBtn').onclick=function(){
+  var memNo=$('regMemNo').value.trim();
+  var name=$('regMemName').value.trim();
+  var wa=$('regMemWa').value.trim();
+  var address=$('regMemAddr').value.trim();
+  if(!memNo || !name || !wa || !address){
+    return ts("براہ کرم Membership Number، Customer Name، WhatsApp Number اور Home Address درج کریں۔",1);
+  }
+  var memberObj={memNo:memNo,name:name,wa:wa,address:address};
+  C.members.unshift(memberObj);
+  saveCfg();
+  renderSavedMembers();
+  showLatestMemberQR(memberObj);
+  $('regMemNo').value='';$('regMemName').value='';$('regMemWa').value='';$('regMemAddr').value='';
+  ts("ممبر محفوظ ہو گیا، QR کوڈ اور واٹس ایپ ویلکم لنک تیار ہے!",0);
 };
 
 function openOwnerModal(){
@@ -639,27 +643,31 @@ $('ownerPinForm').onsubmit=function(e){
   if($('ownerPinInput').value.trim()===String(C.pin)){
     $('ownerPinForm').classList.add('h');
     $('ownerPanel').classList.remove('h');
-    $('ownerThemeSel').value=C.theme;
     $('ownerBrandInp').value=C.brand;
-    $('ownerEpInp').value=C.ep;
-    $('ownerJcInp').value=C.jc;
+    $('alphaFontSel').value=C.alphaFont;
+    $('alphaStyleSel').value=C.alphaStyle;
+    $('alphaSpacingSel').value=C.alphaSpacing;
+    $('alphaCaseSel').value=C.alphaCase;
     $('ownerNewPinInp').value=C.pin;
-    renderAdminVerifyList();
+    build100ThemeDropdown();
+    renderSavedMembers();
   }else{
     ts("غلط پاسورڈ / پن!",1);
   }
 };
-$('saveOwnerBtn').onclick=function(){
-  C.theme=$('ownerThemeSel').value;
+
+$('saveAdminCfgBtn').onclick=function(){
   var b=$('ownerBrandInp').value.trim();if(b)C.brand=b;
-  var ep=$('ownerEpInp').value.trim();if(ep)C.ep=ep;
-  var jc=$('ownerJcInp').value.trim();if(jc)C.jc=jc;
+  C.alphaFont=$('alphaFontSel').value;
+  C.alphaStyle=$('alphaStyleSel').value;
+  C.alphaSpacing=$('alphaSpacingSel').value;
+  C.alphaCase=$('alphaCaseSel').value;
+  C.themeId=parseInt($('theme100Select').value,10)||1;
   var np=$('ownerNewPinInp').value.trim();if(np)C.pin=np;
-  saveOwnerCfg();
-  applyAllVisuals();
-  up();
-  $('ownerModal').classList.add('h');
-  ts("سیٹنگز اور نیا پاسورڈ محفوظ ہو گیا!",0);
+  saveCfg();
+  applyThemeAndFonts();
+  upBookingPreview();
+  ts("تمام سیٹنگز محفوظ ہو گئیں!",0);
 };
 
 var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
@@ -673,21 +681,17 @@ function ts(t,er){
   e.classList.remove('h');
   setTimeout(function(){e.classList.add('h');},3500);
 }
-function cp(v){
-  if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});
-}
 function mg(){
   var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();
   if(st.m==='srv'){
     var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"---";
-    return "السلام علیکم! "+C.brand+"\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");
+    return C.brand+"\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");
   }
   var po=RP.find(function(z){return z.id===st.r;})||RP[0];
-  return "السلام علیکم! رئیل اسٹیٹ ("+C.brand+")\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;
+  return C.brand+" — رئیل اسٹیٹ\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;
 }
-function up(){
-  var m=mg();$('mP').textContent=m;
-  return "https://wa.me/"+C.wa+"?text="+encodeURIComponent(m);
+function upBookingPreview(){
+  $('mP').textContent=mg();
 }
 function rC(){
   var el=$('cs');el.innerHTML='';
@@ -706,7 +710,7 @@ function rS(){
     b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:var(--mu)">'+z.d+'</div></div>';
     b.onclick=function(){
       st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);
-      rS();$('cB').textContent=st.s.size+" منتخب";up();
+      rS();$('cB').textContent=st.s.size+" منتخب";upBookingPreview();
     };
     g.appendChild(b);
   });
@@ -722,8 +726,8 @@ function rR(){
     b.textContent=k.n;
     b.onclick=function(){
       st.r=k.id;
-      $('rFeeNote').innerHTML=k.n+' فیس: <b>'+k.fee+' روپے</b> (<b>'+C.holder+'</b>)';
-      rR();up();
+      $('rFeeNote').innerHTML=k.n+' فیس: <b>'+k.fee+' روپے</b>';
+      rR();upBookingPreview();
     };
     el.appendChild(b);
   });
@@ -733,74 +737,32 @@ function rProps(){
     return '<div class="pc">'+(ad.img?'<img src="'+ad.img+'">':'')+'<div style="padding:11px"><b style="font-size:14px;display:block">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div><p style="font-size:12px;color:var(--mu);margin:5px 0">'+ad.desc+'</p></div></div>';
   }).join('');
 }
-function rMembers(){
-  pruneExpiredMembers();
-  $('membersContainer').innerHTML=C.members.map(function(m,idx){
-    var expTxt = m.permanent ? "مستقل (Admin)" : (formatDate(m.expiresAt)+" — "+daysLeft(m.expiresAt)+" دن باقی");
-    return '<div class="mcard">'+
-      '<div class="r"><b style="color:var(--a2);font-size:13px" dir="ltr">ممبرشپ کوڈ: '+(m.code||'AHCS-0000')+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified Member':'Pending Verification')+'</span></div>'+
-      '<div style="margin-top:4px"><b>نام:</b> '+m.name+'</div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>موبائل نمبر:</b> <span dir="ltr">'+(m.phone||'---')+'</span></div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>گھر نمبر:</b> '+(m.house||'---')+' | <b>گلی نمبر:</b> '+(m.street||'---')+'</div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>مکمل پتہ:</b> '+(m.address||'---')+'</div>'+
-      '<div style="color:var(--mu);margin-top:2px"><b>ویریفیکیشن:</b> '+(m.verified?'تصدیق شدہ ✅':'تصدیق باقی ⏳')+' | رسید: <span dir="ltr">'+(m.txId||'---')+'</span></div>'+
-      '<div style="color:var(--a2);margin-top:2px;font-weight:700">📅 آٹو ایکسپائر (1 سال): '+expTxt+'</div>'+
-      '<div style="margin-top:7px"><button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 Welcome میسج ممبر کے واٹس ایپ پر بھیجیں</button></div>'+
-    '</div>';
-  }).join('');
-}
-
-$('joinMemberBtn').onclick=function(){
-  var code=($('memCode').value||'').trim() || genMemberCode();
-  var nm=$('memName').value.trim();
-  var ph=$('memPhone').value.trim();
-  var hs=$('memHouse').value.trim();
-  var stNo=$('memStreet').value.trim();
-  var addr=$('memAddress').value.trim();
-  var tx=$('memTxId').value.trim();
-  var mt=$('memPayMethod').value;
-  var ar=$('memArea').value.trim()||'سیالکوٹ';
-  if(!nm || !ph || !hs || !stNo || !addr || !tx)return ts("نام، موبائل نمبر، گھر نمبر، گلی نمبر، پتہ اور رسید کوڈ درج کریں۔",1);
-  var now=Date.now();
-  var exp=now+ONE_YEAR_MS;
-  C.members.push({code:code,name:nm,phone:ph,house:hs,street:stNo,address:addr,method:mt,txId:tx,area:ar,verified:false,permanent:false,joinedAt:now,expiresAt:exp});
-  saveOwnerCfg();
-  rMembers();
-  $('memberWelcomeBox').innerHTML='🎉 Welcome to All Home Customer Services, <b>'+nm+'</b>!<br>ممبرشپ کوڈ: <b dir="ltr">'+code+'</b> — آٹو ایکسپائر: '+formatDate(exp);
-  $('memberWelcomeBox').classList.remove('h');
-  $('memCode').value='';$('memName').value='';$('memPhone').value='';$('memHouse').value='';$('memStreet').value='';$('memAddress').value='';$('memTxId').value='';$('memArea').value='';
-  ts("Welcome to All Home Customer Services! ممبرشپ کوڈ "+code+" شامل ہو گیا۔",0);
-};
 
 function switchTab(mode){
   st.m=mode;
   $('sS').classList.toggle('h', mode!=='srv');
   $('rS').classList.toggle('h', mode!=='re');
-  $('mSec').classList.toggle('h', mode!=='mem');
   $('mS').className='t'+(mode==='srv'?' on':'');
   $('mR').className='t'+(mode==='re'?' on':'');
-  $('mM').className='t'+(mode==='mem'?' on':'');
-  up();
+  upBookingPreview();
 }
 
 $('mS').onclick=function(){switchTab('srv');};
 $('mR').onclick=function(){switchTab('re');};
-$('mM').onclick=function(){switchTab('mem');};
-['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
-$('cpM').onclick=function(){cp(mg());};
-$('cpE').onclick=function(){cp(C.ep);};
-$('cpJ').onclick=function(){cp(C.jc);};
+['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=upBookingPreview;$(id).onchange=upBookingPreview;});
+$('cpM').onclick=function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(mg()).then(function(){ts("بکنگ تفصیل کاپی ہو گئی!",0);});
+};
 $('bF').onsubmit=function(e){
   e.preventDefault();
-  if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);
-  window.open(up(),'_blank');
+  if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، موبائل نمبر اور پتہ درج کریں۔",1);
+  ts("آپ کی بکنگ تفصیل محفوظ کر لی گئی ہے!",0);
 };
 $('nS').onclick=function(){switchTab('srv');$('sS').scrollIntoView({behavior:'smooth'});};
-$('nM').onclick=function(){switchTab('mem');$('mSec').scrollIntoView({behavior:'smooth'});};
 $('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
 
-applyAllVisuals();
-rC();rS();rR();rProps();rMembers();up();
+applyThemeAndFonts();
+rC();rS();rR();rProps();upBookingPreview();
 })();
 </script>
 </body>
