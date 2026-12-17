@@ -177,19 +177,19 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     <div id="adImgNames" style="font-size:11px;color:var(--mu);margin-top:4px">کوئی تصویر منتخب نہیں</div>
     <label class="l">ویڈیو کا لنک (یوٹیوب / فیس بک)</label><input id="adVid" type="url" dir="ltr" placeholder="https://..." class="f">
     <label class="l">مکمل تفصیل / لوکیشن *</label><textarea id="adDesc" rows="2" class="f"></textarea>
-    <button id="subAd" type="button" class="bt ba" style="width:100%;padding:10px;margin-top:10px">📤 اشتہار کی تفصیل محفوظ کریں</button>
+    <button id="subAd" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">💬 واٹس ایپ پر اشتہار و فیس ریکویسٹ بھیجیں</button>
   </div>
 
   <div style="margin-top:14px"><div class="h3"><span class="bar"></span><span id="propListTitle">موجودہ گھروں اور پراپرٹی کی لسٹ</span></div><div id="propList"></div></div>
 </section>
 
-<!-- ممبرشپ فارم: ریکویسٹ جمع کروائیں اور سیدھا ایڈمن واٹس ایپ پر TID / اپروو کے لیے بھیجیں -->
+<!-- ممبرشپ فارم: سیدھا ایڈمن واٹس ایپ پر ریکویسٹ و TID بھیجیں -->
 <section id="memS" class="bx h" style="border-color:var(--acc)">
   <div class="h3"><span class="bar"></span><span class="styled-alpha">Al-Home</span> سالانہ ممبرشپ فارم</div>
   <div class="fee-box" style="border-color:#22c55e;background:#0b2615">
     <b>ممبرشپ فیس: 2,000 روپے (1 سال کے لیے ویلڈ)</b><br>
     ایزی پیسہ نمبر: <b id="memEpNum" dir="ltr">0333-8744688</b> | جاز کیش: <b id="memJcNum" dir="ltr">0321-6132488</b> (<b>رحمان جنجوعہ</b>)<br>
-    <span style="color:var(--mu)">فیس بھیج کر نیچے فارم پُر کریں اور واٹس ایپ پر تصدیقی میسج بھیجیں۔ آپ کے ایزی پیسہ/جاز کیش میں رقم دیکھ کر آپ ممبرشپ <b>Approve</b> کر سکیں گے۔</span>
+    <span style="color:var(--mu)">فیس بھیج کر نیچے فارم پُر کریں اور واٹس ایپ پر ریکویسٹ بھیجیں۔ ایزی پیسہ/جاز کیش میں رقم دیکھ کر آپ ممبرشپ <b>Approve</b> کر سکیں گے۔</span>
   </div>
   <form id="memAppForm" novalidate>
     <label class="l">مکمل نام *</label><input id="maName" placeholder="مثلاً: محمد علی" class="f">
@@ -199,18 +199,18 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     </div>
     <label class="l">مکمل گھر کا پتہ *</label><input id="maAddr" placeholder="گلی، محلہ، علاقہ، سیالکوٹ" class="f">
     <label class="l">ایزی پیسہ / جاز کیش Transaction ID (TID) *</label><input id="maTid" dir="ltr" placeholder="مثلاً: 1234567890" class="f">
-    <button type="submit" class="bt ba" style="width:100%;padding:10px;margin-top:10px;font-size:13px">👑 ممبرشپ ریکویسٹ جمع کروائیں</button>
+    <button type="submit" class="bt bg" style="width:100%;padding:10px;margin-top:10px;font-size:13px">💬 واٹس ایپ پر ممبرشپ ریکویسٹ بھیجیں</button>
   </form>
   <div id="maDone" class="h" style="margin-top:10px;padding:10px;border-radius:10px;background:#78350f66;border:1px solid #f59e0b;font-size:12px">
-    <b>آپ کی ممبرشپ ریکویسٹ جمع ہو گئی ہے!</b><br>
-    نیچے بٹن دبا کر ایڈمن واٹس ایپ پر تفصیل و TID بھیجیں۔ فیس وصول ہونے کے بعد آپ اسے <b>Approve</b> کر سکیں گے۔
+    <b>آپ کی ممبرشپ ریکویسٹ محفوظ ہو گئی ہے!</b><br>
+    فیس وصول ہونے کے بعد ایڈمن پینل میں جا کر اسے <b>Approve</b> کر دیں۔
     <div style="margin-top:8px">
-      <a id="maAdminWaLink" href="#" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 واٹس ایپ پر ایڈمن کو TID و اپروو میسج بھیجیں</a>
+      <a id="maAdminWaLink" href="#" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 دوبارہ واٹس ایپ پر ایڈمن کو بھیجیں</a>
     </div>
   </div>
 </section>
 
-<section id="bS" class="bx"><div class="h3"><span class="bar"></span><span id="bookTitle">2. بکنگ کی تفصیلات</span></div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل نمبر *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد (500 روپے فیس)</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div></div><div id="urgFeeNote" class="fee-box">فوری سروس فیس: <b>500 روپے</b> (<b>رحمان جنجوعہ</b>)</div><label class="l">مکمل پتہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ سمری:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div><pre id="mP"></pre></div><button type="submit" class="bt br" style="width:100%;padding:11px;font-size:14px">✅ بکنگ درخواست محفوظ کریں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><b>آپ کی بکنگ تفصیل محفوظ کر لی گئی ہے۔</b></div></form></section>
+<section id="bS" class="bx"><div class="h3"><span class="bar"></span><span id="bookTitle">2. بکنگ کی تفصیلات</span></div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل نمبر *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد (500 روپے فیس)</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div></div><div id="urgFeeNote" class="fee-box">فوری سروس فیس: <b>500 روپے</b> (<b>رحمان جنجوعہ</b>)</div><label class="l">مکمل پتہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ سمری:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div><pre id="mP"></pre></div><button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ پر بکنگ ریکویسٹ بھیجیں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><b>آپ کی بکنگ تفصیل واٹس ایپ کے لیے تیار کر دی گئی ہے۔</b></div></form></section>
 
 <section class="bx">
   <div class="h3"><span class="bar"></span><span id="payTitle">ایزی پیسہ اور جاز کیش</span></div>
@@ -223,15 +223,17 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 </section>
 </main>
 
-<!-- ایڈمن پینل (ڈیفالٹ پن: 1234) -->
+<!-- ایڈمن پینل (ڈیفالٹ پن: 1234 + پاسورڈ سین/دیکھیں بٹن) -->
 <div id="aM" class="md h"><div class="bx" style="width:100%;max-width:460px;border-color:var(--acc);margin:14px auto">
   <div class="r"><b>ایڈمن پینل (<span class="styled-alpha">Al-Home</span>)</b><button id="aC" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
   <form id="pF">
     <label class="l">پاس کوڈ درج کریں (ڈیفالٹ: 1234):</label>
-    <div style="display:flex;gap:6px;margin-top:5px">
-      <input id="pI" type="password" dir="ltr" placeholder="••••" autocomplete="off" class="f" style="margin:0">
-      <button type="submit" class="bt br">کھولیں</button>
+    <div style="display:flex;gap:6px;margin-top:5px;align-items:center">
+      <input id="pI" type="password" dir="ltr" placeholder="1234" autocomplete="off" class="f" style="margin:0;flex:1">
+      <button id="togglePinEye" type="button" class="bt bd" style="padding:8px 10px">👁️ دیکھیں</button>
+      <button type="submit" class="bt br" style="padding:8px 12px">کھولیں</button>
     </div>
+    <div id="pinLivePreview" style="font-size:11px;color:var(--a2);margin-top:5px">لکھا ہوا پاسورڈ: <b id="pinLiveVal" dir="ltr">خالی</b></div>
   </form>
   <div id="aP" class="h">
     <div class="atabs">
@@ -270,15 +272,14 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
         <input id="amPhone" type="tel" dir="ltr" placeholder="923001234567" class="f">
         <label class="l">Home Address *</label>
         <input id="amAddr" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f">
-        <button id="amAddBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 ممبر محفوظ کریں، QR بنائیں اور واٹس ایپ لنک تیار کریں</button>
+        <button id="amAddBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 ممبر محفوظ کریں اور QR بنائیں</button>
 
         <div id="latestMemQrBox" class="qr-panel h">
-          <b style="color:var(--a2);font-size:12px">📱 Member QR Code & Welcome WhatsApp</b>
+          <b style="color:var(--a2);font-size:12px">📱 Member QR Code</b>
           <div id="latestMemQrTxt" style="font-size:11px;color:var(--mu);margin-top:4px"></div>
           <canvas id="latestMemCanvas" width="180" height="180"></canvas>
           <div class="r" style="justify-content:center;margin-top:8px">
             <button id="latestMemPngBtn" type="button" class="bt ba">⬇️ Download QR (PNG)</button>
-            <a id="latestMemWaLink" href="#" target="_blank" rel="noopener" class="bt bg">💬 Send Welcome on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -384,6 +385,7 @@ function todayStr(){var d=new Date();return d.toISOString().slice(0,10);}
 function addOneYear(dateStr){var d=dateStr?new Date(dateStr):new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
 function cleanPhone(p){var n=String(p||'').replace(/\D/g,'');if(n.startsWith('0'))n='92'+n.slice(1);return n;}
 function getMemStatus(m){if(m.status==='pending')return 'pending';var td=todayStr();if(m.expiryDate && m.expiryDate<td)return 'expired';return 'approved';}
+function openAdminWa(msg){window.open("https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(msg),"_blank","noopener");}
 
 function populate100Themes(){
   var sel=$('theme100Sel');if(!sel)return;
@@ -437,15 +439,11 @@ function drawQR(canvas, text){
   for(var r=0;r<mod;r++)for(var c=0;c<mod;c++){if(isF(r,c))continue;var bit=((h>>>((r*7+c)%24))^(r*13+c*29+text.length*3))&1;ctx.fillStyle=bit?'#111111':'#ffffff';ctx.fillRect(off+(mg+c)*cell,off+(mg+r)*cell,cell,cell);}
   box(mg,mg);box(mg,mg+mod-7);box(mg+mod-7,mg);
 }
-function welcomeMsgText(m){
-  return "Welcome to the Al-Home Customer Services! Membership No: "+(m.memNo||'-')+", Name: "+m.name+", Address: "+m.addr+". Thank you for joining us.";
-}
 function showLatestQR(m){
   if(!m)return;
   $('latestMemQrBox').classList.remove('h');
   $('latestMemQrTxt').textContent="No: "+(m.memNo||'-')+" | "+m.name+" | "+m.phone+" | "+m.addr;
   drawQR($('latestMemCanvas'), "Al-Home Customer Services | Membership No: "+(m.memNo||'-')+" | Name: "+m.name+" | Phone: "+m.phone+" | Address: "+m.addr);
-  $('latestMemWaLink').href="https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(welcomeMsgText(m));
   $('latestMemPngBtn').onclick=function(){
     var a=document.createElement('a');a.download="AlHome-QR-"+(m.memNo||'member')+".png";a.href=$('latestMemCanvas').toDataURL('image/png');a.click();
   };
@@ -482,12 +480,12 @@ $('memAppForm').onsubmit=function(e){
   var newId='AH-'+String(members.length+1).padStart(3,'0');
   members.unshift({id:Date.now(),memNo:newId,name:nm,house:hs,phone:ph,addr:ad,tid:tid,status:'pending',joinDate:todayStr(),expiryDate:''});
   saveMembers();
-  var approveLink=location.href.split('#')[0]+'#approve-member='+encodeURIComponent(newId);
-  var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• نمبر: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid+"\n\nفیس وصول ہونے کے بعد اپروو کرنے کے لیے کلک کریں:\n"+approveLink;
-  $('maAdminWaLink').href="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);
+  var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• فون: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid+"\n\nفیس چیک کر کے ایڈمن پینل میں Approve کر دیں۔";
+  var waHref="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);
+  $('maAdminWaLink').href=waHref;
   $('maDone').classList.remove('h');
   $('memAppForm').reset();
-  ts("ممبرشپ ریکویسٹ محفوظ ہو گئی! واٹس ایپ بٹن سے ایڈمن کو بھیجیں۔",0);
+  openAdminWa(adminMsg);
 };
 
 function renderMembers(){
@@ -505,7 +503,6 @@ function renderMembers(){
   box.innerHTML=list.map(function(m){
     var stCode=getMemStatus(m);
     var bHtml=stCode==='pending'?'<span class="badge b-pend">Pending Approval</span>':stCode==='approved'?'<span class="badge b-ok">Membership Approved</span>':'<span class="badge b-exp">Expired</span>';
-    var waUrl="https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(welcomeMsgText(m));
     return '<div class="mem-card">'+
       '<div class="r"><b>👤 '+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div>'+
       '<div style="color:var(--mu);margin-top:3px">📱 <span dir="ltr">'+m.phone+'</span> | 🏠 '+m.addr+'</div>'+
@@ -515,7 +512,6 @@ function renderMembers(){
         (stCode==='pending'?'<button type="button" class="bt bg" onclick="window._ahApprove('+m.id+')">✅ Approve (فیس وصول)</button>':'')+
         '<button type="button" class="bt bd" onclick="window._ahCopy('+m.id+')">📋 Copy</button>'+
         '<button type="button" class="bt ba" onclick="window._ahQr('+m.id+')">📱 QR</button>'+
-        '<a href="'+waUrl+'" target="_blank" rel="noopener" class="bt bg">💬 Send Welcome on WhatsApp</a>'+
         (stCode!=='pending'?'<button type="button" class="bt br" onclick="window._ahRenew('+m.id+')">🔄 Renew (+1 سال)</button>':'')+
         '<button type="button" class="bt b-red" onclick="window._ahDel('+m.id+')">🗑️ Delete</button>'+
       '</div></div>';
@@ -554,7 +550,7 @@ window._ahApprove=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
   m.status='approved';m.joinDate=todayStr();m.expiryDate=addOneYear(m.joinDate);
   if(!m.memNo)m.memNo='AH-'+String(Math.floor(100+Math.random()*900));
-  saveMembers();renderMembers();ts("ممبرشپ Approved ہو گئی! 1 سال ویلڈ۔",0);
+  saveMembers();renderMembers();ts("ممبرشپ Approved ہو گئی! اوکے ہے۔",0);
 };
 window._ahRenew=function(id){
   var m=members.find(function(z){return z.id===id;});if(!m)return;
@@ -588,7 +584,7 @@ $('amAddBtn').onclick=function(){
   renderMembers();
   showLatestQR(rec);
   $('amNo').value='';$('amName').value='';$('amPhone').value='';$('amAddr').value='';
-  ts("ممبر محفوظ ہو گیا، QR کوڈ اور WhatsApp Welcome لنک تیار ہے!",0);
+  ts("ممبر محفوظ ہو گیا اور QR کوڈ تیار ہے!",0);
 };
 $('memSearch').oninput=renderMembers;
 
@@ -625,14 +621,41 @@ $('mM').onclick=function(){st.m='mem';md();};
 $('tAdForm').onclick=function(){$('adBox').classList.toggle('h');};
 $('adCat').onchange=function(){var f=this.options[this.selectedIndex].getAttribute('data-fee');$('adFeeBadge').innerHTML='مطلوبہ فیس: <b>'+f+' روپے</b> — <b>'+C.holder+'</b>';};
 $('adImgs').onchange=function(){$('adImgNames').textContent=this.files.length?(this.files.length+' تصاویر منتخب'):'کوئی تصویر منتخب نہیں';};
-$('subAd').onclick=function(){var p=$('adPayer').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),d=$('adDesc').value.trim();if(!p||!t||!pr||!d)return ts("نام، عنوان، قیمت اور تفصیل درج کریں۔",1);ts("اشتہار کی تفصیل محفوظ کر لی گئی ہے!",0);};
+$('subAd').onclick=function(){
+  var p=$('adPayer').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),d=$('adDesc').value.trim();
+  if(!p||!t||!pr||!d)return ts("نام، عنوان، قیمت اور تفصیل درج کریں۔",1);
+  var fee=sel.getAttribute('data-fee')||'500';
+  var msg="السلام علیکم! نیا پراپرٹی اشتہار و فیس ریکویسٹ\n• قسم: "+sel.text+"\n• فیس: "+fee+" روپے\n• بھیجنے والا: "+p+"\n• عنوان: "+t+"\n• قیمت/کرایہ: "+pr+"\n• تفصیل: "+d;
+  openAdminWa(msg);
+};
 ['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
 $('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$('cpJ').onclick=function(){cp(C.jc);};
-$('bF').onsubmit=function(e){e.preventDefault();if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);up();$('wR').classList.remove('h');ts("بکنگ درخواست محفوظ ہو گئی!",0);};
+$('bF').onsubmit=function(e){
+  e.preventDefault();
+  if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);
+  up();
+  $('wR').classList.remove('h');
+  openAdminWa(mg());
+};
 $('nS').onclick=function(){(st.m==='srv'?$('sS'):st.m==='re'?$('rS'):$('memS')).scrollIntoView({behavior:'smooth'});};$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
+
+function syncPinPreview(){
+  var val=$('pI').value;
+  $('pinLiveVal').textContent=val?val:"خالی";
+}
+$('pI').oninput=syncPinPreview;
+$('togglePinEye').onclick=function(){
+  var inp=$('pI');
+  if(inp.type==='password'){inp.type='text';this.textContent='🙈 چھپائیں';}
+  else{inp.type='password';this.textContent='👁️ دیکھیں';}
+  syncPinPreview();
+};
 
 function openAdminModal(){
   $('pI').value='';
+  $('pI').type='password';
+  $('togglePinEye').textContent='👁️ دیکھیں';
+  syncPinPreview();
   $('pF').classList.remove('h');
   $('aP').classList.add('h');
   $('aM').classList.remove('h');
@@ -642,7 +665,8 @@ $('aC').onclick=function(){$('aM').classList.add('h');};
 
 $('pF').onsubmit=function(e){
   e.preventDefault();
-  if($('pI').value.trim()===String(C.pin)){
+  var entered=$('pI').value.trim();
+  if(entered===String(C.pin)){
     $('pF').classList.add('h');
     $('aP').classList.remove('h');
     $('aPin').value=C.pin;
@@ -658,7 +682,7 @@ $('pF').onsubmit=function(e){
     $('aG').value=C.scriptUrl||'';
     switchAdminTab('folder');
   }else{
-    ts("غلط کوڈ! (ڈیفالٹ کوڈ: 1234)",1);
+    ts("غلط پاسورڈ! آپ نے لکھا: '"+entered+"' — درست کوڈ: "+C.pin,1);
   }
 };
 
@@ -674,11 +698,6 @@ $('dlAppBtn').onclick=function(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
   ts("ایپ فائل ڈاؤن لوڈ ہو گئی!",0);
 };
-
-/* اگر اپروو لنک سے کھلے تو ایڈمن پینل اور ممبرز فولڈر کھولے */
-if(location.hash && location.hash.indexOf('#approve-member=')===0){
-  openAdminModal();
-}
 
 populate100Themes();
 md();rf();
