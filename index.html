@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>All Home کسٹمر سروس — All Home Customer Services</title>
+<title>All Home Customer Services — آل ہوم کسٹمر سروسز</title>
 <meta name="theme-color" content="#d4af37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="All Home کسٹمر سروس">
+<meta name="apple-mobile-web-app-title" content="All Home Customer Services">
 <link id="pwaManifestLink" rel="manifest">
 <link id="appleIconLink" rel="apple-touch-icon">
 <style>
@@ -62,6 +62,30 @@ body{
 }
 .styled-alpha{font-family:var(--alpha-font);font-style:var(--alpha-style);font-weight:var(--alpha-weight);letter-spacing:var(--alpha-spacing)}
 
+#introSplash{
+  position:fixed;inset:0;z-index:99;
+  background:radial-gradient(circle at center,#1d1407 0%,#060504 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:20px;text-align:center;cursor:pointer;
+  animation:splashFade 2.6s ease forwards
+}
+@keyframes splashFade{
+  0%,80%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden;pointer-events:none}
+}
+.intro-rise{animation:riseIn 1.2s cubic-bezier(.22,1,.36,1) both}
+@keyframes riseIn{
+  0%{opacity:0;transform:translateY(60px) scale(.88)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.welcome-badge{
+  font-size:14px;font-weight:800;color:#f3d26b;
+  background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);
+  padding:6px 16px;border-radius:999px;margin-top:8px;display:inline-block
+}
+.splash-logo{width:310px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#050505}
+.hero-logo{width:290px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px}
+
 #walkersLayer{
   position:fixed;left:0;right:0;bottom:70px;height:62px;
   z-index:1;pointer-events:none;overflow:hidden
@@ -103,7 +127,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800
 }
 
-.r{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .br{background:var(--acc);color:var(--at)}
 .bd{background:var(--c2);border:1px solid var(--bd)}
@@ -128,28 +152,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 .l{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-top:8px}
 .pv{background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;margin:9px 0}
 .pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;margin-top:4px}
-.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-.nv button,.nv a{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.nv button{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto}
 .ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
 .py,.fee-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}
 .pc img{width:100%;height:170px;object-fit:cover;display:block}
 .mcard{background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-top:8px;font-size:12px}
+.badge-v{background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
+.badge-p{background:#78350f;color:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
+.welcome-banner{
+  background:rgba(20,83,45,.88);border:1px solid #22c55e;color:#dcfce7;
+  border-radius:11px;padding:10px;margin-top:10px;font-size:12px;font-weight:700;text-align:center
+}
 </style>
 </head>
 <body data-theme="antique">
 
+<!-- لال رنگ کا All Home لوگو (SVG Definition) -->
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <defs>
+    <g id="ahLogoFull">
+      <rect x="0" y="0" width="660" height="245" rx="18" fill="#050505"/>
+      <path d="M52 102 L146 28 L240 102 L222 102 L146 42 L70 102 Z" fill="#d9161e"/>
+      <rect x="196" y="34" width="16" height="28" rx="2" fill="#d9161e"/>
+      <path d="M98 76 L128 76 L128 142 L98 142 Q80 142 80 124 L80 94 Q80 76 98 76 Z" fill="#d9161e"/>
+      <rect x="128" y="84" width="17" height="6" rx="2" fill="#d9161e"/>
+      <rect x="128" y="106" width="17" height="6" rx="2" fill="#d9161e"/>
+      <rect x="128" y="128" width="17" height="6" rx="2" fill="#d9161e"/>
+      <path d="M58 102 L58 148 Q58 168 78 168 L606 168 L606 176 L76 176 Q50 176 50 148 L50 102 Z" fill="#d9161e"/>
+      <path d="M166 142 L178 105 L188 105 L200 142 L191 142 L188.5 133.5 L177.5 133.5 L175 142 Z M179.5 126 L186.5 126 L183 114 Z" fill="#ffffff"/>
+      <path d="M206 105 L215 105 L215 134 L229 134 L229 142 L206 142 Z" fill="#ffffff"/>
+      <path d="M235 105 L244 105 L244 134 L258 134 L258 142 L235 142 Z" fill="#ffffff"/>
+      <path d="M278 105 L287 105 L287 120 L300 120 L300 105 L309 105 L309 142 L300 142 L300 127 L287 127 L287 142 L278 142 Z" fill="#ffffff"/>
+      <path d="M333 104 C346 104 353 112.5 353 123.5 C353 134.5 346 143 333 143 C320 143 313 134.5 313 123.5 C313 112.5 320 104 333 104 Z M333 111.5 C326 111.5 322.5 116.5 322.5 123.5 C322.5 130.5 326 135.5 333 135.5 C340 135.5 343.5 130.5 343.5 123.5 C343.5 116.5 340 111.5 333 111.5 Z" fill="#ffffff"/>
+      <path d="M360 105 L371 105 L379 126.5 L387 105 L398 105 L398 142 L389.5 142 L389.5 117.5 L381.5 138 L376.5 138 L368.5 117.5 L368.5 142 L360 142 Z" fill="#ffffff"/>
+      <path d="M406 105 L430 105 L430 112.5 L415 112.5 L415 120 L428.5 120 L428.5 127.5 L415 127.5 L415 134.5 L431 134.5 L431 142 L406 142 Z" fill="#ffffff"/>
+      <text x="352" y="212" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="23" letter-spacing="1.1">CUSTOMER SERVICES</text>
+    </g>
+  </defs>
+</svg>
+
+<!-- ایپ کھلنے پر لال لوگو اسپلش اینیمیشن -->
+<div id="introSplash" onclick="this.style.display='none'">
+  <div class="intro-rise">
+    <svg class="splash-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services Logo">
+      <use href="#ahLogoFull"></use>
+    </svg>
+    <div class="welcome-badge styled-alpha">Welcome to All Home Customer Services</div>
+    <div style="font-size:14px;color:#cbbd9b;font-weight:700;margin-top:4px">خوش آمدید — آل ہوم کسٹمر سروسز</div>
+  </div>
+</div>
+
+<!-- چلتے پھرتے لوگ -->
 <div id="walkersLayer" aria-hidden="true">
   <span class="walker w1">🚶</span>
   <span class="walker w2">🚶‍♂️</span>
   <span class="walker w3">🚶‍♀️</span>
 </div>
 
-<!-- اوپر ٹاپ انسٹال بار -->
+<!-- اوپر ٹاپ بار: صرف Install بٹن اور Installed to phone -->
 <div class="top-install-bar">
   <div class="top-install-inner">
-    <span id="brandTop" class="styled-alpha" style="font-size:13px;color:var(--a2)">All Home کسٹمر سروس</span>
+    <span id="brandTop" class="styled-alpha" style="font-size:13px;color:var(--a2)">All Home Customer Services</span>
     <div>
       <button id="topInstallBtn" type="button" class="inst-btn">Install</button>
       <span id="installedToPhoneBadge" class="inst-done-badge h">Installed to phone</span>
@@ -160,20 +226,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 <main class="w">
   <div id="ts" class="ts h"></div>
 
+  <!-- ہیرو کارڈ: لال لوگو + اردو اور انگلش برانڈنگ -->
   <section class="bx" style="text-align:center;border-color:var(--acc)">
-    <h2 id="brandHero" class="styled-alpha" style="font-size:18px;color:var(--a2)">All Home کسٹمر سروس</h2>
-    <p style="font-size:12px;color:var(--mu);margin-top:4px">All Home Customer Services — گھروں کی سروسز، رئیل اسٹیٹ اور ممبرشپ</p>
-    <div class="r" style="justify-content:center;margin-top:10px">
-      <a href="tel:+923216132488" class="bt br">کال کریں</a>
-      <a href="https://wa.me/923216132488" target="_blank" class="bt bg">واٹس ایپ</a>
-    </div>
+    <svg class="hero-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services">
+      <use href="#ahLogoFull"></use>
+    </svg>
+    <h2 id="brandHero" class="styled-alpha" style="font-size:18px;color:var(--a2)">All Home Customer Services</h2>
+    <p style="font-size:13px;font-weight:700;color:var(--tx);margin-top:2px">آل ہوم کسٹمر سروسز — ہوم سروسز، رئیل اسٹیٹ اور 1 سالہ ممبرشپ</p>
   </section>
 
-  <!-- تین ٹیبز: ہوم سروسز، رئیل اسٹیٹ، ممبرز -->
+  <!-- مین ٹیبز -->
   <div class="tb">
     <button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button>
     <button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ</button>
-    <button id="mM" type="button" class="t">👥 ممبرز (2,000)</button>
+    <button id="mM" type="button" class="t">💎 ممبرز (1 سال)</button>
   </div>
 
   <!-- 1. ہوم سروسز -->
@@ -199,39 +265,52 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="propList"></div>
   </section>
 
-  <!-- 3. ممبرز سیکشن (2,000 روپے ممبرشپ + رجسٹرڈ ممبرز) -->
+  <!-- 3. ممبرشپ (1 سال ویلڈ + خود بخود ایکسپائر/ڈیلیٹ + ویلکم میسج + واٹس ایپ) -->
   <section id="mSec" class="bx h">
-    <div class="h3"><span class="bar"></span><span>ممبرشپ اور رجسٹرڈ ممبرز</span></div>
+    <div class="h3"><span class="bar"></span><span>2,000 روپے ممبرشپ (1 سال / 365 دن ویلڈ)</span></div>
     <div class="fee-box" style="border-color:var(--acc)">
-      <b style="color:var(--a2)">💎 ممبرشپ پلان: 2,000 روپے</b>
-      <p style="color:var(--mu);margin-top:4px">گھریلو مرمت، الیکٹریشن، پلمبر، کارپنٹر، ویلڈر، مستری اور پراپرٹی خدمات کے لیے ممبرشپ تفصیل۔</p>
+      <b style="color:var(--a2)">💎 ممبرشپ فیس: 2,000 روپے — مدت: 1 سال (365 دن)</b>
+      <p style="color:var(--mu);margin-top:4px">ہر ممبرشپ اندراج کی تاریخ سے <b>1 سال تک ویلڈ</b> رہتی ہے۔ مدت مکمل ہونے پر ممبر خود بخود ایکسپائر/ڈیلیٹ ہو جاتا ہے۔</p>
     </div>
 
-    <div id="membersContainer"></div>
+    <div id="memberWelcomeBox" class="welcome-banner h"></div>
 
-    <div class="fee-box" style="margin-top:12px">
-      <b style="color:var(--a2)">➕ نیا ممبر شامل کریں</b>
-      <label class="l">ممبر کا نام *</label>
-      <input id="memName" placeholder="ممبر کا نام لکھیں" class="f">
+    <div class="fee-box" style="margin-top:10px">
+      <b style="color:var(--a2)">➕ ممبرشپ فارم (1 سالہ ممبرشپ میں شامل ہوں)</b>
+      <label class="l">پورا نام *</label>
+      <input id="memName" placeholder="ممبر کا نام" class="f">
       <div class="g2">
         <div>
           <label class="l">فون / واٹس ایپ *</label>
           <input id="memPhone" type="tel" dir="ltr" placeholder="0300-0000000" class="f">
         </div>
         <div>
-          <label class="l">سروس / عہدہ</label>
-          <input id="memRole" placeholder="مثلاً الیکٹریشن / ممبر" class="f">
+          <label class="l">فیس ادائیگی طریقہ</label>
+          <select id="memPayMethod" class="f">
+            <option value="ایزی پیسہ (2,000 روپے)">ایزی پیسہ (2,000 روپے)</option>
+            <option value="جاز کیش (2,000 روپے)">جاز کیش (2,000 روپے)</option>
+          </select>
         </div>
       </div>
-      <label class="l">علاقہ / نوٹس</label>
-      <input id="memArea" placeholder="سیالکوٹ / ممبرشپ نمبر" class="f">
-      <button id="addMemberBtn" type="button" class="bt br" style="width:100%;margin-top:10px;padding:9px">✅ ممبر لسٹ میں شامل کریں</button>
+      <div class="g2">
+        <div>
+          <label class="l">ٹرانزیکشن / رسید کوڈ *</label>
+          <input id="memTxId" type="text" dir="ltr" placeholder="مثلاً TX-88421" class="f">
+        </div>
+        <div>
+          <label class="l">علاقہ / سروس</label>
+          <input id="memArea" placeholder="سیالکوٹ" class="f">
+        </div>
+      </div>
+      <button id="joinMemberBtn" type="button" class="bt br" style="width:100%;margin-top:10px;padding:9px">✅ 1 سالہ ممبرشپ میں شامل ہوں</button>
     </div>
+
+    <div id="membersContainer"></div>
   </section>
 
   <!-- بکنگ فارم -->
   <section id="bS" class="bx">
-    <div class="h3"><span class="bar"></span><span>2. بکنگ کی تفصیلات</span></div>
+    <div class="h3"><span class="bar"></span><span>3. بکنگ کی تفصیلات</span></div>
     <form id="bF" novalidate>
       <label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f">
       <div class="g2">
@@ -242,16 +321,16 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea>
 
       <div class="pv">
-        <div class="r" style="font-size:12px"><span style="color:var(--mu)">واٹس ایپ پیغام:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div>
+        <div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ پیغام:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div>
         <pre id="mP"></pre>
       </div>
-      <button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ بکنگ بھیجیں</button>
+      <button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 بکنگ مکمل کریں</button>
     </form>
   </section>
 
   <!-- ایزی پیسہ اور جاز کیش -->
   <section class="bx">
-    <div class="h3"><span class="bar"></span><span>ایزی پیسہ اور جاز کیش</span></div>
+    <div class="h3"><span class="bar"></span><span>ایزی پیسہ اور جاز کیش (2,000 روپے فیس)</span></div>
     <div class="g2">
       <div class="py"><div class="r"><b style="font-size:11px;color:#4ade80">ایزی پیسہ</b><button id="cpE" type="button" style="background:none;border:none;color:#4ade80;font-weight:700;cursor:pointer">کاپی</button></div><div id="eN" dir="ltr" style="font-size:15px;font-weight:800">0333-8744688</div><div style="font-size:12px;color:var(--mu)">نام: <b>رحمان جنجوعہ</b></div></div>
       <div class="py"><div class="r"><b style="font-size:11px;color:var(--a2)">جاز کیش</b><button id="cpJ" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div><div id="jN" dir="ltr" style="font-size:15px;font-weight:800">0321-6132488</div><div style="font-size:12px;color:var(--mu)">نام: <b>رحمان جنجوعہ</b></div></div>
@@ -259,10 +338,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 </main>
 
-<!-- خفیہ ایڈمن پینل (#owner-admin کے ذریعے) -->
+<!-- ایڈمن پینل (#owner-admin کے ذریعے — پن 1234) -->
 <div id="ownerModal" class="md h">
-  <div class="bx" style="width:100%;max-width:420px;border-color:var(--acc);margin:auto">
-    <div class="r"><b>ایڈمن کنٹرول (صرف آپ کے لیے)</b><button id="closeOwnerBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
+  <div class="bx" style="width:100%;max-width:440px;border-color:var(--acc);margin:auto">
+    <div class="r"><b>ایڈمن کنٹرول اور ممبرشپ تصدیق</b><button id="closeOwnerBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
     <form id="ownerPinForm">
       <label class="l">پن کوڈ درج کریں:</label>
       <div style="display:flex;gap:6px;margin-top:5px">
@@ -271,6 +350,11 @@ button,input,select,textarea{font:inherit;color:inherit}
       </div>
     </form>
     <div id="ownerPanel" class="h">
+      <div class="fee-box" style="margin-top:10px">
+        <b style="color:var(--a2)">✔️ ممبرشپ تصدیق، ڈیلیٹ اور ممبر کے واٹس ایپ پر ویلکم میسج</b>
+        <div id="adminVerifyList"></div>
+      </div>
+
       <label class="l">بیک گراؤنڈ تھیم / منظر:</label>
       <select id="ownerThemeSel" class="f">
         <option value="antique">گولڈن ہوم سینری (Default)</option>
@@ -281,33 +365,8 @@ button,input,select,textarea{font:inherit;color:inherit}
         <option value="simple">ماڈرن ہوم سینری</option>
       </select>
 
-      <label class="l">برانڈ ٹیکسٹ / الفابیٹس:</label>
+      <label class="l">برانڈ ٹیکسٹ (انگلش / اردو):</label>
       <input id="ownerBrandInp" type="text" class="f">
-
-      <div class="g2">
-        <div>
-          <label class="l">فونٹ اسٹائل:</label>
-          <select id="ownerFontSel" class="f">
-            <option value="Georgia,'Times New Roman',serif">Classic Serif</option>
-            <option value="system-ui,sans-serif">Modern Sans</option>
-            <option value="'Courier New',monospace">Mono</option>
-          </select>
-        </div>
-        <div>
-          <label class="l">حروف کا جھکاؤ:</label>
-          <select id="ownerStyleSel" class="f">
-            <option value="italic">Italic</option>
-            <option value="normal">Normal</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="l">حروف کا فاصلہ:</label>
-      <select id="ownerSpacingSel" class="f">
-        <option value="0px">Normal (0px)</option>
-        <option value="1.1px">Medium (1.1px)</option>
-        <option value="2.5px">Wide (2.5px)</option>
-      </select>
 
       <label class="l">ایزی پیسہ نمبر:</label>
       <input id="ownerEpInp" type="text" dir="ltr" class="f">
@@ -325,28 +384,79 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <nav class="nv">
   <button id="nS" type="button"><span>🛠️</span><span>سروسز</span></button>
-  <button id="nM" type="button"><span>👥</span><span>ممبرز</span></button>
+  <button id="nM" type="button"><span>💎</span><span>ممبرز</span></button>
   <button id="nB" type="button"><span>📝</span><span>بکنگ</span></button>
-  <a href="https://wa.me/923216132488" target="_blank" style="color:#25D366"><span>💬</span><span>واٹس ایپ</span></a>
 </nav>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
+var ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+function formatDate(tsMs){
+  var d=new Date(tsMs);
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function daysLeft(expiresAt){
+  var diff=expiresAt - Date.now();
+  return Math.max(0, Math.ceil(diff / (24 * 60 * 60 * 1000)));
+}
+function pruneExpiredMembers(){
+  var now=Date.now();
+  var before=C.members.length;
+  C.members=C.members.filter(function(m){
+    if(m.permanent)return true;
+    return !m.expiresAt || m.expiresAt > now;
+  });
+  if(C.members.length !== before){
+    saveOwnerCfg();
+  }
+}
+
+function toWaNumber(raw){
+  var d=String(raw||'').replace(/\D/g,'');
+  if(!d)return '';
+  if(d.indexOf('92')===0)return d;
+  if(d.indexOf('0')===0)return '92'+d.slice(1);
+  return '92'+d;
+}
+
+function memberWaMsg(m){
+  var expTxt = m.permanent ? "مستقل (Admin)" : (formatDate(m.expiresAt)+" ("+daysLeft(m.expiresAt)+" دن باقی)");
+  return "Welcome to All Home Customer Services! 🎉\n"+
+    "خوش آمدید — آل ہوم کسٹمر سروسز\n\n"+
+    "آپ کی 1 سالہ ممبرشپ کی تفصیل:\n"+
+    "• نام: "+m.name+"\n"+
+    "• فون: "+(m.phone||'---')+"\n"+
+    "• فیس/طریقہ: "+(m.method||'2,000 روپے ممبرشپ')+"\n"+
+    "• رسید/کوڈ: "+(m.txId||'---')+"\n"+
+    "• علاقہ: "+(m.area||'سیالکوٹ')+"\n"+
+    "• شامل ہونے کی تاریخ: "+formatDate(m.joinedAt || Date.now())+"\n"+
+    "• ویلڈٹی (1 سال): "+expTxt+"\n"+
+    "• اسٹیٹس: "+(m.verified?"Verified Member ✅":"Pending Verification ⏳");
+}
+window.__ahSendToMemberWa=function(idx){
+  var m=C.members[idx];
+  if(!m)return;
+  var waNum=toWaNumber(m.phone);
+  if(!waNum)return ts("اس ممبر کا درست فون نمبر موجود نہیں۔",1);
+  var url="https://wa.me/"+waNum+"?text="+encodeURIComponent(memberWaMsg(m));
+  window.open(url,'_blank');
+};
 
 function makeIconDataUrl(size){
   var cv=document.createElement('canvas');cv.width=size;cv.height=size;
   var ctx=cv.getContext('2d');
   ctx.fillStyle='#050505';ctx.fillRect(0,0,size,size);
-  ctx.strokeStyle='#d4af37';ctx.lineWidth=Math.max(4,Math.round(size*0.03));
+  ctx.strokeStyle='#d9161e';ctx.lineWidth=Math.max(4,Math.round(size*0.03));
   ctx.strokeRect(ctx.lineWidth/2,ctx.lineWidth/2,size-ctx.lineWidth,size-ctx.lineWidth);
   ctx.fillStyle='#f3d26b';
   ctx.font='bold '+Math.round(size*0.16)+'px system-ui,sans-serif';
   ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText('All Home',size*0.5,size*0.44);
   ctx.fillStyle='#ffffff';
-  ctx.font='bold '+Math.round(size*0.1)+'px system-ui,sans-serif';
-  ctx.fillText('کسٹمر سروس',size*0.5,size*0.66);
+  ctx.font='bold '+Math.round(size*0.095)+'px system-ui,sans-serif';
+  ctx.fillText('Customer Services',size*0.5,size*0.66);
   return cv.toDataURL('image/png');
 }
 
@@ -354,8 +464,8 @@ try{
   var ic192=makeIconDataUrl(192), ic512=makeIconDataUrl(512);
   if($('appleIconLink'))$('appleIconLink').href=ic192;
   var manifestObj={
-    name:"All Home کسٹمر سروس",
-    short_name:"All Home کسٹمر سروس",
+    name:"All Home Customer Services",
+    short_name:"All Home Services",
     start_url:"./",
     scope:"./",
     display:"standalone",
@@ -375,10 +485,7 @@ var C={
   holder:"رحمان جنجوعہ (Rehman Janjua)",
   pin:"1234",
   theme:"antique",
-  brand:"All Home کسٹمر سروس",
-  font:"Georgia,'Times New Roman',serif",
-  style:"italic",
-  spacing:"1.1px",
+  brand:"All Home Customer Services",
   sv:[
     {id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},
     {id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},
@@ -393,19 +500,16 @@ var C={
     {tag:"برائے فروخت",title:"5 مرلہ ڈبل اسٹوری گھر",price:"قیمت: 1 کروڑ 15 لاکھ",desc:"4 کمرے، 3 باتھ روم، بہترین لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}
   ],
   members:[
-    {name:"رحمان جنجوعہ",phone:"0321-6132488",role:"سرپرست / رئیل اسٹیٹ و سروسز",area:"سیالکوٹ (ممبرشپ 2,000 روپے)"}
+    {name:"رحمان جنجوعہ",phone:"0321-6132488",method:"2,000 روپے ممبرشپ",txId:"ADMIN-01",area:"سیالکوٹ",verified:true,permanent:true,joinedAt:Date.now(),expiresAt:Date.now()+ONE_YEAR_MS}
   ]
 };
 
 try{
-  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v2')||'null');
+  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v5')||'null');
   if(saved){
     if(saved.pin)C.pin=String(saved.pin);
     if(saved.theme)C.theme=saved.theme;
     if(saved.brand)C.brand=saved.brand;
-    if(saved.font)C.font=saved.font;
-    if(saved.style)C.style=saved.style;
-    if(saved.spacing)C.spacing=saved.spacing;
     if(saved.ep)C.ep=saved.ep;
     if(saved.jc)C.jc=saved.jc;
     if(Array.isArray(saved.members) && saved.members.length)C.members=saved.members;
@@ -414,17 +518,14 @@ try{
 
 function saveOwnerCfg(){
   try{
-    localStorage.setItem('ah_owner_config_v2',JSON.stringify({
-      pin:C.pin,theme:C.theme,brand:C.brand,font:C.font,style:C.style,spacing:C.spacing,ep:C.ep,jc:C.jc,members:C.members
+    localStorage.setItem('ah_owner_config_v5',JSON.stringify({
+      pin:C.pin,theme:C.theme,brand:C.brand,ep:C.ep,jc:C.jc,members:C.members
     }));
   }catch(e){}
 }
 
 function applyAllVisuals(){
   document.body.setAttribute('data-theme',C.theme||'antique');
-  document.documentElement.style.setProperty('--alpha-font',C.font);
-  document.documentElement.style.setProperty('--alpha-style',C.style);
-  document.documentElement.style.setProperty('--alpha-spacing',C.spacing);
   $('brandTop').textContent=C.brand;
   $('brandHero').textContent=C.brand;
   $('eN').textContent=C.ep;
@@ -474,6 +575,37 @@ $('topInstallBtn').onclick=function(){
   }
 };
 
+function renderAdminVerifyList(){
+  pruneExpiredMembers();
+  $('adminVerifyList').innerHTML=C.members.map(function(m,idx){
+    var expTxt = m.permanent ? "مستقل" : (formatDate(m.expiresAt)+" ("+daysLeft(m.expiresAt)+" دن باقی)");
+    return '<div class="mcard">'+
+      '<div class="r"><b>'+m.name+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified':'Pending')+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:2px">فون: <span dir="ltr">'+(m.phone||'')+'</span> | رسید: <span dir="ltr">'+(m.txId||'')+'</span></div>'+
+      '<div style="color:var(--a2);margin-top:2px">ویلڈٹی (1 سال): '+expTxt+'</div>'+
+      '<div class="r" style="margin-top:6px">'+
+        '<button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 ویلکم میسج واٹس ایپ پر</button>'+
+        '<button type="button" class="bt br" onclick="window.__ahVerifyMember('+idx+')">تصدیق</button>'+
+        '<button type="button" class="bt bd" onclick="window.__ahRemoveMember('+idx+')">ڈیلیٹ</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+window.__ahVerifyMember=function(idx){
+  if(C.members[idx]){
+    C.members[idx].verified=true;
+    saveOwnerCfg();rMembers();renderAdminVerifyList();
+    ts("ممبر تصدیق ہو گیا!",0);
+  }
+};
+window.__ahRemoveMember=function(idx){
+  if(C.members[idx]){
+    C.members.splice(idx,1);
+    saveOwnerCfg();rMembers();renderAdminVerifyList();
+    ts("ممبر ڈیلیٹ کر دیا گیا!",0);
+  }
+};
+
 function openOwnerModal(){
   $('ownerPinInput').value='';
   $('ownerPinForm').classList.remove('h');
@@ -496,12 +628,10 @@ $('ownerPinForm').onsubmit=function(e){
     $('ownerPanel').classList.remove('h');
     $('ownerThemeSel').value=C.theme;
     $('ownerBrandInp').value=C.brand;
-    $('ownerFontSel').value=C.font;
-    $('ownerStyleSel').value=C.style;
-    $('ownerSpacingSel').value=C.spacing;
     $('ownerEpInp').value=C.ep;
     $('ownerJcInp').value=C.jc;
     $('ownerNewPinInp').value=C.pin;
+    renderAdminVerifyList();
   }else{
     ts("غلط پن!",1);
   }
@@ -509,9 +639,6 @@ $('ownerPinForm').onsubmit=function(e){
 $('saveOwnerBtn').onclick=function(){
   C.theme=$('ownerThemeSel').value;
   var b=$('ownerBrandInp').value.trim();if(b)C.brand=b;
-  C.font=$('ownerFontSel').value;
-  C.style=$('ownerStyleSel').value;
-  C.spacing=$('ownerSpacingSel').value;
   var ep=$('ownerEpInp').value.trim();if(ep)C.ep=ep;
   var jc=$('ownerJcInp').value.trim();if(jc)C.jc=jc;
   var np=$('ownerNewPinInp').value.trim();if(np)C.pin=np;
@@ -531,7 +658,7 @@ function ts(t,er){
   e.style.background=er?'#7f1d1d99':'#14532d99';
   e.style.borderColor=er?'#dc2626':'#16a34a';
   e.classList.remove('h');
-  setTimeout(function(){e.classList.add('h');},3000);
+  setTimeout(function(){e.classList.add('h');},3500);
 }
 function cp(v){
   if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});
@@ -594,22 +721,35 @@ function rProps(){
   }).join('');
 }
 function rMembers(){
+  pruneExpiredMembers();
   $('membersContainer').innerHTML=C.members.map(function(m,idx){
-    return '<div class="mcard"><div class="r"><b>'+(idx+1)+'. '+m.name+'</b><span style="color:var(--a2);font-weight:700">'+(m.role||'ممبر')+'</span></div><div style="color:var(--mu);margin-top:3px">فون: <span dir="ltr">'+(m.phone||'---')+'</span></div><div style="color:var(--mu);margin-top:2px">'+(m.area||'')+'</div></div>';
+    var expTxt = m.permanent ? "مستقل (Admin)" : (formatDate(m.expiresAt)+" — "+daysLeft(m.expiresAt)+" دن باقی");
+    return '<div class="mcard">'+
+      '<div class="r"><b>'+(idx+1)+'. '+m.name+'</b><span class="'+(m.verified?'badge-v':'badge-p')+'">'+(m.verified?'Verified Member':'Pending Verification')+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:3px">فون: <span dir="ltr">'+(m.phone||'---')+'</span> | رسید: <span dir="ltr">'+(m.txId||'---')+'</span></div>'+
+      '<div style="color:var(--mu);margin-top:2px">'+(m.method||'2,000 روپے ممبرشپ')+' — '+(m.area||'')+'</div>'+
+      '<div style="color:var(--a2);margin-top:2px;font-weight:700">📅 ویلڈٹی (1 سال): '+expTxt+'</div>'+
+      '<div style="margin-top:7px"><button type="button" class="bt bg" onclick="window.__ahSendToMemberWa('+idx+')">📤 Welcome میسج ممبر کے واٹس ایپ پر بھیجیں</button></div>'+
+    '</div>';
   }).join('');
 }
 
-$('addMemberBtn').onclick=function(){
+$('joinMemberBtn').onclick=function(){
   var nm=$('memName').value.trim();
   var ph=$('memPhone').value.trim();
-  var rl=$('memRole').value.trim()||'ممبر (2,000 روپے)';
+  var tx=$('memTxId').value.trim();
+  var mt=$('memPayMethod').value;
   var ar=$('memArea').value.trim()||'سیالکوٹ';
-  if(!nm || !ph)return ts("ممبر کا نام اور فون نمبر درج کریں۔",1);
-  C.members.push({name:nm,phone:ph,role:rl,area:ar});
+  if(!nm || !ph || !tx)return ts("نام، فون اور 2,000 روپے فیس کا رسید کوڈ درج کریں۔",1);
+  var now=Date.now();
+  var exp=now+ONE_YEAR_MS;
+  C.members.push({name:nm,phone:ph,method:mt,txId:tx,area:ar,verified:false,permanent:false,joinedAt:now,expiresAt:exp});
   saveOwnerCfg();
   rMembers();
-  $('memName').value='';$('memPhone').value='';$('memRole').value='';$('memArea').value='';
-  ts("نیا ممبر شامل ہو گیا!",0);
+  $('memberWelcomeBox').innerHTML='🎉 Welcome to All Home Customer Services, <b>'+nm+'</b>!<br>آپ کی 1 سالہ ممبرشپ فعال ہو گئی ہے (ایکسپائری: '+formatDate(exp)+')۔';
+  $('memberWelcomeBox').classList.remove('h');
+  $('memName').value='';$('memPhone').value='';$('memTxId').value='';$('memArea').value='';
+  ts("Welcome to All Home Customer Services! ممبر 1 سال کے لیے شامل ہو گیا۔",0);
 };
 
 function switchTab(mode){
