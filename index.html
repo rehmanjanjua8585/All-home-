@@ -4,8 +4,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="All Home Customer Services">
-<link id="pwaManifestLink" rel="manifest">
-<link id="appleIconLink" rel="apple-touch-icon">
 <style>
 :root{--bg:radial-gradient(circle at top,#1c160a,#070605);--card:#13100b;--c2:#1a150f;--bd:#5c461c;--acc:#d4af37;--a2:#f3d26b;--at:#140f03;--tx:#f7f3e8;--mu:#cbbd9b;--inp:#0b0906;--alpha-font:Georgia,'Times New Roman',serif;--alpha-style:italic;--alpha-weight:800;--alpha-spacing:1.2px;--alpha-transform:none}
 body[data-theme="crimson"]{--bg:radial-gradient(circle at top,#26090c,#070304);--card:#16090c;--c2:#1f0d11;--bd:#6e1d28;--acc:#e11d48;--a2:#fda4af;--at:#fff;--tx:#fff5f6;--mu:#e2b8be;--inp:#0c0406}
@@ -18,37 +16,14 @@ body[data-theme="rose"]{--bg:radial-gradient(circle at top,#290812,#080204);--ca
 .styled-alpha{font-family:var(--alpha-font);font-style:var(--alpha-style);font-weight:var(--alpha-weight);letter-spacing:var(--alpha-spacing);text-transform:var(--alpha-transform)}
 #fxLayer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}body[data-theme="rawzah"] #fxLayer{display:none!important}
 .fx-item{position:absolute;bottom:-30px;opacity:0;animation:fxRise linear infinite}@keyframes fxRise{0%{transform:translateY(0);opacity:0}20%{opacity:.35}100%{transform:translateY(-105vh);opacity:0}}
-
-#introSplash{
-  position:fixed;inset:0;z-index:99;
-  background:radial-gradient(circle at center,#191208 0%,#050505 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  padding:20px;text-align:center;cursor:pointer;
-  animation:splashFade 2.9s ease forwards;
-}
-@keyframes splashFade{
-  0%,82%{opacity:1;visibility:visible}
-  100%{opacity:0;visibility:hidden;pointer-events:none}
-}
-.intro-rise-spin{
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  animation:riseSpinUp 1.55s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes riseSpinUp{
-  0%{opacity:0;transform:translateY(85px) rotate(-24deg) scale(.84)}
-  60%{opacity:1;transform:translateY(-8px) rotate(3deg) scale(1.03)}
-  100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
-}
-.welcome-badge{
-  font-size:15px;font-weight:800;
-  color:#f3d26b;background:rgba(212,175,55,.12);
-  border:1px solid rgba(212,175,55,.45);
-  padding:6px 16px;border-radius:999px;
-}
-
+#introSplash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at center,#191208 0%,#050505 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;cursor:pointer;animation:splashFade 2.9s ease forwards}
+@keyframes splashFade{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.intro-rise-spin{display:flex;flex-direction:column;align-items:center;gap:10px;animation:riseSpinUp 1.55s cubic-bezier(.22,1,.36,1) both}
+@keyframes riseSpinUp{0%{opacity:0;transform:translateY(85px) rotate(-24deg) scale(.84)}60%{opacity:1;transform:translateY(-8px) rotate(3deg) scale(1.03)}100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}}
+.welcome-badge{font-size:15px;font-weight:800;color:#f3d26b;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);padding:6px 16px;border-radius:999px}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.h{display:none!important}.w{max-width:540px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
 .hd{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--bd)}.r{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.br{background:var(--acc);color:var(--at)}.bd{background:var(--c2);border:1px solid var(--bd)}.bg{background:#25D366;color:#05140a;font-weight:800}.ba{background:var(--a2);color:#171105;font-weight:800}.b-red{background:#dc2626;color:#fff}.b-org{background:#d97706;color:#fff}
+.bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.br{background:var(--acc);color:var(--at)}.bd{background:var(--c2);border:1px solid var(--bd)}.bg{background:#25D366;color:#05140a;font-weight:800}.ba{background:var(--a2);color:#171105;font-weight:800}.b-red{background:#dc2626;color:#fff}
 .inst-btn{background:var(--acc);color:var(--at);border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .inst-done-badge{background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}
 .bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px}
@@ -70,7 +45,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .py,.fee-box,.intl-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}.pc img{width:100%;height:170px;object-fit:cover;display:block}
 .mini-sel{background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:4px 5px;font-size:11px;font-weight:700;cursor:pointer}
-
 .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:800}
 .b-ok{background:#14532d;color:#86efac;border:1px solid #22c55e}
 .b-pend{background:#78350f;color:#fde68a;border:1px solid #f59e0b}
@@ -78,7 +52,6 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .mem-card{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:9px;margin-top:8px;font-size:12px}
 .mem-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .atabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0 6px}
-
 .hd-brand-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
 .hd-logo{width:92px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
 .hd-title-box{min-width:0;flex:1}
@@ -97,12 +70,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       <rect x="0" y="0" width="660" height="245" rx="18" fill="#050505"/>
       <path d="M52 102 L146 28 L240 102 L222 102 L146 42 L70 102 Z" fill="#d9161e"/>
       <rect x="196" y="34" width="16" height="28" rx="2" fill="#d9161e"/>
-      <g id="threePinShoe">
-        <path d="M98 76 L128 76 L128 142 L98 142 Q80 142 80 124 L80 94 Q80 76 98 76 Z" fill="#d9161e"/>
-        <rect x="128" y="84" width="17" height="6" rx="2" fill="#d9161e"/>
-        <rect x="128" y="106" width="17" height="6" rx="2" fill="#d9161e"/>
-        <rect x="128" y="128" width="17" height="6" rx="2" fill="#d9161e"/>
-      </g>
+      <path d="M98 76 L128 76 L128 142 L98 142 Q80 142 80 124 L80 94 Q80 76 98 76 Z" fill="#d9161e"/>
+      <rect x="128" y="84" width="17" height="6" rx="2" fill="#d9161e"/>
+      <rect x="128" y="106" width="17" height="6" rx="2" fill="#d9161e"/>
+      <rect x="128" y="128" width="17" height="6" rx="2" fill="#d9161e"/>
       <path d="M58 102 L58 148 Q58 168 78 168 L606 168 L606 176 L76 176 Q50 176 50 148 L50 102 Z" fill="#d9161e"/>
       <path d="M166 142 L178 105 L188 105 L200 142 L191 142 L188.5 133.5 L177.5 133.5 L175 142 Z M179.5 126 L186.5 126 L183 114 Z" fill="#ffffff"/>
       <path d="M206 105 L215 105 L215 134 L229 134 L229 142 L206 142 Z" fill="#ffffff"/>
@@ -118,11 +89,9 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 
 <div id="introSplash" onclick="this.style.display='none'">
   <div class="intro-rise-spin">
-    <svg class="splash-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services Logo">
-      <use href="#ahLogoFull"></use>
-    </svg>
-    <div id="welcomeBanner" class="welcome-badge styled-alpha">Welcome to All Home Customer Services</div>
-    <div id="welcomeSubUr" style="font-size:13px;color:#cbbd9b;font-weight:700">خوش آمدید — <span class="styled-alpha">Al-Home</span> کسٹمر سروسز</div>
+    <svg class="splash-logo" viewBox="0 0 660 245" role="img" aria-label="All Home Customer Services Logo"><use href="#ahLogoFull"></use></svg>
+    <div class="welcome-badge styled-alpha">Welcome to All Home Customer Services</div>
+    <div style="font-size:13px;color:#cbbd9b;font-weight:700">خوش آمدید — <span class="styled-alpha">Al-Home</span> کسٹمر سروسز</div>
   </div>
 </div>
 
@@ -183,13 +152,12 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   <div style="margin-top:14px"><div class="h3"><span class="bar"></span><span id="propListTitle">موجودہ گھروں اور پراپرٹی کی لسٹ</span></div><div id="propList"></div></div>
 </section>
 
-<!-- ممبرشپ فارم: سیدھا ایڈمن واٹس ایپ پر ریکویسٹ و TID بھیجیں -->
 <section id="memS" class="bx h" style="border-color:var(--acc)">
   <div class="h3"><span class="bar"></span><span class="styled-alpha">Al-Home</span> سالانہ ممبرشپ فارم</div>
   <div class="fee-box" style="border-color:#22c55e;background:#0b2615">
     <b>ممبرشپ فیس: 2,000 روپے (1 سال کے لیے ویلڈ)</b><br>
     ایزی پیسہ نمبر: <b id="memEpNum" dir="ltr">0333-8744688</b> | جاز کیش: <b id="memJcNum" dir="ltr">0321-6132488</b> (<b>رحمان جنجوعہ</b>)<br>
-    <span style="color:var(--mu)">فیس بھیج کر نیچے فارم پُر کریں اور واٹس ایپ پر ریکویسٹ بھیجیں۔ ایزی پیسہ/جاز کیش میں رقم دیکھ کر آپ ممبرشپ <b>Approve</b> کر سکیں گے۔</span>
+    <span style="color:var(--mu)">فیس بھیج کر نیچے فارم پُر کریں اور واٹس ایپ پر ریکویسٹ بھیجیں۔</span>
   </div>
   <form id="memAppForm" novalidate>
     <label class="l">مکمل نام *</label><input id="maName" placeholder="مثلاً: محمد علی" class="f">
@@ -202,11 +170,8 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     <button type="submit" class="bt bg" style="width:100%;padding:10px;margin-top:10px;font-size:13px">💬 واٹس ایپ پر ممبرشپ ریکویسٹ بھیجیں</button>
   </form>
   <div id="maDone" class="h" style="margin-top:10px;padding:10px;border-radius:10px;background:#78350f66;border:1px solid #f59e0b;font-size:12px">
-    <b>آپ کی ممبرشپ ریکویسٹ محفوظ ہو گئی ہے!</b><br>
-    فیس وصول ہونے کے بعد ایڈمن پینل میں جا کر اسے <b>Approve</b> کر دیں۔
-    <div style="margin-top:8px">
-      <a id="maAdminWaLink" href="#" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 دوبارہ واٹس ایپ پر ایڈمن کو بھیجیں</a>
-    </div>
+    <b>آپ کی ممبرشپ ریکویسٹ محفوظ ہو گئی ہے!</b>
+    <div style="margin-top:8px"><a id="maAdminWaLink" href="#" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 دوبارہ واٹس ایپ پر ایڈمن کو بھیجیں</a></div>
   </div>
 </section>
 
@@ -223,11 +188,11 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 </section>
 </main>
 
-<!-- ایڈمن پینل (ڈیفالٹ پن: 1234 + پاسورڈ سین/دیکھیں بٹن) -->
+<!-- ایڈمن پینل (پاسورڈ: 1234) -->
 <div id="aM" class="md h"><div class="bx" style="width:100%;max-width:460px;border-color:var(--acc);margin:14px auto">
   <div class="r"><b>ایڈمن پینل (<span class="styled-alpha">Al-Home</span>)</b><button id="aC" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
   <form id="pF">
-    <label class="l">پاس کوڈ درج کریں (ڈیفالٹ: 1234):</label>
+    <label class="l">پاس کوڈ درج کریں (1234):</label>
     <div style="display:flex;gap:6px;margin-top:5px;align-items:center">
       <input id="pI" type="password" dir="ltr" placeholder="1234" autocomplete="off" class="f" style="margin:0;flex:1">
       <button id="togglePinEye" type="button" class="bt bd" style="padding:8px 10px">👁️ دیکھیں</button>
@@ -264,84 +229,42 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     <div id="adminAddPane" class="h">
       <div class="bx" style="background:var(--c2);padding:10px;margin-top:6px">
         <b style="font-size:13px;color:var(--a2)">➕ نیا ممبر ایڈ کریں (<span class="styled-alpha">Al-Home</span>)</b>
-        <label class="l">Membership Number *</label>
-        <input id="amNo" dir="ltr" placeholder="مثلاً AH-101" class="f">
-        <label class="l">Customer Name *</label>
-        <input id="amName" placeholder="مثلاً: محمد علی" class="f">
-        <label class="l">WhatsApp / Mobile Number (کنٹری کوڈ سمیت، مثلاً 923001234567) *</label>
-        <input id="amPhone" type="tel" dir="ltr" placeholder="923001234567" class="f">
-        <label class="l">Home Address *</label>
-        <input id="amAddr" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f">
+        <label class="l">Membership Number *</label><input id="amNo" dir="ltr" placeholder="مثلاً AH-101" class="f">
+        <label class="l">Customer Name *</label><input id="amName" placeholder="مثلاً: محمد علی" class="f">
+        <label class="l">WhatsApp / Mobile Number *</label><input id="amPhone" type="tel" dir="ltr" placeholder="923001234567" class="f">
+        <label class="l">Home Address *</label><input id="amAddr" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f">
         <button id="amAddBtn" type="button" class="bt bg" style="width:100%;margin-top:10px;padding:9px">💾 ممبر محفوظ کریں اور QR بنائیں</button>
-
         <div id="latestMemQrBox" class="qr-panel h">
           <b style="color:var(--a2);font-size:12px">📱 Member QR Code</b>
           <div id="latestMemQrTxt" style="font-size:11px;color:var(--mu);margin-top:4px"></div>
           <canvas id="latestMemCanvas" width="180" height="180"></canvas>
-          <div class="r" style="justify-content:center;margin-top:8px">
-            <button id="latestMemPngBtn" type="button" class="bt ba">⬇️ Download QR (PNG)</button>
-          </div>
+          <div class="r" style="justify-content:center;margin-top:8px"><button id="latestMemPngBtn" type="button" class="bt ba">⬇️ Download QR (PNG)</button></div>
         </div>
       </div>
     </div>
 
     <div id="adminSetPane" class="h">
-      <label class="l">نیا خفیہ پن / کوڈ تبدیل کریں</label><input id="aPin" type="text" dir="ltr" placeholder="نیا پن لکھیں" class="f">
-      <label class="l">100 تھیمز (Theme #001 سے #100 تک)</label>
-      <select id="theme100Sel" class="f"></select>
-      <label class="l">کلاسک تھیم (صرف ایڈمن)</label><select id="themeSel" class="f"><option value="antique">اینٹیک گولڈ (Antique)</option><option value="crimson">شاہی سرخ (Crimson)</option><option value="ivory">آئیوری لائٹ (Ivory)</option><option value="emerald">زمردی (Emerald)</option><option value="heart">دل والا (Hearts)</option><option value="rawzah">روضہ مبارک — اسٹل</option><option value="rose">گلاب والا (Roses)</option></select>
-
-      <label class="l"><span class="styled-alpha">Al-Home</span> الفابیٹس ٹیکسٹ</label>
-      <input id="alphaBrandInp" type="text" class="f">
+      <label class="l">نیا خفیہ پن / کوڈ تبدیل کریں</label><input id="aPin" type="text" dir="ltr" placeholder="1234" class="f">
+      <label class="l">100 تھیمز (Theme #001 سے #100 تک)</label><select id="theme100Sel" class="f"></select>
+      <label class="l">کلاسک تھیم</label><select id="themeSel" class="f"><option value="antique">اینٹیک گولڈ (Antique)</option><option value="crimson">شاہی سرخ (Crimson)</option><option value="ivory">آئیوری لائٹ (Ivory)</option><option value="emerald">زمردی (Emerald)</option><option value="heart">دل والا (Hearts)</option><option value="rawzah">روضہ مبارک — اسٹل</option><option value="rose">گلاب والا (Roses)</option></select>
+      <label class="l"><span class="styled-alpha">Al-Home</span> الفابیٹس ٹیکسٹ</label><input id="alphaBrandInp" type="text" class="f">
       <div class="g2">
-        <div>
-          <label class="l">فونٹ (Font)</label>
-          <select id="alphaFontSel" class="f">
-            <option value="Georgia,'Times New Roman',serif">Classic Serif</option>
-            <option value="system-ui,-apple-system,sans-serif">Modern Sans</option>
-            <option value="'Courier New',monospace">Typewriter Mono</option>
-            <option value="'Trebuchet MS',sans-serif">Display Geometric</option>
-            <option value="'Palatino Linotype',serif">Calligraphic</option>
-          </select>
-        </div>
-        <div>
-          <label class="l">الفا بیٹ ڈیزائن</label>
-          <select id="alphaStyleSel" class="f">
-            <option value="italic">Italic Slanted</option>
-            <option value="normal">Upright Clean</option>
-            <option value="oblique">Oblique</option>
-          </select>
-        </div>
+        <div><label class="l">فونٹ</label><select id="alphaFontSel" class="f"><option value="Georgia,'Times New Roman',serif">Classic Serif</option><option value="system-ui,-apple-system,sans-serif">Modern Sans</option><option value="'Courier New',monospace">Typewriter Mono</option><option value="'Trebuchet MS',sans-serif">Display Geometric</option><option value="'Palatino Linotype',serif">Calligraphic</option></select></div>
+        <div><label class="l">الفا بیٹ ڈیزائن</label><select id="alphaStyleSel" class="f"><option value="italic">Italic Slanted</option><option value="normal">Upright Clean</option><option value="oblique">Oblique</option></select></div>
       </div>
       <div class="g2">
-        <div>
-          <label class="l">فاصله (Spacing)</label>
-          <select id="alphaSpacingSel" class="f">
-            <option value="0.6px">Compact</option>
-            <option value="1.2px">Balanced</option>
-            <option value="2.4px">Wide Styled</option>
-          </select>
-        </div>
-        <div>
-          <label class="l">حروف کی صورت</label>
-          <select id="alphaCaseSel" class="f">
-            <option value="none">As Typed</option>
-            <option value="uppercase">ALL CAPS</option>
-            <option value="capitalize">Title Case</option>
-          </select>
-        </div>
+        <div><label class="l">فاصله</label><select id="alphaSpacingSel" class="f"><option value="0.6px">Compact</option><option value="1.2px">Balanced</option><option value="2.4px">Wide Styled</option></select></div>
+        <div><label class="l">حروف کی صورت</label><select id="alphaCaseSel" class="f"><option value="none">As Typed</option><option value="uppercase">ALL CAPS</option><option value="capitalize">Title Case</option></select></div>
       </div>
-
       <label class="l">ایزی پیسہ</label><input id="aE" dir="ltr" class="f">
       <label class="l">جاز کیش</label><input id="aJ" dir="ltr" class="f">
-      <label class="l">Google Apps Script URL</label><input id="aG" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="f">
+      <label class="l">Google Apps Script URL</label><input id="aG" dir="ltr" class="f">
       <div style="display:flex;gap:6px;margin-top:9px"><button id="aS" type="button" class="bt bg" style="flex:1">محفوظ</button><button id="aR" type="button" class="bt bd">ڈیفالٹ</button></div>
       <button id="dlAppBtn" type="button" class="bt ba" style="width:100%;padding:9px;margin-top:8px">⬇️ ایپ فائل ڈاؤن لوڈ کریں (.html)</button>
     </div>
   </div>
 </div></div>
 
-<!-- QR کوڈ ماڈل -->
 <div id="qrM" class="md h"><div class="bx" style="width:100%;max-width:300px;text-align:center;border-color:var(--acc);margin:auto">
   <div class="r"><b id="qrTitle">ممبر QR کوڈ</b><button id="qrClose" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
   <canvas id="qrModalCanvas" width="200" height="200" style="background:#fff;padding:6px;border-radius:10px;margin:12px auto;display:block"></canvas>
@@ -354,14 +277,9 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-var C={
-  adminWa:"923216132488",
-  ep:"0333-8744688",jc:"0321-6132488",holder:"رحمان جنجوعہ (Rehman Janjua)",scriptUrl:"",pin:"1234",
-  theme100:1,brandAlpha:"All Home Customer Services",
-  alphaFont:"Georgia,'Times New Roman',serif",alphaStyle:"italic",alphaSpacing:"1.2px",alphaCase:"none",
-  sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}],
-  props:[{tag:"برائے فروخت (کرایہ جاری)",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}]
-};
+var C={adminWa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",holder:"رحمان جنجوعہ (Rehman Janjua)",scriptUrl:"",pin:"1234",theme100:1,brandAlpha:"All Home Customer Services",alphaFont:"Georgia,'Times New Roman',serif",alphaStyle:"italic",alphaSpacing:"1.2px",alphaCase:"none",
+sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}],
+props:[{tag:"برائے فروخت (کرایہ جاری)",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}]};
 var I18N={
 ur:{dir:"rtl",brand:"All Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to All Home Customer Services",heroS:"گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"موجودہ گھروں اور پراپرٹی کی لسٹ",bookT:"2. بکنگ کی تفصیلات",payT:"ایزی پیسہ اور جاز کیش",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
 en:{dir:"ltr",brand:"All Home Customer Services",sub:"Complete Home & Property Solutions",heroT:"Welcome to All Home Customer Services",heroS:"All home facilities and real estate in one click; pick a service or property.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Real Estate",addAdBtn:"+ Post Ad",propListT:"Available Properties",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"selected"},
@@ -370,336 +288,83 @@ da:{dir:"ltr",brand:"All Home Customer Services",sub:"Hjemmeservice & Ejendomme"
 ar:{dir:"rtl",brand:"All Home Customer Services",sub:"آل ہوم لخدمات العملاء",heroT:"Welcome to All Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات بنقرة واحدة؛ اختر خدمة أو عقارًا.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات",addAdBtn:"+ أضف إعلانك",propListT:"العقارات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",suf:"محدد"},
 es:{dir:"ltr",brand:"All Home Customer Services",sub:"Servicios del Hogar y Propiedades",heroT:"Welcome to All Home Customer Services",heroS:"Facilidades del hogar y bienes raíces en un clic; elige servicio o propiedad.",tabS:"🛠️ Servicios",tabR:"🏠 Bienes Raíces",tabM:"👑 Membresía",srvStep:"1. Seleccionar servicio",reStep:"1. Bienes raíces",addAdBtn:"+ Publicar",propListT:"Propiedades disponibles",bookT:"2. Reserva",payT:"EasyPaisa y JazzCash",navS:"Servicios",navB:"Reserva",suf:"seleccionados"},
 fr:{dir:"ltr",brand:"All Home Customer Services",sub:"Services Maison et Immobilier",heroT:"Welcome to All Home Customer Services",heroS:"Facilités maison et immobilier en un clic; choisissez un service ou un bien.",tabS:"🛠️ Services",tabR:"🏠 Immobilier",tabM:"👑 Adhésion",srvStep:"1. Choisir service",reStep:"1. Immobilier",addAdBtn:"+ Publier",propListT:"Biens disponibles",bookT:"2. Réservation",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Réserver",suf:"sélectionnés"}};
-var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro",lang:"ur",theme:"antique"};
-var members=[];
+var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro",lang:"ur",theme:"antique"},members=[];
 function loadMembers(){try{members=JSON.parse(localStorage.getItem('ah_members')||'[]');if(!Array.isArray(members))members=[];}catch(e){members=[];}}
 function saveMembers(){try{localStorage.setItem('ah_members',JSON.stringify(members));}catch(e){}}
 loadMembers();
-
 function saveCfg(){try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc,scriptUrl:C.scriptUrl,theme:st.theme,pin:C.pin,theme100:C.theme100,brandAlpha:C.brandAlpha,alphaFont:C.alphaFont,alphaStyle:C.alphaStyle,alphaSpacing:C.alphaSpacing,alphaCase:C.alphaCase}));}catch(e){}}
 try{var x=JSON.parse(localStorage.getItem('ah_cfg')||'null');if(x){if(x.ep)C.ep=x.ep;if(x.jc)C.jc=x.jc;if(x.scriptUrl)C.scriptUrl=x.scriptUrl;if(x.theme)st.theme=x.theme;if(x.pin)C.pin=String(x.pin);if(x.theme100)C.theme100=parseInt(x.theme100,10)||1;if(x.brandAlpha)C.brandAlpha=x.brandAlpha;if(x.alphaFont)C.alphaFont=x.alphaFont;if(x.alphaStyle)C.alphaStyle=x.alphaStyle;if(x.alphaSpacing)C.alphaSpacing=x.alphaSpacing;if(x.alphaCase)C.alphaCase=x.alphaCase;}}catch(e){}
 var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
 var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا",fee:500},{id:"ri",n:"🏡 گھر کرایہ پر لینا",fee:500},{id:"sl",n:"🏠 پراپرٹی فروخت",fee:1000},{id:"by",n:"🔑 پراپرٹی خرید",fee:1000}];
-
-function todayStr(){var d=new Date();return d.toISOString().slice(0,10);}
-function addOneYear(dateStr){var d=dateStr?new Date(dateStr):new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function addOneYear(ds){var d=ds?new Date(ds):new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
 function cleanPhone(p){var n=String(p||'').replace(/\D/g,'');if(n.startsWith('0'))n='92'+n.slice(1);return n;}
-function getMemStatus(m){if(m.status==='pending')return 'pending';var td=todayStr();if(m.expiryDate && m.expiryDate<td)return 'expired';return 'approved';}
+function getMemStatus(m){if(m.status==='pending')return 'pending';if(m.expiryDate && m.expiryDate<todayStr())return 'expired';return 'approved';}
 function openAdminWa(msg){window.open("https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(msg),"_blank","noopener");}
-
-function populate100Themes(){
-  var sel=$('theme100Sel');if(!sel)return;
-  sel.innerHTML='';
-  for(var i=1;i<=100;i++){
-    var op=document.createElement('option');
-    op.value=String(i);
-    op.textContent='Theme #'+(i<10?'00'+i:i<100?'0'+i:i);
-    if(i===C.theme100)op.selected=true;
-    sel.appendChild(op);
-  }
-}
-function apply100AndAlpha(){
-  var n=Math.max(1,Math.min(100,parseInt(C.theme100,10)||1));
-  if(n>1){
-    var h=((n-1)*37)%360;
-    document.documentElement.style.setProperty('--acc','hsl('+h+',70%,54%)');
-    document.documentElement.style.setProperty('--a2','hsl('+h+',85%,76%)');
-    document.documentElement.style.setProperty('--bd','hsl('+h+',42%,32%)');
-    document.documentElement.style.setProperty('--at','#0b0906');
-  }
-  document.documentElement.style.setProperty('--alpha-font',C.alphaFont);
-  document.documentElement.style.setProperty('--alpha-style',C.alphaStyle);
-  document.documentElement.style.setProperty('--alpha-spacing',C.alphaSpacing);
-  document.documentElement.style.setProperty('--alpha-transform',C.alphaCase);
-}
-
-function setInstalledState(done){
-  try{localStorage.setItem('ah_installed',done?'1':'0');}catch(e){}
-  if(done){$('topInstallBtn').classList.add('h');$('installedToPhoneBadge').classList.remove('h');}
-  else{$('topInstallBtn').classList.remove('h');$('installedToPhoneBadge').classList.add('h');}
-}
-var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
-window.addEventListener('appinstalled',function(){setInstalledState(true);});
+function populate100Themes(){var sel=$('theme100Sel');if(!sel)return;sel.innerHTML='';for(var i=1;i<=100;i++){var op=document.createElement('option');op.value=String(i);op.textContent='Theme #'+(i<10?'00'+i:i<100?'0'+i:i);if(i===C.theme100)op.selected=true;sel.appendChild(op);}}
+function apply100AndAlpha(){var n=Math.max(1,Math.min(100,parseInt(C.theme100,10)||1));if(n>1){var h=((n-1)*37)%360;document.documentElement.style.setProperty('--acc','hsl('+h+',70%,54%)');document.documentElement.style.setProperty('--a2','hsl('+h+',85%,76%)');document.documentElement.style.setProperty('--bd','hsl('+h+',42%,32%)');document.documentElement.style.setProperty('--at','#0b0906');}document.documentElement.style.setProperty('--alpha-font',C.alphaFont);document.documentElement.style.setProperty('--alpha-style',C.alphaStyle);document.documentElement.style.setProperty('--alpha-spacing',C.alphaSpacing);document.documentElement.style.setProperty('--alpha-transform',C.alphaCase);}
+function setInstalledState(done){try{localStorage.setItem('ah_installed',done?'1':'0');}catch(e){}if(done){$('topInstallBtn').classList.add('h');$('installedToPhoneBadge').classList.remove('h');}else{$('topInstallBtn').classList.remove('h');$('installedToPhoneBadge').classList.add('h');}}
+var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});window.addEventListener('appinstalled',function(){setInstalledState(true);});
 if((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || localStorage.getItem('ah_installed')==='1')setInstalledState(true);
-$('topInstallBtn').onclick=function(){
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;setInstalledState(true);ts("Installed to phone",0);}).catch(function(){setInstalledState(true);ts("Installed to phone",0);});}
-  else{setInstalledState(true);ts("Installed to phone",0);}
-};
-
-function drawQR(canvas, text){
-  if(!canvas)return;
-  var ctx=canvas.getContext('2d'), sz=canvas.width;
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,sz,sz);
-  var mod=25, mg=2, tot=mod+mg*2, cell=Math.floor(sz/tot), off=Math.floor((sz-cell*tot)/2);
-  function isF(r,c){return (r<7&&c<7)||(r<7&&c>=mod-7)||(r>=mod-7&&c<7);}
-  function box(r0,c0){for(var r=0;r<7;r++)for(var c=0;c<7;c++){var b=(r===0||r===6||c===0||c===6),ct=(r>=2&&r<=4&&c>=2&&c<=4);ctx.fillStyle=(b||ct)?'#111111':'#ffffff';ctx.fillRect(off+(c0+c)*cell,off+(r0+r)*cell,cell,cell);}}
-  var h=2166136261;
-  for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}
-  for(var r=0;r<mod;r++)for(var c=0;c<mod;c++){if(isF(r,c))continue;var bit=((h>>>((r*7+c)%24))^(r*13+c*29+text.length*3))&1;ctx.fillStyle=bit?'#111111':'#ffffff';ctx.fillRect(off+(mg+c)*cell,off+(mg+r)*cell,cell,cell);}
-  box(mg,mg);box(mg,mg+mod-7);box(mg+mod-7,mg);
-}
-function showLatestQR(m){
-  if(!m)return;
-  $('latestMemQrBox').classList.remove('h');
-  $('latestMemQrTxt').textContent="No: "+(m.memNo||'-')+" | "+m.name+" | "+m.phone+" | "+m.addr;
-  drawQR($('latestMemCanvas'), "Al-Home Customer Services | Membership No: "+(m.memNo||'-')+" | Name: "+m.name+" | Phone: "+m.phone+" | Address: "+m.addr);
-  $('latestMemPngBtn').onclick=function(){
-    var a=document.createElement('a');a.download="AlHome-QR-"+(m.memNo||'member')+".png";a.href=$('latestMemCanvas').toDataURL('image/png');a.click();
-  };
-}
-
+$('topInstallBtn').onclick=function(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;setInstalledState(true);ts("Installed to phone",0);});}else{setInstalledState(true);ts("Installed to phone",0);}};
+function drawQR(canvas,text){if(!canvas)return;var ctx=canvas.getContext('2d'),sz=canvas.width;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,sz,sz);var mod=25,mg=2,tot=mod+mg*2,cell=Math.floor(sz/tot),off=Math.floor((sz-cell*tot)/2);function isF(r,c){return (r<7&&c<7)||(r<7&&c>=mod-7)||(r>=mod-7&&c<7);}function box(r0,c0){for(var r=0;r<7;r++)for(var c=0;c<7;c++){var b=(r===0||r===6||c===0||c===6),ct=(r>=2&&r<=4&&c>=2&&c<=4);ctx.fillStyle=(b||ct)?'#111111':'#ffffff';ctx.fillRect(off+(c0+c)*cell,off+(r0+r)*cell,cell,cell);}}var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}for(var r=0;r<mod;r++)for(var c=0;c<mod;c++){if(isF(r,c))continue;var bit=((h>>>((r*7+c)%24))^(r*13+c*29+text.length*3))&1;ctx.fillStyle=bit?'#111111':'#ffffff';ctx.fillRect(off+(mg+c)*cell,off+(mg+r)*cell,cell,cell);}box(mg,mg);box(mg,mg+mod-7);box(mg+mod-7,mg);}
+function showLatestQR(m){if(!m)return;$('latestMemQrBox').classList.remove('h');$('latestMemQrTxt').textContent="No: "+(m.memNo||'-')+" | "+m.name+" | "+m.phone+" | "+m.addr;drawQR($('latestMemCanvas'),"Al-Home Customer Services | Membership No: "+(m.memNo||'-')+" | Name: "+m.name+" | Phone: "+m.phone+" | Address: "+m.addr);$('latestMemPngBtn').onclick=function(){var a=document.createElement('a');a.download="AlHome-QR-"+(m.memNo||'member')+".png";a.href=$('latestMemCanvas').toDataURL('image/png');a.click();};}
 function Lx(){return I18N[st.lang]||I18N.ur;}
 function ts(t,er){var e=$('ts');e.textContent=t;e.style.background=er?'#7f1d1d99':'#14532d99';e.style.borderColor=er?'#dc2626':'#16a34a';e.classList.remove('h');setTimeout(function(){e.classList.add('h');},3200);}
 function cp(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});}
 function renderFx(){var l=$('fxLayer');l.innerHTML='';if(st.theme==='rawzah')return;var sym=(st.theme==='heart')?'♥':(st.theme==='rose')?'🌹':'';if(!sym)return;for(var i=0;i<10;i++){var el=document.createElement('span');el.className='fx-item';el.textContent=sym;el.style.left=(i*10+3)+'%';el.style.fontSize=(14+(i%3)*4)+'px';el.style.animationDuration=(10+i)+'s';el.style.animationDelay=(i*0.9)+'s';if(st.theme==='heart')el.style.color='#fb7185';l.appendChild(el);}}
 function applyTheme(){document.body.setAttribute('data-theme',st.theme||'antique');if($('themeSel'))$('themeSel').value=st.theme||'antique';apply100AndAlpha();renderFx();}
-function applyLang(){var t=Lx();var bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;$('cB').textContent=st.s.size+" "+t.suf;}
+function applyLang(){var t=Lx(),bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;$('cB').textContent=st.s.size+" "+t.suf;}
 function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"---";return (C.brandAlpha||"All Home Customer Services")+"\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "رئیل اسٹیٹ ("+(C.brandAlpha||"All Home Customer Services")+")\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;}
 function up(){$('urgFeeNote').classList.toggle('h',$('vT').value.indexOf("فوری")!==0);$('mP').textContent=mg();}
 function rC(){var el=$('cs');el.innerHTML='';CT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='p'+(st.c===k.id?' on':'');b.textContent=k.n;b.onclick=function(){st.c=k.id;rC();rS();};el.appendChild(b);});}
 function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:var(--mu)">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();$('cB').textContent=st.s.size+" "+Lx().suf;up();};g.appendChild(b);});}
 function rR(){var el=$('rP');el.innerHTML='';RP.forEach(function(k){var b=document.createElement('button');b.type='button';var on=st.r===k.id;b.className='bt';b.style.background=on?'var(--acc)':'var(--inp)';b.style.border='1px solid var(--bd)';b.style.color=on?'var(--at)':'var(--tx)';b.textContent=k.n;b.onclick=function(){st.r=k.id;$('rFeeNote').innerHTML=k.n+' فیس: <b>'+k.fee+' روپے</b> (<b>'+C.holder+'</b>)';rR();up();};el.appendChild(b);});}
 function rProps(){$('propList').innerHTML=C.props.map(function(ad){return '<div class="pc">'+(ad.img?'<img src="'+ad.img+'">':'')+'<div style="padding:11px"><b style="font-size:14px;display:block">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div><p style="font-size:12px;color:var(--mu);margin:5px 0">'+ad.desc+'</p></div></div>';}).join('');}
-function md(){
-  var s=st.m==='srv', r=st.m==='re', m=st.m==='mem';
-  $('sS').classList.toggle('h',!s);
-  $('rS').classList.toggle('h',!r);
-  $('memS').classList.toggle('h',!m);
-  $('mS').className='t'+(s?' on':'');
-  $('mR').className='t'+(r?' on':'');
-  $('mM').className='t'+(m?' on':'');
-  up();
-}
+function md(){var s=st.m==='srv',r=st.m==='re',m=st.m==='mem';$('sS').classList.toggle('h',!s);$('rS').classList.toggle('h',!r);$('memS').classList.toggle('h',!m);$('mS').className='t'+(s?' on':'');$('mR').className='t'+(r?' on':'');$('mM').className='t'+(m?' on':'');up();}
 function rf(){$('eN').textContent=C.ep;$('memEpNum').textContent=C.ep;$('jN').textContent=C.jc;$('memJcNum').textContent=C.jc;applyTheme();applyLang();rC();rS();rR();rProps();up();}
 
-$('memAppForm').onsubmit=function(e){
-  e.preventDefault();
-  var nm=$('maName').value.trim(), hs=$('maHouse').value.trim(), ph=$('maPhone').value.trim(), ad=$('maAddr').value.trim(), tid=$('maTid').value.trim();
-  if(!nm||!hs||!ph||!ad||!tid) return ts("براہ کرم نام، مکان نمبر، موبائل نمبر، پتہ اور Transaction ID درج کریں۔",1);
-  var newId='AH-'+String(members.length+1).padStart(3,'0');
-  members.unshift({id:Date.now(),memNo:newId,name:nm,house:hs,phone:ph,addr:ad,tid:tid,status:'pending',joinDate:todayStr(),expiryDate:''});
-  saveMembers();
-  var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• فون: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid+"\n\nفیس چیک کر کے ایڈمن پینل میں Approve کر دیں۔";
-  var waHref="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);
-  $('maAdminWaLink').href=waHref;
-  $('maDone').classList.remove('h');
-  $('memAppForm').reset();
-  openAdminWa(adminMsg);
-};
+$('memAppForm').onsubmit=function(e){e.preventDefault();var nm=$('maName').value.trim(),hs=$('maHouse').value.trim(),ph=$('maPhone').value.trim(),ad=$('maAddr').value.trim(),tid=$('maTid').value.trim();if(!nm||!hs||!ph||!ad||!tid)return ts("براہ کرم نام، مکان نمبر، موبائل نمبر، پتہ اور Transaction ID درج کریں۔",1);var newId='AH-'+String(members.length+1).padStart(3,'0');members.unshift({id:Date.now(),memNo:newId,name:nm,house:hs,phone:ph,addr:ad,tid:tid,status:'pending',joinDate:todayStr(),expiryDate:''});saveMembers();var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• فون: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid;$('maAdminWaLink').href="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);$('maDone').classList.remove('h');$('memAppForm').reset();openAdminWa(adminMsg);};
 
-function renderMembers(){
-  var q=($('memSearch').value||'').trim().toLowerCase();
-  var pend=0,act=0,exp=0;
-  members.forEach(function(m){var s=getMemStatus(m);if(s==='pending')pend++;else if(s==='approved')act++;else exp++;});
-  $('stTot').textContent=members.length;$('stPend').textContent=pend;$('stAct').textContent=act;$('stExp').textContent=exp;
+function renderMembers(){var q=($('memSearch').value||'').trim().toLowerCase(),pend=0,act=0,exp=0;members.forEach(function(m){var s=getMemStatus(m);if(s==='pending')pend++;else if(s==='approved')act++;else exp++;});$('stTot').textContent=members.length;$('stPend').textContent=pend;$('stAct').textContent=act;$('stExp').textContent=exp;var list=members.filter(function(m){if(!q)return true;return (m.name||'').toLowerCase().indexOf(q)>-1||(m.memNo||'').toLowerCase().indexOf(q)>-1||(m.phone||'').toLowerCase().indexOf(q)>-1||(m.addr||'').toLowerCase().indexOf(q)>-1;});var box=$('memList');if(!list.length){box.innerHTML='<div style="text-align:center;font-size:12px;color:var(--mu);padding:12px">کوئی ممبر موجود نہیں۔</div>';return;}box.innerHTML=list.map(function(m){var stCode=getMemStatus(m);var bHtml=stCode==='pending'?'<span class="badge b-pend">Pending Approval</span>':stCode==='approved'?'<span class="badge b-ok">Membership Approved</span>':'<span class="badge b-exp">Expired</span>';return '<div class="mem-card"><div class="r"><b>👤 '+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div><div style="color:var(--mu);margin-top:3px">📱 <span dir="ltr">'+m.phone+'</span> | 🏠 '+m.addr+'</div>'+(m.tid?'<div style="font-size:11px;color:var(--a2)">TID: '+m.tid+'</div>':'')+'<div style="font-size:11px;margin-top:2px">شروع: <b>'+(m.joinDate||'-')+'</b> | ایکسپائری: <b>'+(m.expiryDate||'---')+'</b></div><div class="mem-acts">'+(stCode==='pending'?'<button type="button" class="bt bg" onclick="window._ahApprove('+m.id+')">✅ Approve</button>':'')+'<button type="button" class="bt bd" onclick="window._ahCopy('+m.id+')">📋 Copy</button><button type="button" class="bt ba" onclick="window._ahQr('+m.id+')">📱 QR</button>'+(stCode!=='pending'?'<button type="button" class="bt br" onclick="window._ahRenew('+m.id+')">🔄 Renew (+1 سال)</button>':'')+'<button type="button" class="bt b-red" onclick="window._ahDel('+m.id+')">🗑️ Delete</button></div></div>';}).join('');}
 
-  var list=members.filter(function(m){
-    if(!q)return true;
-    return (m.name||'').toLowerCase().indexOf(q)>-1 || (m.memNo||'').toLowerCase().indexOf(q)>-1 || (m.phone||'').toLowerCase().indexOf(q)>-1 || (m.addr||'').toLowerCase().indexOf(q)>-1;
-  });
-  var box=$('memList');
-  if(!list.length){box.innerHTML='<div style="text-align:center;font-size:12px;color:var(--mu);padding:12px">کوئی ممبر موجود نہیں۔</div>';return;}
-  box.innerHTML=list.map(function(m){
-    var stCode=getMemStatus(m);
-    var bHtml=stCode==='pending'?'<span class="badge b-pend">Pending Approval</span>':stCode==='approved'?'<span class="badge b-ok">Membership Approved</span>':'<span class="badge b-exp">Expired</span>';
-    return '<div class="mem-card">'+
-      '<div class="r"><b>👤 '+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div>'+
-      '<div style="color:var(--mu);margin-top:3px">📱 <span dir="ltr">'+m.phone+'</span> | 🏠 '+m.addr+'</div>'+
-      (m.tid?'<div style="font-size:11px;color:var(--a2)">TID: '+m.tid+'</div>':'')+
-      '<div style="font-size:11px;margin-top:2px">شروع: <b>'+(m.joinDate||'-')+'</b> | ایکسپائری: <b>'+(m.expiryDate||'---')+'</b></div>'+
-      '<div class="mem-acts">'+
-        (stCode==='pending'?'<button type="button" class="bt bg" onclick="window._ahApprove('+m.id+')">✅ Approve (فیس وصول)</button>':'')+
-        '<button type="button" class="bt bd" onclick="window._ahCopy('+m.id+')">📋 Copy</button>'+
-        '<button type="button" class="bt ba" onclick="window._ahQr('+m.id+')">📱 QR</button>'+
-        (stCode!=='pending'?'<button type="button" class="bt br" onclick="window._ahRenew('+m.id+')">🔄 Renew (+1 سال)</button>':'')+
-        '<button type="button" class="bt b-red" onclick="window._ahDel('+m.id+')">🗑️ Delete</button>'+
-      '</div></div>';
-  }).join('');
-}
-
-window._ahCopy=function(id){
-  var m=members.find(function(z){return z.id===id;});if(!m)return;
-  cp("Membership No: "+(m.memNo||'-')+"\nName: "+m.name+"\nPhone: "+m.phone+"\nAddress: "+m.addr);
-};
-$('copyAllMemBtn').onclick=function(){
-  if(!members.length)return ts("کاپی کرنے کے لیے کوئی ممبر موجود نہیں۔",1);
-  var lines=["All Home Customer Services — ممبرز ریکارڈ ("+todayStr()+")","ٹوٹل ممبرز: "+members.length,"--------------------------------"];
-  members.forEach(function(m,i){
-    var stCode=getMemStatus(m);
-    var stTxt=stCode==='pending'?'Pending Approval':stCode==='approved'?'Approved':'Expired';
-    lines.push((i+1)+". "+m.name+" ("+(m.memNo||'-')+") — "+stTxt+"\n   فون: "+m.phone+"\n   پتہ: "+m.addr+"\n   شروع: "+(m.joinDate||'-')+" | ایکسپائری: "+(m.expiryDate||'-'));
-  });
-  cp(lines.join('\n'));
-};
-
-$('printAllMemBtn').onclick=function(){
-  if(!members.length)return ts("پرنٹ کرنے کے لیے کوئی ممبر موجود نہیں۔",1);
-  var rows=members.map(function(m,i){
-    var stCode=getMemStatus(m);
-    var stTxt=stCode==='pending'?'Pending':stCode==='approved'?'Approved':'Expired';
-    return '<tr><td>'+(i+1)+'</td><td>'+(m.memNo||'-')+'</td><td>'+m.name+'</td><td dir="ltr">'+m.phone+'</td><td>'+m.addr+'</td><td>'+stTxt+'</td><td>'+(m.joinDate||'-')+'</td><td>'+(m.expiryDate||'-')+'</td></tr>';
-  }).join('');
-  var win=window.open('','_blank');
-  if(!win)return ts("براہ کرم پاپ اپ (Popup) کی اجازت دیں۔",1);
-  win.document.write('<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>All Home Members List</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}h2{margin-bottom:4px}p{font-size:12px;color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #444;padding:6px 8px;text-align:right}th{background:#f0f0f0}@media print{button{display:none}}</style></head><body><h2>All Home Customer Services — ممبرز ریکارڈ</h2><p>تاریخ: '+todayStr()+' | ٹوٹل ممبرز: '+members.length+'</p><button onclick="window.print()" style="margin-bottom:12px;padding:7px 14px;cursor:pointer">🖨️ پرنٹ / PDF محفوظ کریں</button><table><thead><tr><th>#</th><th>ممبرشپ نمبر</th><th>نام</th><th>واٹس ایپ</th><th>پتہ</th><th>سٹیٹس</th><th>شروع</th><th>ایکسپائری</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');
-  win.document.close();
-};
-
-window._ahApprove=function(id){
-  var m=members.find(function(z){return z.id===id;});if(!m)return;
-  m.status='approved';m.joinDate=todayStr();m.expiryDate=addOneYear(m.joinDate);
-  if(!m.memNo)m.memNo='AH-'+String(Math.floor(100+Math.random()*900));
-  saveMembers();renderMembers();ts("ممبرشپ Approved ہو گئی! اوکے ہے۔",0);
-};
-window._ahRenew=function(id){
-  var m=members.find(function(z){return z.id===id;});if(!m)return;
-  var base=(m.expiryDate && m.expiryDate>todayStr())?m.expiryDate:todayStr();
-  m.status='approved';m.expiryDate=addOneYear(base);
-  saveMembers();renderMembers();ts("ممبرشپ 1 سال کے لیے Renew ہو گئی!",0);
-};
-window._ahDel=function(id){
-  if(!confirm("کیا آپ واقعی اس ممبر کو ڈیلیٹ کرنا چاہتے ہیں؟"))return;
-  members=members.filter(function(z){return z.id!==id;});saveMembers();renderMembers();
-};
-window._ahQr=function(id){
-  var m=members.find(function(z){return z.id===id;});if(!m)return;
-  drawQR($('qrModalCanvas'), "Al-Home Customer Services | Membership No: "+(m.memNo||'-')+" | Name: "+m.name+" | Phone: "+m.phone+" | Address: "+m.addr);
-  $('qrTitle').textContent="QR: "+(m.memNo||m.name);
-  $('qrInfo').textContent=m.name+" | "+(m.memNo||'-')+" | "+m.addr;
-  $('qrDl').onclick=function(){
-    var a=document.createElement('a');a.download="AlHome-QR-"+(m.memNo||'member')+".png";a.href=$('qrModalCanvas').toDataURL('image/png');a.click();
-  };
-  $('qrM').classList.remove('h');
-};
+window._ahCopy=function(id){var m=members.find(function(z){return z.id===id;});if(m)cp("Membership No: "+(m.memNo||'-')+"\nName: "+m.name+"\nPhone: "+m.phone+"\nAddress: "+m.addr);};
+$('copyAllMemBtn').onclick=function(){if(!members.length)return ts("کاپی کرنے کے لیے کوئی ممبر موجود نہیں۔",1);var lines=["All Home Customer Services — ممبرز ریکارڈ ("+todayStr()+")"];members.forEach(function(m,i){lines.push((i+1)+". "+m.name+" ("+(m.memNo||'-')+") — "+m.phone+" — "+m.addr);});cp(lines.join('\n'));};
+$('printAllMemBtn').onclick=function(){if(!members.length)return ts("پرنٹ کرنے کے لیے کوئی ممبر موجود نہیں۔",1);var rows=members.map(function(m,i){return '<tr><td>'+(i+1)+'</td><td>'+(m.memNo||'-')+'</td><td>'+m.name+'</td><td dir="ltr">'+m.phone+'</td><td>'+m.addr+'</td><td>'+getMemStatus(m)+'</td></tr>';}).join('');var win=window.open('','_blank');if(!win)return ts("پاپ اپ کی اجازت دیں۔",1);win.document.write('<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>Members</title><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:6px;text-align:right}</style></head><body><h2>All Home Members</h2><table><thead><tr><th>#</th><th>No</th><th>Name</th><th>Phone</th><th>Address</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>');win.document.close();};
+window._ahApprove=function(id){var m=members.find(function(z){return z.id===id;});if(!m)return;m.status='approved';m.joinDate=todayStr();m.expiryDate=addOneYear(m.joinDate);saveMembers();renderMembers();ts("ممبرشپ Approved ہو گئی!",0);};
+window._ahRenew=function(id){var m=members.find(function(z){return z.id===id;});if(!m)return;var base=(m.expiryDate&&m.expiryDate>todayStr())?m.expiryDate:todayStr();m.status='approved';m.expiryDate=addOneYear(base);saveMembers();renderMembers();ts("Renew ہو گئی!",0);};
+window._ahDel=function(id){if(!confirm("ڈیلیٹ کریں؟"))return;members=members.filter(function(z){return z.id!==id;});saveMembers();renderMembers();};
+window._ahQr=function(id){var m=members.find(function(z){return z.id===id;});if(!m)return;drawQR($('qrModalCanvas'),"Al-Home Customer Services | Membership No: "+(m.memNo||'-')+" | Name: "+m.name+" | Phone: "+m.phone+" | Address: "+m.addr);$('qrTitle').textContent="QR: "+(m.memNo||m.name);$('qrInfo').textContent=m.name+" | "+(m.memNo||'-')+" | "+m.addr;$('qrDl').onclick=function(){var a=document.createElement('a');a.download="AlHome-QR-"+(m.memNo||'member')+".png";a.href=$('qrModalCanvas').toDataURL('image/png');a.click();};$('qrM').classList.remove('h');};
 $('qrClose').onclick=function(){$('qrM').classList.add('h');};
-
-$('amAddBtn').onclick=function(){
-  var no=$('amNo').value.trim(),nm=$('amName').value.trim(),ph=$('amPhone').value.trim(),ad=$('amAddr').value.trim();
-  if(!no||!nm||!ph||!ad)return ts("براہ کرم Membership Number، Customer Name، WhatsApp/Mobile Number اور Home Address درج کریں۔",1);
-  var jd=todayStr();
-  var rec={id:Date.now(),memNo:no,name:nm,house:'',phone:ph,addr:ad,tid:'Admin Added',status:'approved',joinDate:jd,expiryDate:addOneYear(jd)};
-  members.unshift(rec);
-  saveMembers();
-  renderMembers();
-  showLatestQR(rec);
-  $('amNo').value='';$('amName').value='';$('amPhone').value='';$('amAddr').value='';
-  ts("ممبر محفوظ ہو گیا اور QR کوڈ تیار ہے!",0);
-};
+$('amAddBtn').onclick=function(){var no=$('amNo').value.trim(),nm=$('amName').value.trim(),ph=$('amPhone').value.trim(),ad=$('amAddr').value.trim();if(!no||!nm||!ph||!ad)return ts("تمام فیلڈز پُر کریں۔",1);var jd=todayStr(),rec={id:Date.now(),memNo:no,name:nm,house:'',phone:ph,addr:ad,tid:'Admin Added',status:'approved',joinDate:jd,expiryDate:addOneYear(jd)};members.unshift(rec);saveMembers();renderMembers();showLatestQR(rec);$('amNo').value='';$('amName').value='';$('amPhone').value='';$('amAddr').value='';ts("ممبر محفوظ ہو گیا!",0);};
 $('memSearch').oninput=renderMembers;
-
-$('expJsonBtn').onclick=function(){
-  var blob=new Blob([JSON.stringify(members,null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='al-home-members-backup.json';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  ts("بیک اپ فائل ڈاؤن لوڈ ہو گئی!",0);
-};
-$('impJsonInp').onchange=function(e){
-  var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();r.onload=function(){
-    try{var arr=JSON.parse(r.result);if(Array.isArray(arr)){members=arr;saveMembers();renderMembers();ts("بیک اپ لوڈ ہو گیا!",0);}}catch(err){ts("غلط فائل!",1);}
-  };r.readAsText(f);
-};
-
-function switchAdminTab(tab){
-  $('adminFolderPane').classList.toggle('h',tab!=='folder');
-  $('adminAddPane').classList.toggle('h',tab!=='add');
-  $('adminSetPane').classList.toggle('h',tab!=='set');
-  $('atFolder').classList.toggle('on',tab==='folder');
-  $('atAdd').classList.toggle('on',tab==='add');
-  $('atSet').classList.toggle('on',tab==='set');
-  if(tab==='folder')renderMembers();
-}
-$('atFolder').onclick=function(){switchAdminTab('folder');};
-$('atAdd').onclick=function(){switchAdminTab('add');};
-$('atSet').onclick=function(){switchAdminTab('set');};
-
+$('expJsonBtn').onclick=function(){var blob=new Blob([JSON.stringify(members,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='al-home-members-backup.json';document.body.appendChild(a);a.click();document.body.removeChild(a);};
+$('impJsonInp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var arr=JSON.parse(r.result);if(Array.isArray(arr)){members=arr;saveMembers();renderMembers();ts("بیک اپ لوڈ ہو گیا!",0);}}catch(err){ts("غلط فائل!",1);}};r.readAsText(f);};
+function switchAdminTab(tab){$('adminFolderPane').classList.toggle('h',tab!=='folder');$('adminAddPane').classList.toggle('h',tab!=='add');$('adminSetPane').classList.toggle('h',tab!=='set');$('atFolder').classList.toggle('on',tab==='folder');$('atAdd').classList.toggle('on',tab==='add');$('atSet').classList.toggle('on',tab==='set');if(tab==='folder')renderMembers();}
+$('atFolder').onclick=function(){switchAdminTab('folder');};$('atAdd').onclick=function(){switchAdminTab('add');};$('atSet').onclick=function(){switchAdminTab('set');};
 $('langSel').onchange=function(){st.lang=this.value;rf();};
-$('mS').onclick=function(){st.m='srv';md();};
-$('mR').onclick=function(){st.m='re';md();};
-$('mM').onclick=function(){st.m='mem';md();};
+$('mS').onclick=function(){st.m='srv';md();};$('mR').onclick=function(){st.m='re';md();};$('mM').onclick=function(){st.m='mem';md();};
 $('tAdForm').onclick=function(){$('adBox').classList.toggle('h');};
 $('adCat').onchange=function(){var f=this.options[this.selectedIndex].getAttribute('data-fee');$('adFeeBadge').innerHTML='مطلوبہ فیس: <b>'+f+' روپے</b> — <b>'+C.holder+'</b>';};
 $('adImgs').onchange=function(){$('adImgNames').textContent=this.files.length?(this.files.length+' تصاویر منتخب'):'کوئی تصویر منتخب نہیں';};
-$('subAd').onclick=function(){
-  var p=$('adPayer').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),d=$('adDesc').value.trim();
-  if(!p||!t||!pr||!d)return ts("نام، عنوان، قیمت اور تفصیل درج کریں۔",1);
-  var fee=sel.getAttribute('data-fee')||'500';
-  var msg="السلام علیکم! نیا پراپرٹی اشتہار و فیس ریکویسٹ\n• قسم: "+sel.text+"\n• فیس: "+fee+" روپے\n• بھیجنے والا: "+p+"\n• عنوان: "+t+"\n• قیمت/کرایہ: "+pr+"\n• تفصیل: "+d;
-  openAdminWa(msg);
-};
+$('subAd').onclick=function(){var p=$('adPayer').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),d=$('adDesc').value.trim();if(!p||!t||!pr||!d)return ts("نام، عنوان، قیمت اور تفصیل درج کریں۔",1);openAdminWa("السلام علیکم! نیا پراپرٹی اشتہار\n• قسم: "+sel.text+"\n• فیس: "+(sel.getAttribute('data-fee')||'500')+" روپے\n• نام: "+p+"\n• عنوان: "+t+"\n• قیمت: "+pr+"\n• تفصیل: "+d);};
 ['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
 $('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$('cpJ').onclick=function(){cp(C.jc);};
-$('bF').onsubmit=function(e){
-  e.preventDefault();
-  if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);
-  up();
-  $('wR').classList.remove('h');
-  openAdminWa(mg());
-};
+$('bF').onsubmit=function(e){e.preventDefault();if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);up();$('wR').classList.remove('h');openAdminWa(mg());};
 $('nS').onclick=function(){(st.m==='srv'?$('sS'):st.m==='re'?$('rS'):$('memS')).scrollIntoView({behavior:'smooth'});};$('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
 
-function syncPinPreview(){
-  var val=$('pI').value;
-  $('pinLiveVal').textContent=val?val:"خالی";
-}
+function syncPinPreview(){$('pinLiveVal').textContent=$('pI').value||"خالی";}
 $('pI').oninput=syncPinPreview;
-$('togglePinEye').onclick=function(){
-  var inp=$('pI');
-  if(inp.type==='password'){inp.type='text';this.textContent='🙈 چھپائیں';}
-  else{inp.type='password';this.textContent='👁️ دیکھیں';}
-  syncPinPreview();
-};
+$('togglePinEye').onclick=function(){var inp=$('pI');if(inp.type==='password'){inp.type='text';this.textContent='🙈 چھپائیں';}else{inp.type='password';this.textContent='👁️ دیکھیں';}syncPinPreview();};
 
-function openAdminModal(){
-  $('pI').value='';
-  $('pI').type='password';
-  $('togglePinEye').textContent='👁️ دیکھیں';
-  syncPinPreview();
-  $('pF').classList.remove('h');
-  $('aP').classList.add('h');
-  $('aM').classList.remove('h');
-}
+function openAdminModal(){$('pI').value='';$('pI').type='password';$('togglePinEye').textContent='👁️ دیکھیں';syncPinPreview();$('pF').classList.remove('h');$('aP').classList.add('h');$('aM').classList.remove('h');}
 $('aB').onclick=openAdminModal;
 $('aC').onclick=function(){$('aM').classList.add('h');};
-
-$('pF').onsubmit=function(e){
-  e.preventDefault();
-  var entered=$('pI').value.trim();
-  if(entered===String(C.pin)){
-    $('pF').classList.add('h');
-    $('aP').classList.remove('h');
-    $('aPin').value=C.pin;
-    populate100Themes();
-    $('themeSel').value=st.theme||'antique';
-    $('alphaBrandInp').value=C.brandAlpha;
-    $('alphaFontSel').value=C.alphaFont;
-    $('alphaStyleSel').value=C.alphaStyle;
-    $('alphaSpacingSel').value=C.alphaSpacing;
-    $('alphaCaseSel').value=C.alphaCase;
-    $('aE').value=C.ep;
-    $('aJ').value=C.jc;
-    $('aG').value=C.scriptUrl||'';
-    switchAdminTab('folder');
-  }else{
-    ts("غلط پاسورڈ! آپ نے لکھا: '"+entered+"' — درست کوڈ: "+C.pin,1);
-  }
-};
-
+$('pF').onsubmit=function(e){e.preventDefault();var entered=$('pI').value.trim();if(entered===String(C.pin)){$('pF').classList.add('h');$('aP').classList.remove('h');$('aPin').value=C.pin;populate100Themes();$('themeSel').value=st.theme||'antique';$('alphaBrandInp').value=C.brandAlpha;$('alphaFontSel').value=C.alphaFont;$('alphaStyleSel').value=C.alphaStyle;$('alphaSpacingSel').value=C.alphaSpacing;$('alphaCaseSel').value=C.alphaCase;$('aE').value=C.ep;$('aJ').value=C.jc;$('aG').value=C.scriptUrl||'';switchAdminTab('folder');}else ts("غلط کوڈ! درست کوڈ: "+C.pin,1);};
 $('aS').onclick=function(){var np=$('aPin').value.trim();if(np)C.pin=np;C.theme100=parseInt($('theme100Sel').value,10)||1;st.theme=$('themeSel').value;var ab=$('alphaBrandInp').value.trim();if(ab)C.brandAlpha=ab;C.alphaFont=$('alphaFontSel').value;C.alphaStyle=$('alphaStyleSel').value;C.alphaSpacing=$('alphaSpacingSel').value;C.alphaCase=$('alphaCaseSel').value;if($('aE').value.trim())C.ep=$('aE').value.trim();if($('aJ').value.trim())C.jc=$('aJ').value.trim();C.scriptUrl=$('aG').value.trim();saveCfg();$('aM').classList.add('h');rf();ts("محفوظ ہو گیا!",0);};
 $('aR').onclick=function(){try{localStorage.removeItem('ah_cfg');}catch(e){}C.ep="0333-8744688";C.jc="0321-6132488";C.scriptUrl="";C.pin="1234";C.theme100=1;C.brandAlpha="All Home Customer Services";C.alphaFont="Georgia,'Times New Roman',serif";C.alphaStyle="italic";C.alphaSpacing="1.2px";C.alphaCase="none";st.theme="antique";rf();ts("ڈیفالٹ بحال ہو گیا!",0);};
-$('dlAppBtn').onclick=function(){
-  var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='al-home-app.html';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
-  ts("ایپ فائل ڈاؤن لوڈ ہو گئی!",0);
-};
+$('dlAppBtn').onclick=function(){var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML,blob=new Blob([html],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='al-home-app.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},1000);ts("ایپ فائل ڈاؤن لوڈ ہو گئی!",0);};
 
-populate100Themes();
-md();rf();
+populate100Themes();md();rf();
 })();
 </script></body></html>
