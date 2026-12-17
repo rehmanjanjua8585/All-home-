@@ -17,18 +17,42 @@
   --acc:#d4af37;--a2:#f3d26b;--at:#140f03;
   --tx:#f7f3e8;--mu:#cbbd9b;--inp:#0b0906
 }
+body[data-theme="crimson"]{--bg:radial-gradient(circle at top,#26090c,#070304);--card:#16090c;--c2:#1f0d11;--bd:#6e1d28;--acc:#e11d48;--a2:#fda4af;--at:#fff;--tx:#fff5f6;--mu:#e2b8be;--inp:#0c0406}
+body[data-theme="ivory"]{--bg:#f3e9d2;--card:#fffdf7;--c2:#f7f0df;--bd:#b89758;--acc:#8c5e1a;--a2:#b47b24;--at:#fff;--tx:#1f180d;--mu:#5c4c33;--inp:#fcf8ee}
+body[data-theme="emerald"]{--bg:radial-gradient(circle at top,#09241b,#030a08);--card:#0a1914;--c2:#10241d;--bd:#1f5c46;--acc:#10b981;--a2:#6ee7b7;--at:#04150f;--tx:#ecfdf5;--mu:#a7d7c5;--inp:#050e0b}
+body[data-theme="heart"]{--bg:radial-gradient(circle at top,#2b0a19,#080205);--card:#190810;--c2:#240c17;--bd:#83244b;--acc:#f43f5e;--a2:#fda4af;--at:#fff;--tx:#fff1f5;--mu:#f3bfd0;--inp:#0e0408}
+body[data-theme="rawzah"]{--bg:radial-gradient(circle at top,#0a261c,#040e0a);--card:#0b1c15;--c2:#10271e;--bd:#2c6e52;--acc:#d4af37;--a2:#f5d77f;--at:#0b1912;--tx:#f2fbf6;--mu:#b9ddd0;--inp:#06110d}
+body[data-theme="rose"]{--bg:radial-gradient(circle at top,#290812,#080204);--card:#18070d;--c2:#220b13;--bd:#7c1d38;--acc:#e11d48;--a2:#fecdd3;--at:#fff;--tx:#fff0f4;--mu:#ebb9c7;--inp:#0d0306}
+body[data-theme="seaview"]{--bg:linear-gradient(180deg,#082f49 0%,#0369a1 45%,#0f766e 78%,#134e4a 100%);--card:rgba(7,28,44,.86);--c2:rgba(12,45,68,.9);--bd:#38bdf8;--acc:#38bdf8;--a2:#bae6fd;--at:#041c2c;--tx:#f0f9ff;--mu:#bae6fd;--inp:#061926}
+body[data-theme="houseview"]{--bg:linear-gradient(180deg,#1e1b4b 0%,#312e81 42%,#14532d 82%,#052e16 100%);--card:rgba(17,24,39,.88);--c2:rgba(30,41,59,.9);--bd:#fbbf24;--acc:#f59e0b;--a2:#fde68a;--at:#1c1917;--tx:#fffbeb;--mu:#fde68a;--inp:#0f172a}
+body[data-theme="clocktime"]{--bg:radial-gradient(circle at top,#0f172a,#020617);--card:rgba(15,23,42,.9);--c2:rgba(30,41,59,.92);--bd:#38bdf8;--acc:#22d3ee;--a2:#a5f3fc;--at:#042f2e;--tx:#ecfeff;--mu:#a5f3fc;--inp:#070d19}
+body[data-theme="daytime"]{--bg:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 82%,#fef08a 100%);--card:rgba(12,35,64,.86);--c2:rgba(18,52,92,.88);--bd:#fde047;--acc:#facc15;--a2:#fef08a;--at:#172554;--tx:#ffffff;--mu:#fef9c3;--inp:#091e38}
+body[data-theme="nightview"]{--bg:radial-gradient(circle at top,#172554,#050816 75%);--card:rgba(11,16,38,.9);--c2:rgba(20,28,62,.92);--bd:#818cf8;--acc:#a5b4fc;--a2:#e0e7ff;--at:#0f172a;--tx:#eef2ff;--mu:#c7d2fe;--inp:#070b1c}
+body[data-theme="mountain"]{--bg:linear-gradient(180deg,#1e293b 0%,#334155 45%,#1e3a2f 82%,#0f1f18 100%);--card:rgba(15,23,42,.88);--c2:rgba(30,41,59,.9);--bd:#4ade80;--acc:#4ade80;--a2:#bbf7d0;--at:#052e16;--tx:#f0fdf4;--mu:#bbf7d0;--inp:#0b1220}
+body[data-theme="citynight"]{--bg:linear-gradient(180deg,#090d16 0%,#1e1b4b 55%,#111827 100%);--card:rgba(17,24,39,.9);--c2:rgba(31,41,55,.92);--bd:#f472b6;--acc:#f472b6;--a2:#fbcfe8;--at:#1f0715;--tx:#fdf2f8;--mu:#f9a8d4;--inp:#0a0e17}
+body[data-theme="simple"]{--bg:#111317;--card:#181b20;--c2:#20242b;--bd:#374151;--acc:#e5e7eb;--a2:#ffffff;--at:#111317;--tx:#f9fafb;--mu:#9ca3af;--inp:#0d0f12}
+
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:system-ui,sans-serif;background:var(--bg);background-attachment:fixed;
   color:var(--tx);padding-bottom:75px;line-height:1.6;min-height:100vh;overflow-x:hidden
 }
+#sceneryLayer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .35s ease}
+body[data-theme="seaview"] #sceneryLayer,
+body[data-theme="houseview"] #sceneryLayer,
+body[data-theme="clocktime"] #sceneryLayer,
+body[data-theme="daytime"] #sceneryLayer,
+body[data-theme="nightview"] #sceneryLayer,
+body[data-theme="mountain"] #sceneryLayer,
+body[data-theme="citynight"] #sceneryLayer{opacity:1}
+
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 .h{display:none!important}
-.w{max-width:540px;margin:0 auto;padding:0 12px}
+.w{max-width:540px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
 
 .top-install-bar{
-  background:#1a150f;border-bottom:1px solid var(--acc);
+  background:var(--card);border-bottom:1px solid var(--acc);
   padding:8px 12px;position:sticky;top:0;z-index:45
 }
 .top-install-inner{
@@ -74,14 +98,63 @@ button,input,select,textarea{font:inherit;color:inherit}
 .py,.fee-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}
 .pc img{width:100%;height:170px;object-fit:cover;display:block}
+.theme-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:12px;flex-wrap:wrap}
+.theme-sel{background:var(--inp);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer;max-width:100%}
 </style>
 </head>
-<body>
+<body data-theme="antique">
+
+<!-- بیک گراؤنڈ سینری لیئرز -->
+<div id="sceneryLayer">
+  <svg id="seaSceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <circle cx="960" cy="140" r="68" fill="#fef08a" opacity="0.28"/>
+    <path d="M0 470 Q300 430 600 470 T1200 470 L1200 800 L0 800 Z" fill="#0284c7" opacity="0.35"/>
+    <path d="M0 540 Q320 505 640 545 T1200 540 L1200 800 L0 800 Z" fill="#0d9488" opacity="0.4"/>
+    <path d="M0 640 Q360 610 720 645 T1200 640 L1200 800 L0 800 Z" fill="#f59e0b" opacity="0.22"/>
+  </svg>
+  <svg id="houseSceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <rect x="0" y="560" width="1200" height="240" fill="#14532d" opacity="0.42"/>
+    <polygon points="600,240 340,420 860,420" fill="#d97706" opacity="0.32"/>
+    <rect x="380" y="420" width="440" height="190" fill="#1e293b" opacity="0.45"/>
+    <rect x="440" y="470" width="75" height="140" fill="#fbbf24" opacity="0.25"/>
+    <rect x="650" y="470" width="90" height="75" fill="#38bdf8" opacity="0.25"/>
+  </svg>
+  <svg id="clockSceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+    <circle cx="600" cy="400" r="240" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.22"/>
+    <circle cx="600" cy="400" r="185" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 14" opacity="0.28"/>
+    <line x1="600" y1="400" x2="600" y2="230" stroke="#a5f3fc" stroke-width="5" opacity="0.26"/>
+    <line x1="600" y1="400" x2="735" y2="400" stroke="#22d3ee" stroke-width="4" opacity="0.26"/>
+  </svg>
+  <svg id="daySceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <circle cx="260" cy="180" r="95" fill="#facc15" opacity="0.35"/>
+    <ellipse cx="780" cy="190" rx="140" ry="38" fill="#ffffff" opacity="0.2"/>
+    <path d="M0 620 Q400 560 800 620 T1200 610 L1200 800 L0 800 Z" fill="#16a34a" opacity="0.32"/>
+  </svg>
+  <svg id="nightSceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <circle cx="920" cy="160" r="62" fill="#e0e7ff" opacity="0.28"/>
+    <circle cx="240" cy="120" r="3" fill="#ffffff" opacity="0.5"/>
+    <circle cx="480" cy="210" r="2.5" fill="#ffffff" opacity="0.45"/>
+    <circle cx="710" cy="95" r="3" fill="#ffffff" opacity="0.5"/>
+    <path d="M0 640 Q500 590 1200 650 L1200 800 L0 800 Z" fill="#0f172a" opacity="0.65"/>
+  </svg>
+  <svg id="mountainSceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <polygon points="220,620 520,250 820,620" fill="#475569" opacity="0.36"/>
+    <polygon points="620,620 940,300 1220,620" fill="#334155" opacity="0.42"/>
+    <rect x="0" y="610" width="1200" height="190" fill="#14532d" opacity="0.35"/>
+  </svg>
+  <svg id="citySceneSvg" class="h" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%">
+    <rect x="140" y="340" width="110" height="460" fill="#1e293b" opacity="0.45"/>
+    <rect x="280" y="250" width="130" height="550" fill="#111827" opacity="0.5"/>
+    <rect x="450" y="380" width="120" height="420" fill="#1e293b" opacity="0.45"/>
+    <rect x="760" y="290" width="140" height="510" fill="#111827" opacity="0.5"/>
+    <rect x="930" y="360" width="120" height="440" fill="#1e293b" opacity="0.45"/>
+  </svg>
+</div>
 
 <!-- اوپر ٹاپ انسٹال بار -->
 <div class="top-install-bar">
   <div class="top-install-inner">
-    <span id="topStatusLabel" style="font-size:12px;font-weight:700">All Home کسٹمر سروس</span>
+    <span style="font-size:12px;font-weight:700">All Home کسٹمر سروس</span>
     <div>
       <button id="topInstallBtn" type="button" class="inst-btn">Install</button>
       <span id="installedToPhoneBadge" class="inst-done-badge h">Installed to phone</span>
@@ -95,6 +168,33 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="bx" style="text-align:center;border-color:var(--acc)">
     <h2 style="font-size:17px;font-weight:800;color:var(--a2)">All Home کسٹمر سروس</h2>
     <p style="font-size:12px;color:var(--mu);margin-top:4px">گھروں کی سروسز اور رئیل اسٹیٹ بکنگ ایک کلک پر</p>
+
+    <div class="theme-bar">
+      <label for="themeSelector" style="font-weight:700">🎨 تھیم منتخب کریں:</label>
+      <select id="themeSelector" class="theme-sel">
+        <option value="antique">اینٹیک گولڈ (Antique)</option>
+        <option value="seaview">🌊 سی ویو سینری (Sea View)</option>
+        <option value="houseview">🏡 گھر سینری (House View)</option>
+        <option value="clocktime">🕰️ لائیو کلاک / ٹائم تھیم (Live Clock)</option>
+        <option value="daytime">☀️ دن کا وقت / سورج سینری (Daytime)</option>
+        <option value="nightview">🌙 رات / چاند سینری (Night View)</option>
+        <option value="mountain">🏔️ پہاڑ اور وادی سینری (Mountain)</option>
+        <option value="citynight">🌆 سٹی لائٹس سینری (City Night)</option>
+        <option value="simple">✨ سمپل منیمل (Simple)</option>
+        <option value="crimson">شاہی سرخ (Crimson)</option>
+        <option value="ivory">آئیوری لائٹ (Ivory)</option>
+        <option value="emerald">زمردی (Emerald)</option>
+        <option value="heart">دل والا (Hearts)</option>
+        <option value="rawzah">روضہ مبارک — اسٹل</option>
+        <option value="rose">گلاب والا (Roses)</option>
+      </select>
+    </div>
+
+    <div class="fee-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span>🕰️ <b id="pkClockText" dir="ltr">--:--:-- PKT</b></span>
+      <span id="dayNightBadge" style="color:var(--a2);font-weight:700">پاکستان ٹائم</span>
+    </div>
+
     <div class="r" style="justify-content:center;margin-top:10px">
       <a href="tel:+923216132488" class="bt br">کال کریں</a>
       <a href="https://wa.me/923216132488" target="_blank" class="bt bg">واٹس ایپ</a>
@@ -254,6 +354,44 @@ $('topInstallBtn').onclick=function(){
   }
 };
 
+function updatePkClock(){
+  try{
+    var now=new Date();
+    var pkStr=now.toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour12:true});
+    var hrPart=Number(now.toLocaleString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',hour12:false}));
+    if($('pkClockText'))$('pkClockText').textContent=pkStr+' PKT';
+    if($('dayNightBadge'))$('dayNightBadge').textContent=(hrPart>=6 && hrPart<18)?'☀️ دن کا وقت (Daytime PKT)':'🌙 رات کا وقت (Nighttime PKT)';
+  }catch(e){}
+}
+updatePkClock();
+setInterval(updatePkClock,1000);
+
+var currentTheme='antique';
+try{
+  var stTheme=localStorage.getItem('ah_selected_theme');
+  if(stTheme)currentTheme=stTheme;
+}catch(e){}
+
+function applyTheme(th){
+  currentTheme=th||'antique';
+  document.body.setAttribute('data-theme',currentTheme);
+  if($('themeSelector'))$('themeSelector').value=currentTheme;
+  if($('seaSceneSvg'))$('seaSceneSvg').classList.toggle('h', currentTheme!=='seaview');
+  if($('houseSceneSvg'))$('houseSceneSvg').classList.toggle('h', currentTheme!=='houseview');
+  if($('clockSceneSvg'))$('clockSceneSvg').classList.toggle('h', currentTheme!=='clocktime');
+  if($('daySceneSvg'))$('daySceneSvg').classList.toggle('h', currentTheme!=='daytime');
+  if($('nightSceneSvg'))$('nightSceneSvg').classList.toggle('h', currentTheme!=='nightview');
+  if($('mountainSceneSvg'))$('mountainSceneSvg').classList.toggle('h', currentTheme!=='mountain');
+  if($('citySceneSvg'))$('citySceneSvg').classList.toggle('h', currentTheme!=='citynight');
+  try{localStorage.setItem('ah_selected_theme',currentTheme);}catch(e){}
+}
+if($('themeSelector')){
+  $('themeSelector').onchange=function(){
+    applyTheme(this.value);
+    ts("تھیم تبدیل ہو گیا!",0);
+  };
+}
+
 var C={
   wa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",
   holder:"رحمان جنجوعہ (Rehman Janjua)",accessCode:"2026",
@@ -375,6 +513,7 @@ $('bF').onsubmit=function(e){
 $('nS').onclick=function(){(st.m==='srv'?$('sS'):$('rS')).scrollIntoView({behavior:'smooth'});};
 $('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
 
+applyTheme(currentTheme);
 rC();rS();rR();rProps();up();
 })();
 </script>
