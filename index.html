@@ -58,7 +58,7 @@ body{
   background-size:cover,cover;
   background-position:center,center;
   background-attachment:fixed,fixed;
-  color:var(--tx);padding-bottom:76px;line-height:1.6;min-height:100vh;overflow-x:hidden
+  color:var(--tx);padding-bottom:78px;line-height:1.6;min-height:100vh;overflow-x:hidden
 }
 .styled-alpha{font-family:var(--alpha-font);font-style:var(--alpha-style);font-weight:var(--alpha-weight);letter-spacing:var(--alpha-spacing)}
 
@@ -110,7 +110,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bg{background:#25D366;color:#05140a;font-weight:800}
 .ba{background:var(--a2);color:#171105;font-weight:800}
 .bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px;backdrop-filter:blur(4px)}
-.tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
+.tb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
 .t{padding:8px 4px;border-radius:8px;border:none;background:none;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
 .t.on{background:var(--acc);color:var(--at)}
 .h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:9px}
@@ -128,13 +128,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .l{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-top:8px}
 .pv{background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;margin:9px 0}
 .pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;margin-top:4px}
-.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(15,12,8,.95);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
 .nv button,.nv a{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto}
 .ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
 .py,.fee-box{background:var(--c2);border-radius:10px;padding:10px;border:1px solid var(--bd);font-size:12px;margin-top:8px}
 .pc{background:var(--c2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:10px}
 .pc img{width:100%;height:170px;object-fit:cover;display:block}
+.mcard{background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-top:8px;font-size:12px}
 </style>
 </head>
 <body data-theme="antique">
@@ -161,18 +162,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 
   <section class="bx" style="text-align:center;border-color:var(--acc)">
     <h2 id="brandHero" class="styled-alpha" style="font-size:18px;color:var(--a2)">All Home کسٹمر سروس</h2>
-    <p style="font-size:12px;color:var(--mu);margin-top:4px">All Home Customer Services — گھروں کی سروسز اور رئیل اسٹیٹ</p>
+    <p style="font-size:12px;color:var(--mu);margin-top:4px">All Home Customer Services — گھروں کی سروسز، رئیل اسٹیٹ اور ممبرشپ</p>
     <div class="r" style="justify-content:center;margin-top:10px">
       <a href="tel:+923216132488" class="bt br">کال کریں</a>
       <a href="https://wa.me/923216132488" target="_blank" class="bt bg">واٹس ایپ</a>
     </div>
   </section>
 
+  <!-- تین ٹیبز: ہوم سروسز، رئیل اسٹیٹ، ممبرز -->
   <div class="tb">
     <button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button>
     <button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ</button>
+    <button id="mM" type="button" class="t">👥 ممبرز (2,000)</button>
   </div>
 
+  <!-- 1. ہوم سروسز -->
   <section id="sS" style="margin-top:12px">
     <div class="r" style="margin-bottom:8px">
       <div class="h3" style="margin:0"><span class="bar"></span><span>1. سروس منتخب کریں</span></div>
@@ -182,6 +186,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="gd" class="g2"></div>
   </section>
 
+  <!-- 2. رئیل اسٹیٹ -->
   <section id="rS" class="bx h">
     <div class="h3"><span class="bar"></span><span>1. پراپرٹی / رئیل اسٹیٹ</span></div>
     <div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div>
@@ -194,6 +199,37 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="propList"></div>
   </section>
 
+  <!-- 3. ممبرز سیکشن (2,000 روپے ممبرشپ + رجسٹرڈ ممبرز) -->
+  <section id="mSec" class="bx h">
+    <div class="h3"><span class="bar"></span><span>ممبرشپ اور رجسٹرڈ ممبرز</span></div>
+    <div class="fee-box" style="border-color:var(--acc)">
+      <b style="color:var(--a2)">💎 ممبرشپ پلان: 2,000 روپے</b>
+      <p style="color:var(--mu);margin-top:4px">گھریلو مرمت، الیکٹریشن، پلمبر، کارپنٹر، ویلڈر، مستری اور پراپرٹی خدمات کے لیے ممبرشپ تفصیل۔</p>
+    </div>
+
+    <div id="membersContainer"></div>
+
+    <div class="fee-box" style="margin-top:12px">
+      <b style="color:var(--a2)">➕ نیا ممبر شامل کریں</b>
+      <label class="l">ممبر کا نام *</label>
+      <input id="memName" placeholder="ممبر کا نام لکھیں" class="f">
+      <div class="g2">
+        <div>
+          <label class="l">فون / واٹس ایپ *</label>
+          <input id="memPhone" type="tel" dir="ltr" placeholder="0300-0000000" class="f">
+        </div>
+        <div>
+          <label class="l">سروس / عہدہ</label>
+          <input id="memRole" placeholder="مثلاً الیکٹریشن / ممبر" class="f">
+        </div>
+      </div>
+      <label class="l">علاقہ / نوٹس</label>
+      <input id="memArea" placeholder="سیالکوٹ / ممبرشپ نمبر" class="f">
+      <button id="addMemberBtn" type="button" class="bt br" style="width:100%;margin-top:10px;padding:9px">✅ ممبر لسٹ میں شامل کریں</button>
+    </div>
+  </section>
+
+  <!-- بکنگ فارم -->
   <section id="bS" class="bx">
     <div class="h3"><span class="bar"></span><span>2. بکنگ کی تفصیلات</span></div>
     <form id="bF" novalidate>
@@ -213,6 +249,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     </form>
   </section>
 
+  <!-- ایزی پیسہ اور جاز کیش -->
   <section class="bx">
     <div class="h3"><span class="bar"></span><span>ایزی پیسہ اور جاز کیش</span></div>
     <div class="g2">
@@ -222,7 +259,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 </main>
 
-<!-- خفیہ ایڈمن پینل (صرف آپ کے پن سے کھلتا ہے، عام صارف کو کچھ نظر نہیں آتا) -->
+<!-- خفیہ ایڈمن پینل (#owner-admin کے ذریعے) -->
 <div id="ownerModal" class="md h">
   <div class="bx" style="width:100%;max-width:420px;border-color:var(--acc);margin:auto">
     <div class="r"><b>ایڈمن کنٹرول (صرف آپ کے لیے)</b><button id="closeOwnerBtn" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button></div>
@@ -288,6 +325,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <nav class="nv">
   <button id="nS" type="button"><span>🛠️</span><span>سروسز</span></button>
+  <button id="nM" type="button"><span>👥</span><span>ممبرز</span></button>
   <button id="nB" type="button"><span>📝</span><span>بکنگ</span></button>
   <a href="https://wa.me/923216132488" target="_blank" style="color:#25D366"><span>💬</span><span>واٹس ایپ</span></a>
 </nav>
@@ -353,11 +391,14 @@ var C={
   ],
   props:[
     {tag:"برائے فروخت",title:"5 مرلہ ڈبل اسٹوری گھر",price:"قیمت: 1 کروڑ 15 لاکھ",desc:"4 کمرے، 3 باتھ روم، بہترین لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}
+  ],
+  members:[
+    {name:"رحمان جنجوعہ",phone:"0321-6132488",role:"سرپرست / رئیل اسٹیٹ و سروسز",area:"سیالکوٹ (ممبرشپ 2,000 روپے)"}
   ]
 };
 
 try{
-  var saved=JSON.parse(localStorage.getItem('ah_owner_config')||'null');
+  var saved=JSON.parse(localStorage.getItem('ah_owner_config_v2')||'null');
   if(saved){
     if(saved.pin)C.pin=String(saved.pin);
     if(saved.theme)C.theme=saved.theme;
@@ -367,13 +408,14 @@ try{
     if(saved.spacing)C.spacing=saved.spacing;
     if(saved.ep)C.ep=saved.ep;
     if(saved.jc)C.jc=saved.jc;
+    if(Array.isArray(saved.members) && saved.members.length)C.members=saved.members;
   }
 }catch(e){}
 
 function saveOwnerCfg(){
   try{
-    localStorage.setItem('ah_owner_config',JSON.stringify({
-      pin:C.pin,theme:C.theme,brand:C.brand,font:C.font,style:C.style,spacing:C.spacing,ep:C.ep,jc:C.jc
+    localStorage.setItem('ah_owner_config_v2',JSON.stringify({
+      pin:C.pin,theme:C.theme,brand:C.brand,font:C.font,style:C.style,spacing:C.spacing,ep:C.ep,jc:C.jc,members:C.members
     }));
   }catch(e){}
 }
@@ -551,9 +593,39 @@ function rProps(){
     return '<div class="pc">'+(ad.img?'<img src="'+ad.img+'">':'')+'<div style="padding:11px"><b style="font-size:14px;display:block">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div><p style="font-size:12px;color:var(--mu);margin:5px 0">'+ad.desc+'</p></div></div>';
   }).join('');
 }
+function rMembers(){
+  $('membersContainer').innerHTML=C.members.map(function(m,idx){
+    return '<div class="mcard"><div class="r"><b>'+(idx+1)+'. '+m.name+'</b><span style="color:var(--a2);font-weight:700">'+(m.role||'ممبر')+'</span></div><div style="color:var(--mu);margin-top:3px">فون: <span dir="ltr">'+(m.phone||'---')+'</span></div><div style="color:var(--mu);margin-top:2px">'+(m.area||'')+'</div></div>';
+  }).join('');
+}
 
-$('mS').onclick=function(){st.m='srv';$('sS').classList.remove('h');$('rS').classList.add('h');$('mS').className='t on';$('mR').className='t';up();};
-$('mR').onclick=function(){st.m='re';$('rS').classList.remove('h');$('sS').classList.add('h');$('mR').className='t on';$('mS').className='t';up();};
+$('addMemberBtn').onclick=function(){
+  var nm=$('memName').value.trim();
+  var ph=$('memPhone').value.trim();
+  var rl=$('memRole').value.trim()||'ممبر (2,000 روپے)';
+  var ar=$('memArea').value.trim()||'سیالکوٹ';
+  if(!nm || !ph)return ts("ممبر کا نام اور فون نمبر درج کریں۔",1);
+  C.members.push({name:nm,phone:ph,role:rl,area:ar});
+  saveOwnerCfg();
+  rMembers();
+  $('memName').value='';$('memPhone').value='';$('memRole').value='';$('memArea').value='';
+  ts("نیا ممبر شامل ہو گیا!",0);
+};
+
+function switchTab(mode){
+  st.m=mode;
+  $('sS').classList.toggle('h', mode!=='srv');
+  $('rS').classList.toggle('h', mode!=='re');
+  $('mSec').classList.toggle('h', mode!=='mem');
+  $('mS').className='t'+(mode==='srv'?' on':'');
+  $('mR').className='t'+(mode==='re'?' on':'');
+  $('mM').className='t'+(mode==='mem'?' on':'');
+  up();
+}
+
+$('mS').onclick=function(){switchTab('srv');};
+$('mR').onclick=function(){switchTab('re');};
+$('mM').onclick=function(){switchTab('mem');};
 ['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
 $('cpM').onclick=function(){cp(mg());};
 $('cpE').onclick=function(){cp(C.ep);};
@@ -563,11 +635,12 @@ $('bF').onsubmit=function(e){
   if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);
   window.open(up(),'_blank');
 };
-$('nS').onclick=function(){(st.m==='srv'?$('sS'):$('rS')).scrollIntoView({behavior:'smooth'});};
+$('nS').onclick=function(){switchTab('srv');$('sS').scrollIntoView({behavior:'smooth'});};
+$('nM').onclick=function(){switchTab('mem');$('mSec').scrollIntoView({behavior:'smooth'});};
 $('nB').onclick=function(){$('bS').scrollIntoView({behavior:'smooth'});};
 
 applyAllVisuals();
-rC();rS();rR();rProps();up();
+rC();rS();rR();rProps();rMembers();up();
 })();
 </script>
 </body>
