@@ -39,8 +39,9 @@ body[data-theme="mountains"]{--bg:linear-gradient(180deg,#1e293b 0%,#334155 55%,
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.h{display:none!important}.w{max-width:540px;margin:0 auto;padding:0 12px;position:relative;z-index:2}
 .hd{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--bd)}.r{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .bt{border:none;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.br{background:var(--acc);color:var(--at)}.bd{background:var(--c2);border:1px solid var(--bd)}.bg{background:#25D366;color:#05140a;font-weight:800}.ba{background:var(--a2);color:#171105;font-weight:800}.b-red{background:#dc2626;color:#fff}
-.inst-btn{background:var(--acc);color:var(--at);border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.inst-done-badge{background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+.inst-btn{display:inline-flex;align-items:center;gap:4px;background:var(--acc);color:var(--at);border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.inst-mini-ico{width:14px;height:14px;border-radius:3px;display:inline-block;flex-shrink:0}
+.inst-done-badge{background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap}
 .bx{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-top:12px}
 .tb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;margin-top:12px}
 .t{padding:8px 4px;border-radius:8px;border:none;background:none;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}.t.on{background:var(--acc);color:var(--at)}
@@ -68,10 +69,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .mem-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .atabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:10px 0 6px}
 .hd-brand-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
-.hd-logo{width:92px;height:36px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
+.hd-logo{width:76px;height:32px;border-radius:6px;border:1px solid var(--bd);background:#050505;display:block;flex-shrink:0}
 .hd-title-box{min-width:0;flex:1}
-.hd-title-main{font-size:10.5px;font-weight:800;line-height:1.2;display:block;white-space:normal;word-break:break-word}
-.hd-title-sub{font-size:9.5px;color:var(--a2);font-weight:700;line-height:1.25;display:block;white-space:normal}
+.hd-title-main{font-size:10px;font-weight:800;line-height:1.15;display:block;white-space:normal;word-break:break-word}
+.hd-title-sub{font-size:9px;color:var(--a2);font-weight:700;line-height:1.2;display:block;white-space:normal}
 .hero-logo{width:300px;max-width:92vw;height:auto;border-radius:12px;border:1px solid var(--bd);background:#050505;display:inline-block;margin-bottom:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .splash-logo{width:320px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 .qr-panel{background:var(--inp);border:1px dashed var(--acc);border-radius:12px;padding:12px;margin-top:10px;text-align:center}
@@ -122,8 +123,8 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
     <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
       <select id="langSel" class="mini-sel"><option value="ur">اردو</option><option value="en">EN</option><option value="zh">中文</option><option value="da">DA</option><option value="ar">عربي</option><option value="es">ES</option><option value="fr">FR</option></select>
       <button id="aB" type="button" class="bt bd">⚙️</button>
-      <button id="topInstallBtn" type="button" class="inst-btn">Install</button>
-      <span id="installedToPhoneBadge" class="inst-done-badge h">Installed to phone</span>
+      <button id="topInstallBtn" type="button" class="inst-btn"><svg class="inst-mini-ico" viewBox="0 0 660 245" aria-hidden="true"><use href="#ahLogoFull"></use></svg><span>Install</span></button>
+      <span id="installedToPhoneBadge" class="inst-done-badge h">Installed</span>
     </div>
   </div>
 </header>
@@ -334,7 +335,7 @@ function memberWelcomeMsg(m){return "Welcome to the ALL Home Customer Services M
 function openMemberWa(m){window.open("https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(memberWelcomeMsg(m)),"_blank","noopener");}
 function populate100Themes(){var sel=$('theme100Sel');if(!sel)return;sel.innerHTML='';for(var i=1;i<=100;i++){var op=document.createElement('option');op.value=String(i);op.textContent='Theme #'+(i<10?'00'+i:i<100?'0'+i:i);if(i===C.theme100)op.selected=true;sel.appendChild(op);}}
 function apply100AndAlpha(){var n=Math.max(1,Math.min(100,parseInt(C.theme100,10)||1));if(n>1){var h=((n-1)*37)%360;document.documentElement.style.setProperty('--acc','hsl('+h+',70%,54%)');document.documentElement.style.setProperty('--a2','hsl('+h+',85%,76%)');document.documentElement.style.setProperty('--bd','hsl('+h+',42%,32%)');document.documentElement.style.setProperty('--at','#0b0906');}document.documentElement.style.setProperty('--alpha-font',C.alphaFont);document.documentElement.style.setProperty('--alpha-style',C.alphaStyle);document.documentElement.style.setProperty('--alpha-spacing',C.alphaSpacing);document.documentElement.style.setProperty('--alpha-transform',C.alphaCase);}
-function setInstalledState(done){try{localStorage.setItem('ah_installed',done?'1':'0');}catch(e){}if(done){$('topInstallBtn').classList.add('h');$('installedToPhoneBadge').classList.remove('h');}else{$('topInstallBtn').classList.remove('h');$('installedToPhoneBadge').classList.add('h');}}
+function setInstalledState(done){try{localStorage.setItem('ah_installed',done?'1':'0');}catch(e){}if(done){$('installedToPhoneBadge').classList.remove('h');}else{$('installedToPhoneBadge').classList.add('h');}}
 function buildAppIconDataUrl(){var c=document.createElement('canvas');c.width=192;c.height=192;var ctx=c.getContext('2d');ctx.fillStyle='#050505';ctx.fillRect(0,0,192,192);ctx.strokeStyle='#d9161e';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(26,86);ctx.lineTo(96,28);ctx.lineTo(166,86);ctx.stroke();ctx.fillStyle='#d9161e';ctx.fillRect(52,74,88,66);ctx.fillStyle='#ffffff';ctx.font='bold 24px Georgia,serif';ctx.textAlign='center';ctx.fillText('ALL',96,112);ctx.font='italic bold 13px Georgia,serif';ctx.fillText('HOME',96,130);ctx.fillStyle='#f3d26b';ctx.font='bold 11px sans-serif';ctx.fillText('SERVICES',96,162);return c.toDataURL('image/png');}
 function setupPwaManifest(){try{var iconUrl=buildAppIconDataUrl();var manifest={name:'ALL Home Customer Services',short_name:'ALL Home',start_url:window.location.href,display:'standalone',background_color:'#050505',theme_color:'#d4af37',icons:[{src:iconUrl,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};var mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});var mLink=document.createElement('link');mLink.rel='manifest';mLink.href=URL.createObjectURL(mBlob);document.head.appendChild(mLink);var aIcon=document.createElement('link');aIcon.rel='apple-touch-icon';aIcon.href=iconUrl;document.head.appendChild(aIcon);if('serviceWorker' in navigator && window.location.protocol.indexOf('http')===0){var swCode="self.addEventListener('install',function(e){self.skipWaiting();});self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});self.addEventListener('fetch',function(e){e.respondWith(fetch(e.request).catch(function(){return caches.match(e.request);}));});";var swBlob=new Blob([swCode],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});}}catch(e){}}
 setupPwaManifest();
@@ -360,6 +361,8 @@ function triggerAppInstall(){
     deferredPrompt=null;
     p.prompt();
     p.userChoice.then(function(){ts("ALL Home Customer Services انسٹال اور ڈاؤن لوڈ ہو گئی!",0);}).catch(function(){ts("ALL Home Customer Services ڈاؤن لوڈ ہو گئی!",0);});
+  }else if(window.location.protocol==='file:'){
+    ts("فائل ڈاؤن لوڈ ہو گئی؛ آئیکن بنانے کے لیے ایپ کا لائیو لنک Chrome/Safari میں کھول کر 'Add to Home screen' دبائیں۔",0);
   }else{
     ts("ALL Home Customer Services ڈاؤن لوڈ ہو گئی؛ ہوم اسکرین آئیکن کے لیے مینو سے 'Add to Home screen' چنیں۔",0);
   }
