@@ -23,9 +23,6 @@ body[data-theme="mountains"]{--bg:linear-gradient(180deg,#1e293b 0%,#334155 55%,
 .front-clock-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--c2);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin-top:10px}
 .front-clock-time{font-size:15px;font-weight:800;color:var(--a2);letter-spacing:.5px}
 .front-clock-date{font-size:12px;font-weight:700;color:var(--tx)}
-.scene-sky-clock{position:absolute;top:58px;right:12px;background:rgba(4,15,28,.72);border:1px solid rgba(186,230,253,.4);border-radius:12px;padding:6px 12px;text-align:center;backdrop-filter:blur(4px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.scene-sky-clock .t-now{font-size:16px;font-weight:800;color:#e0f2fe;letter-spacing:.6px;display:block}
-.scene-sky-clock .d-now{font-size:10px;color:#7dd3fc;display:block}
 .scene-mountains{position:fixed;left:0;right:0;bottom:78px;height:140px;opacity:.48;pointer-events:none}
 .scene-ocean{position:fixed;left:0;right:0;bottom:0;height:115px;background:linear-gradient(180deg,rgba(14,116,144,.25) 0%,rgba(6,78,108,.68) 100%);border-top:1px solid rgba(125,211,252,.28);overflow:hidden;pointer-events:none}
 .ocean-wave{position:absolute;left:-20%;width:140%;height:26px;border-radius:50%;background:rgba(186,230,253,.14);animation:waveDrift 6s ease-in-out infinite alternate}
@@ -343,12 +340,7 @@ function setupPwaManifest(){try{var iconUrl=buildAppIconDataUrl();var manifest={
 setupPwaManifest();
 var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});window.addEventListener('appinstalled',function(){setInstalledState(true);});
 if((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || localStorage.getItem('ah_installed')==='1')setInstalledState(true);
-function triggerAppInstall(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(){deferredPrompt=null;setInstalledState(true);ts("ALL Home Customer Services فون کی ہوم اسکرین پر انسٹال ہو گئی!",0);});
-    return;
-  }
+function downloadAppHtmlFile(){
   var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});
   var url=URL.createObjectURL(blob);
@@ -359,8 +351,18 @@ function triggerAppInstall(){
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(url);},1200);
+}
+function triggerAppInstall(){
+  downloadAppHtmlFile();
   setInstalledState(true);
-  ts("فائل ڈاؤن لوڈ ہو گئی؛ فون میں آئیکن بنانے کے لیے براؤزر مینو سے 'Add to Home screen' دبائیں۔",0);
+  if(deferredPrompt){
+    var p=deferredPrompt;
+    deferredPrompt=null;
+    p.prompt();
+    p.userChoice.then(function(){ts("ALL Home Customer Services انسٹال اور ڈاؤن لوڈ ہو گئی!",0);}).catch(function(){ts("ALL Home Customer Services ڈاؤن لوڈ ہو گئی!",0);});
+  }else{
+    ts("ALL Home Customer Services ڈاؤن لوڈ ہو گئی؛ ہوم اسکرین آئیکن کے لیے مینو سے 'Add to Home screen' چنیں۔",0);
+  }
 }
 $('topInstallBtn').onclick=triggerAppInstall;
 function drawQR(canvas,text){if(!canvas)return;var ctx=canvas.getContext('2d'),sz=canvas.width;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,sz,sz);var mod=25,mg=2,tot=mod+mg*2,cell=Math.floor(sz/tot),off=Math.floor((sz-cell*tot)/2);function isF(r,c){return (r<7&&c<7)||(r<7&&c>=mod-7)||(r>=mod-7&&c<7);}function box(r0,c0){for(var r=0;r<7;r++)for(var c=0;c<7;c++){var b=(r===0||r===6||c===0||c===6),ct=(r>=2&&r<=4&&c>=2&&c<=4);ctx.fillStyle=(b||ct)?'#111111':'#ffffff';ctx.fillRect(off+(c0+c)*cell,off+(r0+r)*cell,cell,cell);}}var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}for(var r=0;r<mod;r++)for(var c=0;c<mod;c++){if(isF(r,c))continue;var bit=((h>>>((r*7+c)%24))^(r*13+c*29+text.length*3))&1;ctx.fillStyle=bit?'#111111':'#ffffff';ctx.fillRect(off+(mg+c)*cell,off+(mg+r)*cell,cell,cell);}box(mg,mg);box(mg,mg+mod-7);box(mg+mod-7,mg);}
@@ -383,22 +385,17 @@ function formatPakistanTimeDate(){
   }
   return {timeText:timeText,dateText:dateText};
 }
-function updateFrontAndLiveClock(){
+function updateFrontClock(){
   var dt=formatPakistanTimeDate();
   if($('frontClockTime'))$('frontClockTime').textContent='🕒 '+dt.timeText;
   if($('frontClockDate'))$('frontClockDate').textContent='📅 '+dt.dateText;
-  var el=$('liveClockBadge');
-  if(el)el.innerHTML='<span class="t-now">'+dt.timeText+'</span><span class="d-now">'+dt.dateText+'</span>';
 }
-updateFrontAndLiveClock();
-setInterval(updateFrontAndLiveClock,1000);
+updateFrontClock();
+clockTimer=setInterval(updateFrontClock,1000);
 function renderFx(){
   var l=$('fxLayer');l.innerHTML='';
-  if(clockTimer){clearInterval(clockTimer);clockTimer=null;}
   if(st.theme==='rawzah')return;
   if(st.theme==='livetime'||st.theme==='oceanbirds'||st.theme==='mountains'){
-    var clk=document.createElement('div');clk.id='liveClockBadge';clk.className='scene-sky-clock';l.appendChild(clk);
-    updateFrontAndLiveClock();clockTimer=setInterval(updateFrontAndLiveClock,1000);
     var mtn=document.createElement('svg');mtn.className='scene-mountains';mtn.setAttribute('viewBox','0 0 800 180');mtn.setAttribute('preserveAspectRatio','none');
     mtn.innerHTML='<polygon points="0,180 140,55 290,180" fill="#0f293a"/><polygon points="210,180 410,35 610,180" fill="#13384d"/><polygon points="510,180 680,68 800,180" fill="#0c2230"/>';
     l.appendChild(mtn);
