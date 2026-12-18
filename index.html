@@ -166,13 +166,14 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   <p id="heroSub" style="font-size:12px;color:var(--mu)">گھروں کی تمام سہولیات، رئیل اسٹیٹ اور سیل/خرید کے ایڈز اب ایک کلک پر؛ سروس یا ایڈ چنیں۔</p>
 </section>
 <div class="tb">
-  <button id="mS" type="button" class="t on">🛠️ ہوم سروسز</button>
-  <button id="mR" type="button" class="t">🏠 رئیل اسٹیٹ</button>
+  <button id="mS" type="button" class="t on">🛠️ سروسز فولڈر</button>
+  <button id="mR" type="button" class="t">🏠 پراپرٹی فولڈر</button>
   <button id="mM" type="button" class="t">👑 ممبرشپ</button>
 </div>
 
-<section id="sS" style="margin-top:12px">
-  <div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span><span id="srvStepTitle">1. سروس منتخب کریں</span></div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">1 منتخب</span></div>
+<!-- 1. الگ سروسز فولڈر -->
+<section id="sS" class="bx" style="margin-top:12px">
+  <div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span><span id="srvStepTitle">1. سروسز فولڈر — سروس منتخب کریں</span></div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">1 منتخب</span></div>
   <div id="cs" class="ps"></div>
   <div id="gd" class="g2"></div>
   <div id="elecFolderBox" class="sub-folder-box">
@@ -188,24 +189,9 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </div>
 </section>
 
-<!-- رئیل اسٹیٹ سے باہر علیحدہ سیل ایڈز فولڈر (LCD، TV، اسپیکر، موبائل، موٹر سائیکل و دیگر اشیاء سیل) -->
-<section id="outsideSaleFolder" class="bx sale-out-box">
-  <div class="r" style="margin-bottom:6px">
-    <div class="h3" style="margin:0"><span class="bar"></span><span>📺 سیل ایڈز فولڈر (رئیل اسٹیٹ سے باہر — LCD / TV / اشیاء)</span></div>
-    <button id="jumpOutsideSaleBtn" type="button" class="bt ba">+ سیل ایڈ لگائیں</button>
-  </div>
-  <p style="font-size:11px;color:var(--mu)">لوگوں کی چیزیں بیچنے کے لیے رئیل اسٹیٹ سے الگ فولڈر: LCD، TV، اسپیکر، موبائل، گاڑی، موٹر سائیکل اور دیگر اشیاء کے ایڈز یہاں دیکھیے اور لگوائیے۔</p>
-  <div class="ps" style="margin-top:8px;margin-bottom:0">
-    <button type="button" class="p outside-cat-btn on" data-outcat="all">📂 سب سیل اشیاء</button>
-    <button type="button" class="p outside-cat-btn" data-outcat="electronics">📺 LCD / TV / الیکٹرانکس</button>
-    <button type="button" class="p outside-cat-btn" data-outcat="vehicles">🏍️ گاڑی / موٹر سائیکل</button>
-    <button type="button" class="p outside-cat-btn" data-outcat="other_sale">📦 دیگر چیزیں سیل</button>
-  </div>
-  <div id="outsideSaleList"></div>
-</section>
-
+<!-- 2. الگ پراپرٹی فولڈر -->
 <section id="rS" class="bx h">
-  <div class="r" style="margin-bottom:6px"><div class="h3" style="margin:0"><span class="bar"></span><span id="reStepTitle">1. پراپرٹی / رئیل اسٹیٹ</span></div><button id="tAdForm" type="button" class="bt ba">+ اپنا ایڈ لگوائیں</button></div>
+  <div class="r" style="margin-bottom:6px"><div class="h3" style="margin:0"><span class="bar"></span><span id="reStepTitle">1. پراپرٹی فولڈر / رئیل اسٹیٹ</span></div><button id="tAdForm" type="button" class="bt ba">+ اپنا ایڈ لگوائیں</button></div>
   <div id="rP" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"></div>
   <div id="rFeeNote" class="fee-box">ایڈ فیس: <b>500 روپے</b> (سیل ہو یا خرید/ریکوائرمنٹ، ہر ایڈ کی فیس 500 روپے — <b>رحمان جنجوعہ</b>) | خریدنے والے پر کوئی فیس نہیں</div>
   <div class="g2"><div><label class="l">پراپرٹی / چیز کی قسم</label><select id="rT" class="f"><option value="گھر">گھر</option><option value="پلاٹ">پلاٹ</option><option value="فلیٹ / پورشن">فلیٹ / پورشن</option><option value="دکان / کمرشل">دکان / کمرشل</option><option value="الیکٹرانکس (TV / LCD / Speaker / Mobile)">الیکٹرانکس (TV / LCD / Speaker / Mobile)</option><option value="موٹر سائیکل / گاڑی">موٹر سائیکل / گاڑی</option><option value="دیگر اشیاء">دیگر اشیاء</option></select></div><div><label class="l">رقبہ / ماڈل / تفصیل</label><input id="rZ" placeholder="5 مرلہ یا ماڈل / سائز" class="f"></div></div>
@@ -253,20 +239,33 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </div>
 
   <div style="margin-top:14px">
-    <div class="h3"><span class="bar"></span><span id="propListTitle">پراپرٹی اور سیل ایڈز فولڈرز + سرچ</span></div>
+    <div class="h3"><span class="bar"></span><span id="propListTitle">پراپرٹی فولڈر + سرچ</span></div>
     <div id="reFolderTabs" class="ps">
-      <button type="button" class="p on" data-folder="all">📂 سب فولڈرز</button>
+      <button type="button" class="p on" data-folder="all">📂 سب پراپرٹی</button>
       <button type="button" class="p" data-folder="sell">🏠 فروخت فولڈر</button>
       <button type="button" class="p" data-folder="buy">🔑 خرید / ڈیمانڈ</button>
       <button type="button" class="p" data-folder="rent_out">📋 کرایہ پر دینا</button>
       <button type="button" class="p" data-folder="rent_in">🏡 کرایہ پر لینا / ڈیمانڈ</button>
-      <button type="button" class="p" data-folder="electronics">📺 الیکٹرانکس (TV/LCD/Speaker/Mobile)</button>
-      <button type="button" class="p" data-folder="vehicles">🏍️ گاڑی / موٹر سائیکل</button>
-      <button type="button" class="p" data-folder="other_sale">📦 دیگر چیزیں سیل</button>
     </div>
-    <input id="propSearchInp" placeholder="🔍 TV، LCD، اسپیکر، موبائل، موٹر سائیکل، گھر، قیمت یا واٹس ایپ نمبر سرچ کریں..." class="f">
+    <input id="propSearchInp" placeholder="🔍 گھر، پلاٹ، کرایہ، قیمت یا واٹس ایپ نمبر سرچ کریں..." class="f">
     <div id="propList"></div>
   </div>
+</section>
+
+<!-- 3. الگ دیگر چیزیں سیل فولڈر (رئیل اسٹیٹ سے باہر — LCD، TV، اسپیکر، موبائل، موٹر سائیکل و دیگر اشیاء سیل) -->
+<section id="outsideSaleFolder" class="bx sale-out-box">
+  <div class="r" style="margin-bottom:6px">
+    <div class="h3" style="margin:0"><span class="bar"></span><span>📦 دیگر چیزیں سیل فولڈر (رئیل اسٹیٹ سے باہر — LCD / TV / اشیاء)</span></div>
+    <button id="jumpOutsideSaleBtn" type="button" class="bt ba">+ سیل ایڈ لگائیں</button>
+  </div>
+  <p style="font-size:11px;color:var(--mu)">لوگوں کی چیزیں بیچنے کے لیے پراپرٹی / رئیل اسٹیٹ سے الگ فولڈر: LCD، TV، اسپیکر، موبائل، گاڑی، موٹر سائیکل اور دیگر اشیاء کے ایڈز یہاں دیکھیے اور لگوائیے۔</p>
+  <div class="ps" style="margin-top:8px;margin-bottom:0">
+    <button type="button" class="p outside-cat-btn on" data-outcat="all">📂 سب سیل اشیاء</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="electronics">📺 LCD / TV / الیکٹرانکس</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="vehicles">🏍️ گاڑی / موٹر سائیکل</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="other_sale">📦 دیگر چیزیں سیل</button>
+  </div>
+  <div id="outsideSaleList"></div>
 </section>
 
 <section id="memS" class="bx h" style="border-color:var(--acc)">
@@ -440,13 +439,13 @@ try{var savedBuyers=JSON.parse(localStorage.getItem('ah_buyer_reqs')||'null');if
 function saveProps(){try{localStorage.setItem('ah_props_v2',JSON.stringify(C.props.slice(0,150)));}catch(e){}}
 function saveBuyers(){try{localStorage.setItem('ah_buyer_reqs',JSON.stringify(buyerRequests.slice(0,200)));}catch(e){}}
 var I18N={
-ur:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to the ALL Home Customer Services",heroS:"گھروں کی تمام سہولیات، رئیل اسٹیٹ اور سیل/خرید کے ایڈز اب ایک کلک پر؛ سروس یا ایڈ چنیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"پراپرٹی اور سیل ایڈز فولڈرز + سرچ",bookT:"2. بکنگ کی تفصیلات",payT:"EasyPaisa اور JazzCash",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
-en:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Complete Home, Property & Sale Ads",heroT:"Welcome to the ALL Home Customer Services",heroS:"All home facilities, real estate and sale ads in one click; pick a service or ad.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Property & Real Estate",addAdBtn:"+ Post Ad",propListT:"Property & Sale Folders + Search",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"selected"},
-zh:{dir:"ltr",brand:"ALL Home Customer Services",sub:"家庭服务、房产与买卖广告",heroT:"Welcome to the ALL Home Customer Services",heroS:"一站式家庭设施、房产与买卖广告，选择服务或广告。",tabS:"🛠️ 家庭服务",tabR:"🏠 房产",tabM:"👑 会员",srvStep:"1. 选择服务",reStep:"1. 房产与广告",addAdBtn:"+ 发布广告",propListT:"现有房源与广告",bookT:"2. 预约信息",payT:"EasyPaisa 与 JazzCash",navS:"服务",navB:"预约",suf:"已选"},
-da:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Hjemmeservice, Ejendomme & Salg",heroT:"Welcome to the ALL Home Customer Services",heroS:"Alle hjemmefaciliteter, ejendomme og salgsannoncer med ét klik.",tabS:"🛠️ Hjemmeservice",tabR:"🏠 Ejendomme",tabM:"👑 Medlemskab",srvStep:"1. Vælg service",reStep:"1. Ejendomme & Salg",addAdBtn:"+ Indryk annonce",propListT:"Aktuelle annoncer",bookT:"2. Bookingdetaljer",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"valgt"},
-ar:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم لخدمات العملاء والعقارات",heroT:"Welcome to the ALL Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات وإعلانات البيع بنقرة واحدة.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات والإعلانات",addAdBtn:"+ أضف إعلانك",propListT:"الإعلانات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",suf:"محدد"},
-es:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Servicios del Hogar, Propiedades y Ventas",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilidades del hogar, bienes raíces y anuncios de venta en un clic.",tabS:"🛠️ Servicios",tabR:"🏠 Bienes Raíces",tabM:"👑 Membresía",srvStep:"1. Seleccionar servicio",reStep:"1. Propiedades y Ventas",addAdBtn:"+ Publicar",propListT:"Anuncios disponibles",bookT:"2. Reserva",payT:"EasyPaisa y JazzCash",navS:"Servicios",navB:"Reserva",suf:"seleccionados"},
-fr:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Services Maison, Immobilier et Ventes",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilités maison, immobilier et annonces de vente en un clic.",tabS:"🛠️ Services",tabR:"🏠 Immobilier",tabM:"👑 Adhésion",srvStep:"1. Choisir service",reStep:"1. Immobilier et Ventes",addAdBtn:"+ Publier",propListT:"Annonces disponibles",bookT:"2. Réservation",payT:"EasyPaisa et JazzCash",navS:"Services",navB:"Réserver",suf:"sélectionnés"}};
+ur:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to the ALL Home Customer Services",heroS:"گھروں کی تمام سہولیات، رئیل اسٹیٹ اور سیل/خرید کے ایڈز اب ایک کلک پر؛ سروس یا ایڈ چنیں۔",tabS:"🛠️ سروسز فولڈر",tabR:"🏠 پراپرٹی فولڈر",tabM:"👑 ممبرشپ",srvStep:"1. سروسز فولڈر — سروس منتخب کریں",reStep:"1. پراپرٹی فولڈر / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"پراپرٹی فولڈر + سرچ",bookT:"2. بکنگ کی تفصیلات",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
+en:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Complete Home, Property & Sale Ads",heroT:"Welcome to the ALL Home Customer Services",heroS:"All home facilities, real estate and sale ads in one click; pick a service or ad.",tabS:"🛠️ Services Folder",tabR:"🏠 Property Folder",tabM:"👑 Membership",srvStep:"1. Services Folder — Select Service",reStep:"1. Property Folder / Real Estate",addAdBtn:"+ Post Ad",propListT:"Property Folder + Search",bookT:"2. Booking Details",navS:"Services",navB:"Booking",suf:"selected"},
+zh:{dir:"ltr",brand:"ALL Home Customer Services",sub:"家庭服务、房产与买卖广告",heroT:"Welcome to the ALL Home Customer Services",heroS:"一站式家庭设施、房产与买卖广告，选择服务或广告。",tabS:"🛠️ 服务文件夹",tabR:"🏠 房产文件夹",tabM:"👑 会员",srvStep:"1. 服务文件夹 — 选择服务",reStep:"1. 房产文件夹",addAdBtn:"+ 发布广告",propListT:"现有房源",bookT:"2. 预约信息",navS:"服务",navB:"预约",suf:"已选"},
+da:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Hjemmeservice, Ejendomme & Salg",heroT:"Welcome to the ALL Home Customer Services",heroS:"Alle hjemmefaciliteter, ejendomme og salgsannoncer med ét klik.",tabS:"🛠️ Servicemappe",tabR:"🏠 Ejendomsmappe",tabM:"👑 Medlemskab",srvStep:"1. Servicemappe — Vælg service",reStep:"1. Ejendomsmappe",addAdBtn:"+ Indryk annonce",propListT:"Aktuelle annoncer",bookT:"2. Bookingdetaljer",navS:"Services",navB:"Booking",suf:"valgt"},
+ar:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم لخدمات العملاء والعقارات",heroT:"Welcome to the ALL Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات وإعلانات البيع بنقرة واحدة.",tabS:"🛠️ مجلد الخدمات",tabR:"🏠 مجلد العقارات",tabM:"👑 العضوية",srvStep:"1. مجلد الخدمات — اختر الخدمة",reStep:"1. مجلد العقارات",addAdBtn:"+ أضف إعلانك",propListT:"الإعلانات المتاحة",bookT:"2. تفاصيل الحجز",navS:"الخدمات",navB:"الحجز",suf:"محدد"},
+es:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Servicios del Hogar, Propiedades y Ventas",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilidades del hogar, bienes raíces y anuncios de venta en un clic.",tabS:"🛠️ Carpeta Servicios",tabR:"🏠 Carpeta Propiedades",tabM:"👑 Membresía",srvStep:"1. Carpeta Servicios — Seleccionar",reStep:"1. Carpeta Propiedades",addAdBtn:"+ Publicar",propListT:"Anuncios disponibles",bookT:"2. Reserva",navS:"Servicios",navB:"Reserva",suf:"seleccionados"},
+fr:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Services Maison, Immobilier et Ventes",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilités maison, immobilier et annonces de vente en un clic.",tabS:"🛠️ Dossier Services",tabR:"🏠 Dossier Immobilier",tabM:"👑 Adhésion",srvStep:"1. Dossier Services — Choisir",reStep:"1. Dossier Immobilier",addAdBtn:"+ Publier",propListT:"Annonces disponibles",bookT:"2. Réservation",navS:"Services",navB:"Réserver",suf:"sélectionnés"}};
 var SUB_EN={"سولر سروس":"Solar Service","یو پی ایس سروس":"UPS Service","کیمرہ سروس":"Camera Service"};
 var st={m:"srv",c:"all",s:new Set(["elec"]),subSrv:new Set(),r:"ro",folder:"all",propQuery:"",lang:"ur",theme:"antique",msgLang:"ur"},members=[];
 function loadMembers(){try{members=JSON.parse(localStorage.getItem('ah_members')||'[]');if(!Array.isArray(members))members=[];}catch(e){members=[];}}
@@ -545,7 +544,7 @@ function renderFx(){
   for(var i=0;i<10;i++){var el=document.createElement('span');el.className='fx-item';el.textContent=sym;el.style.left=(i*10+3)+'%';el.style.fontSize=(14+(i%3)*4)+'px';el.style.animationDuration=(10+i)+'s';el.style.animationDelay=(i*0.9)+'s';if(st.theme==='heart')el.style.color='#fb7185';l.appendChild(el);}
 }
 function applyTheme(){document.body.setAttribute('data-theme',st.theme||'antique');if($('themeSel'))$('themeSel').value=st.theme||'antique';if($('liveThemeSel')&&['livetime','oceanbirds','mountains'].indexOf(st.theme)>-1)$('liveThemeSel').value=st.theme;apply100AndAlpha();renderFx();}
-function applyLang(){var t=Lx(),bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;updateSelectCount();}
+function applyLang(){var t=Lx(),bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;updateSelectCount();}
 function selectedServicesList(mode){
   var isEn=(mode==='en');
   var base=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return isEn?(z.enN||z.n):z.n;});
@@ -682,13 +681,14 @@ $('jumpOutsideSaleBtn').onclick=function(){
 
 function rProps(){
   var list=C.props.filter(function(ad){
+    if(OUTSIDE_CATS.indexOf(ad.folder)>-1)return false;
     if(st.folder!=='all' && ad.folder!==st.folder)return false;
     if(!st.propQuery)return true;
     var hay=[(ad.tag||''),(ad.title||''),(ad.price||''),(ad.desc||''),(ad.wa||''),(ad.payer||''),(ad.stamp||'')].join(' ').toLowerCase();
     return hay.indexOf(st.propQuery)>-1;
   });
   list=list.slice().sort(function(a,b){return (b.solved?1:0)-(a.solved?1:0);});
-  if(!list.length){$('propList').innerHTML='<div class="fee-box" style="text-align:center">اس فولڈر یا سرچ کے مطابق کوئی اشتہار / چیز نہیں ملی۔</div>';rOutsideSale();return;}
+  if(!list.length){$('propList').innerHTML='<div class="fee-box" style="text-align:center">اس پراپرٹی فولڈر یا سرچ کے مطابق کوئی اشتہار نہیں ملا۔</div>';rOutsideSale();return;}
   $('propList').innerHTML=list.map(function(ad,idx){return buildAdCardHtml(ad,idx);}).join('');
   rOutsideSale();
 }
