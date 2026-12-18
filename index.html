@@ -54,7 +54,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .c{display:flex;align-items:flex-start;gap:8px;text-align:right;width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer}.c.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .k{width:18px;height:18px;border-radius:50%;border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:transparent}.c.on .k{background:var(--acc);color:var(--at)}
 .f{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:4px}.l{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-top:8px}
-.pv{background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;margin:9px 0}.pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;margin-top:4px}
+.pv{background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;margin:9px 0}.pv pre{font-family:inherit;font-size:12px;white-space:pre-wrap;margin-top:6px}
+.msg-lang-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.msg-lang-btn{padding:3px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--c2);color:var(--mu);font-size:11px;font-weight:800;cursor:pointer}
+.msg-lang-btn.on{background:var(--acc);color:var(--at);border-color:var(--acc)}
 .nv{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--card);border-top:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .nv button{background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto}.ts{border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;margin-top:10px;border:1px solid}
@@ -77,6 +80,12 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .splash-logo{width:320px;max-width:92vw;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#050505;box-shadow:0 12px 36px rgba(0,0,0,.6)}
 .qr-panel{background:var(--inp);border:1px dashed var(--acc);border-radius:12px;padding:12px;margin-top:10px;text-align:center}
 .qr-panel canvas{background:#ffffff;padding:8px;border-radius:8px;display:inline-block;margin-top:6px}
+.sub-folder-box{background:var(--c2);border:1px solid var(--acc);border-radius:12px;padding:10px;margin-top:10px}
+.sub-folder-grid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+@media(min-width:500px){.sub-folder-grid{grid-template-columns:repeat(3,1fr)}}
+.sub-srv-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:9px;border:1px solid var(--bd);background:var(--inp);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
+.sub-srv-btn.on{background:var(--acc);color:var(--at);border-color:var(--acc)}
+.ad-stamp{font-size:11px;color:var(--a2);font-weight:700;margin-top:4px}
 </style></head><body data-theme="antique">
 <div id="fxLayer"></div>
 
@@ -146,7 +155,22 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   <button id="mM" type="button" class="t">👑 ممبرشپ</button>
 </div>
 
-<section id="sS" style="margin-top:12px"><div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span><span id="srvStepTitle">1. سروس منتخب کریں</span></div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">1 منتخب</span></div><div id="cs" class="ps"></div><div id="gd" class="g2"></div></section>
+<section id="sS" style="margin-top:12px">
+  <div class="r" style="margin-bottom:8px"><div class="h3" style="margin:0"><span class="bar"></span><span id="srvStepTitle">1. سروس منتخب کریں</span></div><span id="cB" style="font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">1 منتخب</span></div>
+  <div id="cs" class="ps"></div>
+  <div id="gd" class="g2"></div>
+  <div id="elecFolderBox" class="sub-folder-box">
+    <div class="r">
+      <b style="font-size:13px;color:var(--a2)">📁 الیکٹریشن فولڈر — اندرونی سروسز</b>
+      <span style="font-size:10px;color:var(--mu)">سولر • یو پی ایس • کیمرہ</span>
+    </div>
+    <div class="sub-folder-grid">
+      <button type="button" class="sub-srv-btn" data-sub="سولر سروس">☀️ سولر سروس</button>
+      <button type="button" class="sub-srv-btn" data-sub="یو پی ایس سروس">🔋 یو پی ایس سروس</button>
+      <button type="button" class="sub-srv-btn" data-sub="کیمرہ سروس">📷 کیمرہ سروس</button>
+    </div>
+  </div>
+</section>
 
 <section id="rS" class="bx h">
   <div class="r" style="margin-bottom:6px"><div class="h3" style="margin:0"><span class="bar"></span><span id="reStepTitle">1. پراپرٹی / رئیل اسٹیٹ</span></div><button id="tAdForm" type="button" class="bt ba">+ اپنا ایڈ لگوائیں</button></div>
@@ -156,17 +180,22 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   <label class="l">بجٹ / ڈیمانڈ / کرایہ آمدن</label><input id="rB" placeholder="مثلاً 1.15 کروڑ یا 35,000 کرایہ" class="f">
 
   <div id="adBox" class="bx h" style="border-color:var(--acc);background:var(--c2)">
-    <div class="h3" style="color:var(--a2)"><span class="bar"></span>اپنا گھر / پراپرٹی اشتہار لگوائیں</div>
-    <label class="l">پیسے بھیجنے والے کا مکمل نام *</label><input id="adPayer" placeholder="مثلاً: محمد علی" class="f">
-    <label class="l">اشتہار کی قسم *</label><select id="adCat" class="f"><option value="rent_out" data-fee="500">گھر کرائے پر دینا (500 روپے)</option><option value="rent_in" data-fee="500">گھر کرایہ پر لینا (500 روپے)</option><option value="sell" data-fee="1000">پراپرٹی فروخت (1,000 روپے)</option><option value="buy" data-fee="1000">پراپرٹی خرید (1,000 روپے)</option></select>
+    <div class="h3" style="color:var(--a2)"><span class="bar"></span>اپنا گھر / پراپرٹی اشتہار یا ڈیمانڈ لگوائیں</div>
+    <label class="l">پیسے بھیجنے والے / کسٹمر کا مکمل نام *</label><input id="adPayer" placeholder="مثلاً: محمد علی" class="f">
+    <label class="l">کسٹمر کا اپنا واٹس ایپ نمبر (جہاں لنک/میسج جائے گا) *</label><input id="adWa" type="tel" dir="ltr" placeholder="923001234567" class="f">
+    <label class="l">اشتہار / ڈیمانڈ کی قسم *</label><select id="adCat" class="f"><option value="rent_out" data-fee="500">گھر کرائے پر دینا (500 روپے)</option><option value="rent_in" data-fee="500">گھر کرایہ پر لینا / ڈیمانڈ (500 روپے)</option><option value="sell" data-fee="1000">پراپرٹی فروخت (1,000 روپے)</option><option value="buy" data-fee="1000">پراپرٹی خرید / ڈیمانڈ (1,000 روپے)</option></select>
     <div id="adFeeBadge" class="fee-box">مطلوبہ فیس: <b>500 روپے</b> — <b>رحمان جنجوعہ (Rehman Janjua)</b></div>
-    <label class="l">عنوان *</label><input id="adTitle" placeholder="مثلاً: 5 مرلہ ڈبل اسٹوری گھر" class="f">
-    <label class="l">قیمت / کرایہ *</label><input id="adPrice" placeholder="مثلاً: قیمت 1.20 کروڑ / کرایہ 32,000" class="f">
+    <label class="l">عنوان / ڈیمانڈ *</label><input id="adTitle" placeholder="مثلاً: 5 مرلہ ڈبل اسٹوری گھر یا 5 مرلہ گھر کی ڈیمانڈ" class="f">
+    <label class="l">قیمت / کرایہ / بجٹ *</label><input id="adPrice" placeholder="مثلاً: قیمت 1.20 کروڑ / کرایہ 32,000" class="f">
     <label class="l">گھر کی تصاویر (فون سے)</label><input id="adImgs" type="file" accept="image/*" multiple class="f">
     <div id="adImgNames" style="font-size:11px;color:var(--mu);margin-top:4px">کوئی تصویر منتخب نہیں</div>
-    <label class="l">ویڈیو کا لنک (یوٹیوب / فیس بک)</label><input id="adVid" type="url" dir="ltr" placeholder="https://..." class="f">
+    <label class="l">ویڈیو یا تصویر کا لنک (یوٹیوب / فیس بک / ڈرائیو)</label><input id="adVid" type="url" dir="ltr" placeholder="https://..." class="f">
     <label class="l">مکمل تفصیل / لوکیشن *</label><textarea id="adDesc" rows="2" class="f"></textarea>
-    <button id="subAd" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">💬 واٹس ایپ پر اشتہار و فیس ریکویسٹ بھیجیں</button>
+    <button id="subAd" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">💬 ایڈمن اور کسٹمر واٹس ایپ پر اشتہار/ڈیمانڈ بھیجیں</button>
+    <div id="adShareActions" class="h" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <a id="adOwnerWaBtn" href="#" target="_blank" rel="noopener" class="bt ba" style="text-align:center;padding:8px">📲 کسٹمر کے واٹس ایپ پر بھیجیں</a>
+      <a id="adAdminWaBtn" href="#" target="_blank" rel="noopener" class="bt bg" style="text-align:center;padding:8px">💬 ایڈمن واٹس ایپ پر بھیجیں</a>
+    </div>
   </div>
 
   <div style="margin-top:14px"><div class="h3"><span class="bar"></span><span id="propListTitle">موجودہ گھروں اور پراپرٹی کی لسٹ</span></div><div id="propList"></div></div>
@@ -195,7 +224,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
   </div>
 </section>
 
-<section id="bS" class="bx"><div class="h3"><span class="bar"></span><span id="bookTitle">2. بکنگ کی تفصیلات</span></div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل نمبر *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد (500 روپے فیس)</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div></div><div id="urgFeeNote" class="fee-box">فوری سروس فیس: <b>500 روپے</b> (<b>رحمان جنجوعہ</b>)</div><label class="l">مکمل پتہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ سمری:</span><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div><pre id="mP"></pre></div><button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ پر بکنگ ریکویسٹ بھیجیں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><b>آپ کی بکنگ تفصیل واٹس ایپ کے لیے تیار کر دی گئی ہے۔</b></div></form></section>
+<section id="bS" class="bx"><div class="h3"><span class="bar"></span><span id="bookTitle">2. بکنگ کی تفصیلات</span></div><form id="bF" novalidate><label class="l">آپ کا نام *</label><input id="cN" placeholder="محمد علی" class="f"><div class="g2"><div><label class="l">موبائل نمبر *</label><input id="cP" type="tel" dir="ltr" placeholder="0300-1234567" class="f"></div><div><label class="l">مناسب وقت</label><select id="vT" class="f"><option value="فوری / جلد از جلد">فوری / جلد از جلد (500 روپے فیس)</option><option value="صبح (9 سے 12 بجے)">صبح (9 سے 12 بجے)</option><option value="دوپہر (12 سے 4 بجے)">دوپہر (12 سے 4 بجے)</option><option value="شام (4 سے 8 بجے)">شام (4 سے 8 بجے)</option></select></div></div><div id="urgFeeNote" class="fee-box">فوری سروس فیس: <b>500 روپے</b> (<b>رحمان جنجوعہ</b>)</div><label class="l">مکمل پتہ *</label><input id="cA" placeholder="مکان نمبر، گلی، محلہ، شہر" class="f"><label class="l">مزید تفصیل</label><textarea id="cD" rows="2" class="f"></textarea><div class="pv"><div class="r" style="font-size:12px"><span style="color:var(--mu)">بکنگ سمری:</span><div class="msg-lang-bar"><button id="msgLangEnBtn" type="button" class="msg-lang-btn">English</button><button id="msgLangUrBtn" type="button" class="msg-lang-btn on">Urdu</button><button id="cpM" type="button" style="background:none;border:none;color:var(--a2);font-weight:700;cursor:pointer">کاپی</button></div></div><pre id="mP"></pre></div><button type="submit" class="bt bg" style="width:100%;padding:11px;font-size:14px">💬 واٹس ایپ پر بکنگ ریکویسٹ بھیجیں</button><div id="wR" class="h" style="margin-top:8px;padding:9px;border-radius:9px;background:#14532d59;border:1px solid #15803d;text-align:center"><b>آپ کی بکنگ تفصیل واٹس ایپ کے لیے تیار کر دی گئی ہے۔</b></div></form></section>
 
 <section class="bx">
   <div class="h3"><span class="bar"></span><span id="payTitle">ایزی پیسہ اور جاز کیش</span></div>
@@ -308,7 +337,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 (function(){
 var $=function(i){return document.getElementById(i);};
 var C={adminWa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",holder:"رحمان جنجوعہ (Rehman Janjua)",scriptUrl:"",pin:"1234",theme100:1,brandAlpha:"ALL Home Customer Services",alphaFont:"Georgia,'Times New Roman',serif",alphaStyle:"italic",alphaSpacing:"1.2px",alphaCase:"none",
-sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",d:"رنگ و روغن اور عام مرمت"}],
+sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",enN:"Electrician",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",enN:"Plumber",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",enN:"Carpenter",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",enN:"Welder",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",enN:"Mason",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",enN:"Labor",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",enN:"AC & Appliances",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",enN:"Paint & Repair",d:"رنگ و روغن اور عام مرمت"}],
 props:[{tag:"برائے فروخت (کرایہ جاری)",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"}]};
 var I18N={
 ur:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to the ALL Home Customer Services",heroS:"گھروں کی تمام سہولیات اور رئیل اسٹیٹ اب ایک کلک پر؛ سروس یا پراپرٹی چنیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"موجودہ گھروں اور پراپرٹی کی لسٹ",bookT:"2. بکنگ کی تفصیلات",payT:"ایزی پیسہ اور جاز کیش",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
@@ -318,19 +347,22 @@ da:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Hjemmeservice & Ejendomme"
 ar:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم لخدمات العملاء",heroT:"Welcome to the ALL Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات بنقرة واحدة؛ اختر خدمة أو عقارًا.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات",addAdBtn:"+ أضف إعلانك",propListT:"العقارات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",suf:"محدد"},
 es:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Servicios del Hogar y Propiedades",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilidades del hogar y bienes raíces en un clic; elige servicio o propiedad.",tabS:"🛠️ Servicios",tabR:"🏠 Bienes Raíces",tabM:"👑 Membresía",srvStep:"1. Seleccionar servicio",reStep:"1. Bienes raíces",addAdBtn:"+ Publicar",propListT:"Propiedades disponibles",bookT:"2. Reserva",payT:"EasyPaisa y JazzCash",navS:"Servicios",navB:"Reserva",suf:"seleccionados"},
 fr:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Services Maison et Immobilier",heroT:"Welcome to the ALL Home Customer Services",heroS:"Facilités maison et immobilier en un clic; choisissez un service ou un bien.",tabS:"🛠️ Services",tabR:"🏠 Immobilier",tabM:"👑 Adhésion",srvStep:"1. Choisir service",reStep:"1. Immobilier",addAdBtn:"+ Publier",propListT:"Biens disponibles",bookT:"2. Réservation",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Réserver",suf:"sélectionnés"}};
-var st={m:"srv",c:"all",s:new Set(["elec"]),r:"ro",lang:"ur",theme:"antique"},members=[];
+var SUB_EN={"سولر سروس":"Solar Service","یو پی ایس سروس":"UPS Service","کیمرہ سروس":"Camera Service"};
+var st={m:"srv",c:"all",s:new Set(["elec"]),subSrv:new Set(),r:"ro",lang:"ur",theme:"antique",msgLang:"ur"},members=[];
 function loadMembers(){try{members=JSON.parse(localStorage.getItem('ah_members')||'[]');if(!Array.isArray(members))members=[];}catch(e){members=[];}}
 function saveMembers(){try{localStorage.setItem('ah_members',JSON.stringify(members));}catch(e){}}
 loadMembers();
 function saveCfg(){try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc,scriptUrl:C.scriptUrl,theme:st.theme,pin:C.pin,theme100:C.theme100,brandAlpha:C.brandAlpha,alphaFont:C.alphaFont,alphaStyle:C.alphaStyle,alphaSpacing:C.alphaSpacing,alphaCase:C.alphaCase}));}catch(e){}}
 try{var x=JSON.parse(localStorage.getItem('ah_cfg')||'null');if(x){if(x.ep)C.ep=x.ep;if(x.jc)C.jc=x.jc;if(x.scriptUrl)C.scriptUrl=x.scriptUrl;if(x.theme)st.theme=x.theme;if(x.pin)C.pin=String(x.pin);if(x.theme100)C.theme100=parseInt(x.theme100,10)||1;if(x.brandAlpha)C.brandAlpha=x.brandAlpha;if(x.alphaFont)C.alphaFont=x.alphaFont;if(x.alphaStyle)C.alphaStyle=x.alphaStyle;if(x.alphaSpacing)C.alphaSpacing=x.alphaSpacing;if(x.alphaCase)C.alphaCase=x.alphaCase;}}catch(e){}
 var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
-var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا",fee:500},{id:"ri",n:"🏡 گھر کرایہ پر لینا",fee:500},{id:"sl",n:"🏠 پراپرٹی فروخت",fee:1000},{id:"by",n:"🔑 پراپرٹی خرید",fee:1000}];
+var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا",enN:"Rent Out House",fee:500},{id:"ri",n:"🏡 گھر کرایہ پر لینا",enN:"Rent In House",fee:500},{id:"sl",n:"🏠 پراپرٹی فروخت",enN:"Sell Property",fee:1000},{id:"by",n:"🔑 پراپرٹی خرید",enN:"Buy Property",fee:1000}];
 function todayStr(){return new Date().toISOString().slice(0,10);}
+function currentDateTimeStamp(){var dt=formatPakistanTimeDate();return dt.dateText+' | '+dt.timeText;}
 function addOneYear(ds){var d=ds?new Date(ds):new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
 function cleanPhone(p){var n=String(p||'').replace(/\D/g,'');if(n.startsWith('0'))n='92'+n.slice(1);return n;}
 function getMemStatus(m){if(m.status==='pending')return 'pending';if(m.expiryDate && m.expiryDate<todayStr())return 'expired';return 'approved';}
 function openAdminWa(msg){window.open("https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(msg),"_blank","noopener");}
+function openTargetWa(phone,msg){var cpPh=cleanPhone(phone);if(!cpPh)return ts("درست واٹس ایپ نمبر درج کریں۔",1);window.open("https://wa.me/"+cpPh+"?text="+encodeURIComponent(msg),"_blank","noopener");}
 function memberWelcomeMsg(m){return "Welcome to the ALL Home Customer Services Membership. Membership No: "+(m.memNo||'-')+", Name: "+m.name+(m.house?", House No: "+m.house:"")+", Phone: "+m.phone+", Address: "+m.addr+".";}
 function openMemberWa(m){window.open("https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(memberWelcomeMsg(m)),"_blank","noopener");}
 function populate100Themes(){var sel=$('theme100Sel');if(!sel)return;sel.innerHTML='';for(var i=1;i<=100;i++){var op=document.createElement('option');op.value=String(i);op.textContent='Theme #'+(i<10?'00'+i:i<100?'0'+i:i);if(i===C.theme100)op.selected=true;sel.appendChild(op);}}
@@ -412,17 +444,41 @@ function renderFx(){
   for(var i=0;i<10;i++){var el=document.createElement('span');el.className='fx-item';el.textContent=sym;el.style.left=(i*10+3)+'%';el.style.fontSize=(14+(i%3)*4)+'px';el.style.animationDuration=(10+i)+'s';el.style.animationDelay=(i*0.9)+'s';if(st.theme==='heart')el.style.color='#fb7185';l.appendChild(el);}
 }
 function applyTheme(){document.body.setAttribute('data-theme',st.theme||'antique');if($('themeSel'))$('themeSel').value=st.theme||'antique';if($('liveThemeSel')&&['livetime','oceanbirds','mountains'].indexOf(st.theme)>-1)$('liveThemeSel').value=st.theme;apply100AndAlpha();renderFx();}
-function applyLang(){var t=Lx(),bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;$('cB').textContent=st.s.size+" "+t.suf;}
-function mg(){var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();if(st.m==='srv'){var s=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return z.n;}).join('، ')||"---";return (C.brandAlpha||"ALL Home Customer Services")+"\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "رئیل اسٹیٹ ("+(C.brandAlpha||"ALL Home Customer Services")+")\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a;}
-function up(){$('urgFeeNote').classList.toggle('h',$('vT').value.indexOf("فوری")!==0);$('mP').textContent=mg();}
+function applyLang(){var t=Lx(),bLabel=C.brandAlpha||t.brand;document.documentElement.lang=st.lang;document.documentElement.dir=t.dir;$('brandName').textContent=bLabel;$('brandSub').textContent=t.sub;$('heroTitle').textContent=t.heroT;$('heroSub').textContent=t.heroS;$('mS').textContent=t.tabS;$('mR').textContent=t.tabR;$('mM').textContent=t.tabM;$('srvStepTitle').textContent=t.srvStep;$('reStepTitle').textContent=t.reStep;$('tAdForm').textContent=t.addAdBtn;$('propListTitle').textContent=t.propListT;$('bookTitle').textContent=t.bookT;$('payTitle').textContent=t.payT;$('navSrv').textContent=t.navS;$('navBook').textContent=t.navB;updateSelectCount();}
+function selectedServicesList(mode){
+  var isEn=(mode==='en');
+  var base=C.sv.filter(function(z){return st.s.has(z.id);}).map(function(z){return isEn?(z.enN||z.n):z.n;});
+  var subs=Array.from(st.subSrv).map(function(s){return isEn?(SUB_EN[s]||s):s;});
+  return base.concat(subs);
+}
+function updateSelectCount(){var tot=st.s.size+st.subSrv.size;$('cB').textContent=tot+" "+Lx().suf;}
+function syncMsgLangButtons(){if($('msgLangEnBtn'))$('msgLangEnBtn').classList.toggle('on',st.msgLang==='en');if($('msgLangUrBtn'))$('msgLangUrBtn').classList.toggle('on',st.msgLang==='ur');if($('mP'))$('mP').dir=(st.msgLang==='en')?'ltr':'rtl';}
+function mg(){
+  var n=$('cN').value.trim()||"---",p=$('cP').value.trim()||"---",a=$('cA').value.trim()||"---",t=$('vT').value,d=$('cD').value.trim();
+  var brand=C.brandAlpha||"ALL Home Customer Services";
+  if(st.msgLang==='en'){
+    var timeMapEn={"فوری / جلد از جلد":"Urgent / ASAP (500 PKR Fee)","صبح (9 سے 12 بجے)":"Morning (9 AM - 12 PM)","دوپہر (12 سے 4 بجے)":"Afternoon (12 PM - 4 PM)","شام (4 سے 8 بجے)":"Evening (4 PM - 8 PM)"};
+    var tEn=timeMapEn[t]||t;
+    if(st.m==='srv'){
+      var sEn=selectedServicesList('en').join(', ')||"---";
+      return brand+"\n• Service: "+sEn+"\n• Time: "+tEn+"\n• Name: "+n+"\n• Phone: "+p+"\n• Address: "+a+(d?"\n• Details: "+d:"");
+    }
+    var poEn=RP.find(function(z){return z.id===st.r;})||RP[0];
+    return "Real Estate ("+brand+")\n• Purpose: "+poEn.enN+" ("+poEn.fee+" PKR)\n• Type: "+$('rT').value+"\n• Area: "+($('rZ').value.trim()||"---")+"\n• Budget: "+($('rB').value.trim()||"---")+"\n• Name: "+n+"\n• Phone: "+p+"\n• Address: "+a+(d?"\n• Details: "+d:"");
+  }
+  if(st.m==='srv'){var s=selectedServicesList('ur').join('، ')||"---";return brand+"\n• سروس: "+s+"\n• وقت: "+t+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");}
+  var po=RP.find(function(z){return z.id===st.r;})||RP[0];return "رئیل اسٹیٹ ("+brand+")\n• مقصد: "+po.n+" ("+po.fee+" روپے)\n• قسم: "+$('rT').value+"\n• رقبہ: "+($('rZ').value.trim()||"---")+"\n• بجٹ: "+($('rB').value.trim()||"---")+"\n• نام: "+n+"\n• فون: "+p+"\n• پتہ: "+a+(d?"\n• تفصیل: "+d:"");
+}
+function up(){syncMsgLangButtons();$('urgFeeNote').classList.toggle('h',$('vT').value.indexOf("فوری")!==0);$('mP').textContent=mg();}
 function rC(){var el=$('cs');el.innerHTML='';CT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='p'+(st.c===k.id?' on':'');b.textContent=k.n;b.onclick=function(){st.c=k.id;rC();rS();};el.appendChild(b);});}
-function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:var(--mu)">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();$('cB').textContent=st.s.size+" "+Lx().suf;up();};g.appendChild(b);});}
+function rS(){var g=$('gd');g.innerHTML='';(st.c==='all'?C.sv:C.sv.filter(function(z){return z.c===st.c;})).forEach(function(z){var on=st.s.has(z.id),b=document.createElement('button');b.type='button';b.className='c'+(on?' on':'');b.innerHTML='<span style="font-size:20px">'+z.i+'</span><div style="flex:1"><div class="r"><b style="font-size:13px">'+z.n+'</b><span class="k">✓</span></div><div style="font-size:11px;color:var(--mu)">'+z.d+'</div></div>';b.onclick=function(){st.s.has(z.id)?st.s.delete(z.id):st.s.add(z.id);rS();updateSelectCount();up();};g.appendChild(b);});}
+document.querySelectorAll('.sub-srv-btn').forEach(function(btn){btn.onclick=function(){var label=this.getAttribute('data-sub');if(st.subSrv.has(label)){st.subSrv.delete(label);this.classList.remove('on');}else{st.subSrv.add(label);this.classList.add('on');}updateSelectCount();up();};});
 function rR(){var el=$('rP');el.innerHTML='';RP.forEach(function(k){var b=document.createElement('button');b.type='button';var on=st.r===k.id;b.className='bt';b.style.background=on?'var(--acc)':'var(--inp)';b.style.border='1px solid var(--bd)';b.style.color=on?'var(--at)':'var(--tx)';b.textContent=k.n;b.onclick=function(){st.r=k.id;$('rFeeNote').innerHTML=k.n+' فیس: <b>'+k.fee+' روپے</b> (<b>'+C.holder+'</b>)';rR();up();};el.appendChild(b);});}
-function rProps(){$('propList').innerHTML=C.props.map(function(ad){return '<div class="pc">'+(ad.img?'<img src="'+ad.img+'">':'')+'<div style="padding:11px"><b style="font-size:14px;display:block">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div><p style="font-size:12px;color:var(--mu);margin:5px 0">'+ad.desc+'</p></div></div>';}).join('');}
+function rProps(){$('propList').innerHTML=C.props.map(function(ad){return '<div class="pc">'+(ad.img?'<img src="'+ad.img+'">':'')+'<div style="padding:11px"><b style="font-size:14px;display:block">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div>'+(ad.stamp?'<div class="ad-stamp">🕒 '+ad.stamp+'</div>':'')+(ad.wa?'<div style="font-size:11px;color:var(--mu);margin-top:2px">📲 واٹس ایپ: <span dir="ltr">'+ad.wa+'</span></div>':'')+(ad.vid?'<div style="font-size:11px;color:var(--a2);margin-top:3px">🔗 لنک: '+ad.vid+'</div>':'')+'<p style="font-size:12px;color:var(--mu);margin:5px 0">'+ad.desc+'</p></div></div>';}).join('');}
 function md(){var s=st.m==='srv',r=st.m==='re',m=st.m==='mem';$('sS').classList.toggle('h',!s);$('rS').classList.toggle('h',!r);$('memS').classList.toggle('h',!m);$('mS').className='t'+(s?' on':'');$('mR').className='t'+(r?' on':'');$('mM').className='t'+(m?' on':'');up();}
 function rf(){$('eN').textContent=C.ep;$('memEpNum').textContent=C.ep;$('jN').textContent=C.jc;$('memJcNum').textContent=C.jc;applyTheme();applyLang();rC();rS();rR();rProps();up();}
 
-$('memAppForm').onsubmit=function(e){e.preventDefault();var nm=$('maName').value.trim(),hs=$('maHouse').value.trim(),ph=$('maPhone').value.trim(),ad=$('maAddr').value.trim(),tid=$('maTid').value.trim();if(!nm||!hs||!ph||!ad||!tid)return ts("براہ کرم نام، مکان نمبر، موبائل نمبر، پتہ اور Transaction ID درج کریں۔",1);var newId='ALL-'+String(members.length+1).padStart(3,'0');members.unshift({id:Date.now(),memNo:newId,name:nm,house:hs,phone:ph,addr:ad,tid:tid,status:'pending',joinDate:todayStr(),expiryDate:''});saveMembers();var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• فون: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid;$('maAdminWaLink').href="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);$('maDone').classList.remove('h');$('memAppForm').reset();openAdminWa(adminMsg);};
+$('memAppForm').onsubmit=function(e){e.preventDefault();var nm=$('maName').value.trim(),hs=$('maHouse').value.trim(),ph=$('maPhone').value.trim(),ad=$('maAddr').value.trim(),tid=$('maTid').value.trim();if(!nm||!hs||!ph||!ad||!tid)return ts("براہ کرم نام، مکان نمبر، موبائل نمبر، پتہ اور Transaction ID درج کریں۔",1);var newId='ALL-'+String(members.length+1).padStart(3,'0');members.unshift({id:Date.now(),memNo:newId,name:nm,house:hs,phone:ph,addr:ad,tid:tid,status:'pending',joinDate:todayStr(),expiryDate:''});saveMembers();var adminMsg="السلام علیکم! نئی ممبرشپ ریکویسٹ (Rs. 2,000)\n• تاریخ و وقت: "+currentDateTimeStamp()+"\n• ممبر کوڈ: "+newId+"\n• نام: "+nm+"\n• مکان نمبر: "+hs+"\n• فون: "+ph+"\n• پتہ: "+ad+"\n• TID: "+tid;$('maAdminWaLink').href="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(adminMsg);$('maDone').classList.remove('h');$('memAppForm').reset();openAdminWa(adminMsg);};
 
 function renderMembers(){var q=($('memSearch').value||'').trim().toLowerCase(),pend=0,act=0,exp=0;members.forEach(function(m){var s=getMemStatus(m);if(s==='pending')pend++;else if(s==='approved')act++;else exp++;});$('stTot').textContent=members.length;$('stPend').textContent=pend;$('stAct').textContent=act;$('stExp').textContent=exp;var list=members.filter(function(m){if(!q)return true;return (m.name||'').toLowerCase().indexOf(q)>-1||(m.memNo||'').toLowerCase().indexOf(q)>-1||(m.phone||'').toLowerCase().indexOf(q)>-1||(m.addr||'').toLowerCase().indexOf(q)>-1;});var box=$('memList');if(!list.length){box.innerHTML='<div style="text-align:center;font-size:12px;color:var(--mu);padding:12px">کوئی ممبر موجود نہیں۔</div>';return;}box.innerHTML=list.map(function(m){var stCode=getMemStatus(m);var bHtml=stCode==='pending'?'<span class="badge b-pend">Pending Approval</span>':stCode==='approved'?'<span class="badge b-ok">Membership Approved</span>':'<span class="badge b-exp">Expired</span>';return '<div class="mem-card"><div class="r"><b>👤 '+m.name+' ('+(m.memNo||'---')+')</b>'+bHtml+'</div><div style="color:var(--mu);margin-top:3px">📱 <span dir="ltr">'+m.phone+'</span> | 🏠 '+m.addr+'</div>'+(m.house?'<div style="font-size:11px;color:var(--mu)">مکان نمبر: '+m.house+'</div>':'')+(m.tid?'<div style="font-size:11px;color:var(--a2)">TID: '+m.tid+'</div>':'')+'<div style="font-size:11px;margin-top:2px">شروع: <b>'+(m.joinDate||'-')+'</b> | ایکسپائری: <b>'+(m.expiryDate||'---')+'</b></div><div class="mem-acts">'+(stCode==='pending'?'<button type="button" class="bt bg" onclick="window._ahApprove('+m.id+')">✅ Approve</button>':'')+'<button type="button" class="bt bd" onclick="window._ahCopy('+m.id+')">📋 Copy</button><button type="button" class="bt ba" onclick="window._ahQr('+m.id+')">📱 QR</button>'+(stCode!=='pending'?'<button type="button" class="bt br" onclick="window._ahRenew('+m.id+')">🔄 Renew (+1 سال)</button>':'')+'<button type="button" class="bt b-red" onclick="window._ahDel('+m.id+')">🗑️ Delete</button></div></div>';}).join('');}
 
@@ -441,11 +497,33 @@ $('impJsonInp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=
 function switchAdminTab(tab){$('adminFolderPane').classList.toggle('h',tab!=='folder');$('adminAddPane').classList.toggle('h',tab!=='add');$('adminSetPane').classList.toggle('h',tab!=='set');$('atFolder').classList.toggle('on',tab==='folder');$('atAdd').classList.toggle('on',tab==='add');$('atSet').classList.toggle('on',tab==='set');if(tab==='folder')renderMembers();}
 $('atFolder').onclick=function(){switchAdminTab('folder');};$('atAdd').onclick=function(){switchAdminTab('add');};$('atSet').onclick=function(){switchAdminTab('set');};
 $('langSel').onchange=function(){st.lang=this.value;rf();};
+$('msgLangEnBtn').onclick=function(){st.msgLang='en';up();};
+$('msgLangUrBtn').onclick=function(){st.msgLang='ur';up();};
 $('mS').onclick=function(){st.m='srv';md();};$('mR').onclick=function(){st.m='re';md();};$('mM').onclick=function(){st.m='mem';md();};
 $('tAdForm').onclick=function(){$('adBox').classList.toggle('h');};
 $('adCat').onchange=function(){var f=this.options[this.selectedIndex].getAttribute('data-fee');$('adFeeBadge').innerHTML='مطلوبہ فیس: <b>'+f+' روپے</b> — <b>'+C.holder+'</b>';};
 $('adImgs').onchange=function(){$('adImgNames').textContent=this.files.length?(this.files.length+' تصاویر منتخب'):'کوئی تصویر منتخب نہیں';};
-$('subAd').onclick=function(){var p=$('adPayer').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),d=$('adDesc').value.trim();if(!p||!t||!pr||!d)return ts("نام، عنوان، قیمت اور تفصیل درج کریں۔",1);openAdminWa("السلام علیکم! نیا پراپرٹی اشتہار\n• قسم: "+sel.text+"\n• فیس: "+(sel.getAttribute('data-fee')||'500')+" روپے\n• نام: "+p+"\n• عنوان: "+t+"\n• قیمت: "+pr+"\n• تفصیل: "+d);};
+$('subAd').onclick=function(){
+  var p=$('adPayer').value.trim(),wa=$('adWa').value.trim(),sel=$('adCat').options[$('adCat').selectedIndex],t=$('adTitle').value.trim(),pr=$('adPrice').value.trim(),vid=$('adVid').value.trim(),d=$('adDesc').value.trim();
+  if(!p||!wa||!t||!pr||!d)return ts("نام، واٹس ایپ نمبر، عنوان، قیمت اور تفصیل درج کریں۔",1);
+  var stamp=currentDateTimeStamp();
+  var fee=sel.getAttribute('data-fee')||'500';
+  var files=$('adImgs').files;
+  var previewImg=C.props[0]&&C.props[0].img?C.props[0].img:"";
+  var msg="السلام علیکم! نیا پراپرٹی اشتہار / ڈیمانڈ\n• تاریخ و وقت: "+stamp+"\n• قسم: "+sel.text+"\n• فیس: "+fee+" روپے\n• نام: "+p+"\n• کسٹمر واٹس ایپ: "+wa+"\n• عنوان: "+t+"\n• قیمت / بجٹ: "+pr+(vid?"\n• لنک: "+vid:"")+"\n• تفصیل: "+d;
+  C.props.unshift({tag:sel.text,title:t,price:pr,desc:d,img:previewImg,stamp:stamp,wa:wa,vid:vid});
+  rProps();
+  $('adShareActions').classList.remove('h');
+  $('adOwnerWaBtn').href="https://wa.me/"+cleanPhone(wa)+"?text="+encodeURIComponent(msg);
+  $('adAdminWaBtn').href="https://wa.me/"+C.adminWa+"?text="+encodeURIComponent(msg);
+  if(files && files.length){
+    var rd=new FileReader();
+    rd.onload=function(){C.props[0].img=rd.result;rProps();};
+    rd.readAsDataURL(files[0]);
+  }
+  openTargetWa(wa,msg);
+  setTimeout(function(){openAdminWa(msg);},600);
+};
 ['cN','cP','vT','cA','cD','rT','rZ','rB'].forEach(function(id){$(id).oninput=up;$(id).onchange=up;});
 $('cpM').onclick=function(){cp(mg());};$('cpE').onclick=function(){cp(C.ep);};$('cpJ').onclick=function(){cp(C.jc);};
 $('bF').onsubmit=function(e){e.preventDefault();if(!$('cN').value.trim()||!$('cP').value.trim()||!$('cA').value.trim())return ts("نام، فون اور پتہ درج کریں۔",1);up();$('wR').classList.remove('h');openAdminWa(mg());};
