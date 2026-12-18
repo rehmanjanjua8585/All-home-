@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>آل ہوم کسٹمر سروسز — ALL Home Customer Services</title>
 <meta name="theme-color" content="#d4af37">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ALL Home Customer Services">
@@ -19,6 +20,9 @@ body[data-theme="mountains"]{--bg:linear-gradient(180deg,#1e293b 0%,#334155 55%,
 .styled-alpha{font-family:var(--alpha-font);font-style:var(--alpha-style);font-weight:var(--alpha-weight);letter-spacing:var(--alpha-spacing);text-transform:var(--alpha-transform)}
 #fxLayer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}body[data-theme="rawzah"] #fxLayer{display:none!important}
 .fx-item{position:absolute;bottom:-30px;opacity:0;animation:fxRise linear infinite}@keyframes fxRise{0%{transform:translateY(0);opacity:0}20%{opacity:.35}100%{transform:translateY(-105vh);opacity:0}}
+.front-clock-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--c2);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin-top:10px}
+.front-clock-time{font-size:15px;font-weight:800;color:var(--a2);letter-spacing:.5px}
+.front-clock-date{font-size:12px;font-weight:700;color:var(--tx)}
 .scene-sky-clock{position:absolute;top:58px;right:12px;background:rgba(4,15,28,.72);border:1px solid rgba(186,230,253,.4);border-radius:12px;padding:6px 12px;text-align:center;backdrop-filter:blur(4px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .scene-sky-clock .t-now{font-size:16px;font-weight:800;color:#e0f2fe;letter-spacing:.6px;display:block}
 .scene-sky-clock .d-now{font-size:10px;color:#7dd3fc;display:block}
@@ -128,6 +132,10 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 </header>
 
 <main class="w">
+<div id="frontClockBar" class="front-clock-strip" aria-label="لائیو گھڑی اور تاریخ">
+  <span id="frontClockTime" class="front-clock-time" dir="ltr">🕒 --:--:-- PKT</span>
+  <span id="frontClockDate" class="front-clock-date">📅 ---</span>
+</div>
 <div id="ts" class="ts h"></div>
 <section class="bx" style="text-align:center;border-color:var(--acc)">
   <svg class="hero-logo" viewBox="0 0 660 245" role="img" aria-label="ALL Home Customer Services"><use href="#ahLogoFull"></use></svg>
@@ -330,9 +338,17 @@ function openMemberWa(m){window.open("https://wa.me/"+cleanPhone(m.phone)+"?text
 function populate100Themes(){var sel=$('theme100Sel');if(!sel)return;sel.innerHTML='';for(var i=1;i<=100;i++){var op=document.createElement('option');op.value=String(i);op.textContent='Theme #'+(i<10?'00'+i:i<100?'0'+i:i);if(i===C.theme100)op.selected=true;sel.appendChild(op);}}
 function apply100AndAlpha(){var n=Math.max(1,Math.min(100,parseInt(C.theme100,10)||1));if(n>1){var h=((n-1)*37)%360;document.documentElement.style.setProperty('--acc','hsl('+h+',70%,54%)');document.documentElement.style.setProperty('--a2','hsl('+h+',85%,76%)');document.documentElement.style.setProperty('--bd','hsl('+h+',42%,32%)');document.documentElement.style.setProperty('--at','#0b0906');}document.documentElement.style.setProperty('--alpha-font',C.alphaFont);document.documentElement.style.setProperty('--alpha-style',C.alphaStyle);document.documentElement.style.setProperty('--alpha-spacing',C.alphaSpacing);document.documentElement.style.setProperty('--alpha-transform',C.alphaCase);}
 function setInstalledState(done){try{localStorage.setItem('ah_installed',done?'1':'0');}catch(e){}if(done){$('topInstallBtn').classList.add('h');$('installedToPhoneBadge').classList.remove('h');}else{$('topInstallBtn').classList.remove('h');$('installedToPhoneBadge').classList.add('h');}}
+function buildAppIconDataUrl(){var c=document.createElement('canvas');c.width=192;c.height=192;var ctx=c.getContext('2d');ctx.fillStyle='#050505';ctx.fillRect(0,0,192,192);ctx.strokeStyle='#d9161e';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(26,86);ctx.lineTo(96,28);ctx.lineTo(166,86);ctx.stroke();ctx.fillStyle='#d9161e';ctx.fillRect(52,74,88,66);ctx.fillStyle='#ffffff';ctx.font='bold 24px Georgia,serif';ctx.textAlign='center';ctx.fillText('ALL',96,112);ctx.font='italic bold 13px Georgia,serif';ctx.fillText('HOME',96,130);ctx.fillStyle='#f3d26b';ctx.font='bold 11px sans-serif';ctx.fillText('SERVICES',96,162);return c.toDataURL('image/png');}
+function setupPwaManifest(){try{var iconUrl=buildAppIconDataUrl();var manifest={name:'ALL Home Customer Services',short_name:'ALL Home',start_url:window.location.href,display:'standalone',background_color:'#050505',theme_color:'#d4af37',icons:[{src:iconUrl,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};var mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});var mLink=document.createElement('link');mLink.rel='manifest';mLink.href=URL.createObjectURL(mBlob);document.head.appendChild(mLink);var aIcon=document.createElement('link');aIcon.rel='apple-touch-icon';aIcon.href=iconUrl;document.head.appendChild(aIcon);if('serviceWorker' in navigator && window.location.protocol.indexOf('http')===0){var swCode="self.addEventListener('install',function(e){self.skipWaiting();});self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});self.addEventListener('fetch',function(e){e.respondWith(fetch(e.request).catch(function(){return caches.match(e.request);}));});";var swBlob=new Blob([swCode],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});}}catch(e){}}
+setupPwaManifest();
 var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});window.addEventListener('appinstalled',function(){setInstalledState(true);});
 if((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || localStorage.getItem('ah_installed')==='1')setInstalledState(true);
 function triggerAppInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){deferredPrompt=null;setInstalledState(true);ts("ALL Home Customer Services فون کی ہوم اسکرین پر انسٹال ہو گئی!",0);});
+    return;
+  }
   var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});
   var url=URL.createObjectURL(blob);
@@ -343,29 +359,46 @@ function triggerAppInstall(){
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(url);},1200);
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(){deferredPrompt=null;setInstalledState(true);ts("ALL Home Customer Services install ho gayi!",0);});
-  }else{
-    setInstalledState(true);
-    ts("ALL Home Customer Services install/download ho gayi!",0);
-  }
+  setInstalledState(true);
+  ts("فائل ڈاؤن لوڈ ہو گئی؛ فون میں آئیکن بنانے کے لیے براؤزر مینو سے 'Add to Home screen' دبائیں۔",0);
 }
 $('topInstallBtn').onclick=triggerAppInstall;
 function drawQR(canvas,text){if(!canvas)return;var ctx=canvas.getContext('2d'),sz=canvas.width;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,sz,sz);var mod=25,mg=2,tot=mod+mg*2,cell=Math.floor(sz/tot),off=Math.floor((sz-cell*tot)/2);function isF(r,c){return (r<7&&c<7)||(r<7&&c>=mod-7)||(r>=mod-7&&c<7);}function box(r0,c0){for(var r=0;r<7;r++)for(var c=0;c<7;c++){var b=(r===0||r===6||c===0||c===6),ct=(r>=2&&r<=4&&c>=2&&c<=4);ctx.fillStyle=(b||ct)?'#111111':'#ffffff';ctx.fillRect(off+(c0+c)*cell,off+(r0+r)*cell,cell,cell);}}var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}for(var r=0;r<mod;r++)for(var c=0;c<mod;c++){if(isF(r,c))continue;var bit=((h>>>((r*7+c)%24))^(r*13+c*29+text.length*3))&1;ctx.fillStyle=bit?'#111111':'#ffffff';ctx.fillRect(off+(mg+c)*cell,off+(mg+r)*cell,cell,cell);}box(mg,mg);box(mg,mg+mod-7);box(mg+mod-7,mg);}
 function showLatestQR(m){if(!m)return;$('latestMemQrBox').classList.remove('h');$('latestMemQrTxt').textContent=memberWelcomeMsg(m);drawQR($('latestMemCanvas'),memberWelcomeMsg(m));$('latestMemWaLink').href="https://wa.me/"+cleanPhone(m.phone)+"?text="+encodeURIComponent(memberWelcomeMsg(m));$('latestMemPngBtn').onclick=function(){var a=document.createElement('a');a.download="ALLHome-QR-"+(m.memNo||'member')+".png";a.href=$('latestMemCanvas').toDataURL('image/png');a.click();};}
 function Lx(){return I18N[st.lang]||I18N.ur;}
-function ts(t,er){var e=$('ts');e.textContent=t;e.style.background=er?'#7f1d1d99':'#14532d99';e.style.borderColor=er?'#dc2626':'#16a34a';e.classList.remove('h');setTimeout(function(){e.classList.add('h');},3200);}
+function ts(t,er){var e=$('ts');e.textContent=t;e.style.background=er?'#7f1d1d99':'#14532d99';e.style.borderColor=er?'#dc2626':'#16a34a';e.classList.remove('h');setTimeout(function(){e.classList.add('h');},4200);}
 function cp(v){if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){ts("کاپی ہو گیا!",0);}).catch(function(){});}
 var clockTimer=null;
-function updateLiveClockDisplay(){var el=$('liveClockBadge');if(!el)return;var now=new Date();var timeStr=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});var dateStr=now.toLocaleDateString([],{weekday:'short',year:'numeric',month:'short',day:'numeric'});el.innerHTML='<span class="t-now">'+timeStr+'</span><span class="d-now">'+dateStr+'</span>';}
+function formatPakistanTimeDate(){
+  var now=new Date();
+  var timeText,dateText;
+  try{
+    timeText=now.toLocaleTimeString('en-PK',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' PKT';
+    dateText=now.toLocaleDateString('en-PK',{timeZone:'Asia/Karachi',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  }catch(e){
+    var utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
+    var pk=new Date(utcMs+(5*3600000));
+    timeText=pk.toTimeString().slice(0,8)+' PKT';
+    dateText=pk.toDateString();
+  }
+  return {timeText:timeText,dateText:dateText};
+}
+function updateFrontAndLiveClock(){
+  var dt=formatPakistanTimeDate();
+  if($('frontClockTime'))$('frontClockTime').textContent='🕒 '+dt.timeText;
+  if($('frontClockDate'))$('frontClockDate').textContent='📅 '+dt.dateText;
+  var el=$('liveClockBadge');
+  if(el)el.innerHTML='<span class="t-now">'+dt.timeText+'</span><span class="d-now">'+dt.dateText+'</span>';
+}
+updateFrontAndLiveClock();
+setInterval(updateFrontAndLiveClock,1000);
 function renderFx(){
   var l=$('fxLayer');l.innerHTML='';
   if(clockTimer){clearInterval(clockTimer);clockTimer=null;}
   if(st.theme==='rawzah')return;
   if(st.theme==='livetime'||st.theme==='oceanbirds'||st.theme==='mountains'){
     var clk=document.createElement('div');clk.id='liveClockBadge';clk.className='scene-sky-clock';l.appendChild(clk);
-    updateLiveClockDisplay();clockTimer=setInterval(updateLiveClockDisplay,1000);
+    updateFrontAndLiveClock();clockTimer=setInterval(updateFrontAndLiveClock,1000);
     var mtn=document.createElement('svg');mtn.className='scene-mountains';mtn.setAttribute('viewBox','0 0 800 180');mtn.setAttribute('preserveAspectRatio','none');
     mtn.innerHTML='<polygon points="0,180 140,55 290,180" fill="#0f293a"/><polygon points="210,180 410,35 610,180" fill="#13384d"/><polygon points="510,180 680,68 800,180" fill="#0c2230"/>';
     l.appendChild(mtn);
