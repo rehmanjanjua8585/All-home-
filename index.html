@@ -101,6 +101,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 .sub-srv-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:9px;border:1px solid var(--bd);background:var(--inp);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
 .sub-srv-btn.on{background:var(--acc);color:var(--at);border-color:var(--acc)}
 .ad-stamp{font-size:11px;color:var(--a2);font-weight:700;margin-top:4px}
+.sale-out-box{border-color:var(--acc);background:var(--c2)}
 </style></head><body data-theme="antique">
 <div id="fxLayer"></div>
 
@@ -185,6 +186,22 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       <button type="button" class="sub-srv-btn" data-sub="کیمرہ سروس">📷 کیمرہ سروس</button>
     </div>
   </div>
+</section>
+
+<!-- رئیل اسٹیٹ سے باہر علیحدہ سیل ایڈز فولڈر (LCD، TV، اسپیکر، موبائل، موٹر سائیکل و دیگر اشیاء سیل) -->
+<section id="outsideSaleFolder" class="bx sale-out-box">
+  <div class="r" style="margin-bottom:6px">
+    <div class="h3" style="margin:0"><span class="bar"></span><span>📺 سیل ایڈز فولڈر (رئیل اسٹیٹ سے باہر — LCD / TV / اشیاء)</span></div>
+    <button id="jumpOutsideSaleBtn" type="button" class="bt ba">+ سیل ایڈ لگائیں</button>
+  </div>
+  <p style="font-size:11px;color:var(--mu)">لوگوں کی چیزیں بیچنے کے لیے رئیل اسٹیٹ سے الگ فولڈر: LCD، TV، اسپیکر، موبائل، گاڑی، موٹر سائیکل اور دیگر اشیاء کے ایڈز یہاں دیکھیے اور لگوائیے۔</p>
+  <div class="ps" style="margin-top:8px;margin-bottom:0">
+    <button type="button" class="p outside-cat-btn on" data-outcat="all">📂 سب سیل اشیاء</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="electronics">📺 LCD / TV / الیکٹرانکس</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="vehicles">🏍️ گاڑی / موٹر سائیکل</button>
+    <button type="button" class="p outside-cat-btn" data-outcat="other_sale">📦 دیگر چیزیں سیل</button>
+  </div>
+  <div id="outsideSaleList"></div>
 </section>
 
 <section id="rS" class="bx h">
@@ -402,16 +419,29 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
 (function(){
 var $=function(i){return document.getElementById(i);};
 var C={adminWa:"923216132488",ep:"0333-8744688",jc:"0321-6132488",epQr:"",jcQr:"",holder:"رحمان جنجوعہ (Rehman Janjua)",scriptUrl:"",pin:"1234",theme100:1,brandAlpha:"ALL Home Customer Services",alphaFont:"Georgia,'Times New Roman',serif",alphaStyle:"italic",alphaSpacing:"1.2px",alphaCase:"none",
-sv:[{id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",enN:"Electrician",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},{id:"plumb",c:"p",i:"🔧",n:"پلمبر",enN:"Plumber",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},{id:"carp",c:"c",i:"🪚",n:"کارپنٹر",enN:"Carpenter",d:"فرنیچر، دروازے، الماری، لکڑی"},{id:"weld",c:"c",i:"🔥",n:"ویلڈر",enN:"Welder",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},{id:"mason",c:"c",i:"🧱",n:"میسن / مستری",enN:"Mason",d:"چنائی، پلستر، ٹائل، تعمیر"},{id:"labor",c:"c",i:"👷",n:"مزدور",enN:"Labor",d:"مزدوری، صفائی، سامان منتقلی"},{id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",enN:"AC & Appliances",d:"اے سی، فریج، واشنگ مشین"},{id:"paint",c:"c",i:"🎨",n:"پینٹ و مرمت",enN:"Paint & Repair",d:"رنگ و روغن اور عام مرمت"}],
-props:[{id:1,folder:"sell",tag:"پراپرٹی فروخت",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",imgs:[{src:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",name:"house-main.jpg",uploadedAt:"Initial Listing"}],videos:[],vidLinks:[],wa:"923216132488",stamp:"",solved:false,solvedAt:""}]};
+sv:[
+  {id:"elec",c:"e",i:"⚡",n:"الیکٹریشن",enN:"Electrician",d:"بجلی، سوئچ بورڈ، یو پی ایس، وائرنگ"},
+  {id:"plumb",c:"p",i:"🔧",n:"پلمبر",enN:"Plumber",d:"پائپ لیکیج، نلکے، ٹینکی، موٹر"},
+  {id:"carp",c:"c",i:"🪚",n:"کارپنٹر",enN:"Carpenter",d:"فرنیچر، دروازے، الماری، لکڑی"},
+  {id:"weld",c:"c",i:"🔥",n:"ویلڈر",enN:"Welder",d:"گیٹ، گرل، شیڈ، ویلڈنگ"},
+  {id:"mason",c:"c",i:"🧱",n:"میسن / مستری",enN:"Mason",d:"چنائی، پلستر، ٹائل، تعمیر"},
+  {id:"labor",c:"c",i:"👷",n:"مزدور",enN:"Labor",d:"مزدوری، صفائی، سامان منتقلی"},
+  {id:"ac",c:"e",i:"❄️",n:"اے سی و اپلائنسز",enN:"AC & Appliances",d:"اے سی، فریج، واشنگ مشین"},
+  {id:"paint",c:"c",i:"🎨",n:"پینٹ و وائٹ واش",enN:"Paint & Whitewash",d:"پینٹ، وائٹ واش اور گھر کی مرمت"}
+],
+props:[
+  {id:1,folder:"sell",tag:"پراپرٹی فروخت",title:"5 مرلہ ڈبل اسٹوری گھر — کرایہ آمدن کے ساتھ",price:"قیمت: 1 کروڑ 15 لاکھ | ماہانہ کرایہ: 32,000 روپے",desc:"4 کمرے، 3 باتھ روم، بجلی و گیس میٹر نصب، بہترین رہائشی لوکیشن۔",imgs:[{src:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80",name:"house-main.jpg",uploadedAt:"Initial Listing"}],videos:[],vidLinks:[],wa:"923216132488",stamp:"",solved:false,solvedAt:""},
+  {id:2,folder:"electronics",tag:"الیکٹرانکس سیل (LCD / TV)",title:"43 انچ سمارٹ LCD / LED TV — صاف حالت میں",price:"قیمت: 42,000 روپے",desc:"HD ڈسپلے، ریموٹ اور وال بریکٹ کے ساتھ، بالکل ٹھیک کام کر رہا ہے۔",imgs:[],videos:[],vidLinks:[],wa:"923216132488",stamp:"",solved:false,solvedAt:""}
+]};
 var buyerRequests=[];
+var outCat="all";
 try{var savedProps=JSON.parse(localStorage.getItem('ah_props_v2')||'null');if(Array.isArray(savedProps)&&savedProps.length){C.props=savedProps;}}catch(e){}
 try{var savedBuyers=JSON.parse(localStorage.getItem('ah_buyer_reqs')||'null');if(Array.isArray(savedBuyers)){buyerRequests=savedBuyers;}}catch(e){}
 function saveProps(){try{localStorage.setItem('ah_props_v2',JSON.stringify(C.props.slice(0,150)));}catch(e){}}
 function saveBuyers(){try{localStorage.setItem('ah_buyer_reqs',JSON.stringify(buyerRequests.slice(0,200)));}catch(e){}}
 var I18N={
-ur:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to the ALL Home Customer Services",heroS:"گھروں کی تمام سہولیات، رئیل اسٹیٹ اور سیل/خرید کے ایڈز اب ایک کلک پر؛ سروس یا ایڈ چنیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / سیل ایڈز",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"پراپرٹی اور سیل ایڈز فولڈرز + سرچ",bookT:"2. بکنگ کی تفصیلات",payT:"ایزی پیسہ اور جاز کیش",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
-en:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Complete Home, Property & Sale Ads",heroT:"Welcome to the ALL Home Customer Services",heroS:"All home facilities, real estate and sale ads in one click; pick a service or ad.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Property & Sale Ads",addAdBtn:"+ Post Ad",propListT:"Property & Sale Folders + Search",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"selected"},
+ur:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم کسٹمر سروسز",heroT:"Welcome to the ALL Home Customer Services",heroS:"گھروں کی تمام سہولیات، رئیل اسٹیٹ اور سیل/خرید کے ایڈز اب ایک کلک پر؛ سروس یا ایڈ چنیں۔",tabS:"🛠️ ہوم سروسز",tabR:"🏠 رئیل اسٹیٹ",tabM:"👑 ممبرشپ",srvStep:"1. سروس منتخب کریں",reStep:"1. پراپرٹی / رئیل اسٹیٹ",addAdBtn:"+ اپنا ایڈ لگوائیں",propListT:"پراپرٹی اور سیل ایڈز فولڈرز + سرچ",bookT:"2. بکنگ کی تفصیلات",payT:"EasyPaisa اور JazzCash",navS:"سروسز",navB:"بکنگ",suf:"منتخب"},
+en:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Complete Home, Property & Sale Ads",heroT:"Welcome to the ALL Home Customer Services",heroS:"All home facilities, real estate and sale ads in one click; pick a service or ad.",tabS:"🛠️ Home Services",tabR:"🏠 Real Estate",tabM:"👑 Membership",srvStep:"1. Select Service",reStep:"1. Property & Real Estate",addAdBtn:"+ Post Ad",propListT:"Property & Sale Folders + Search",bookT:"2. Booking Details",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"selected"},
 zh:{dir:"ltr",brand:"ALL Home Customer Services",sub:"家庭服务、房产与买卖广告",heroT:"Welcome to the ALL Home Customer Services",heroS:"一站式家庭设施、房产与买卖广告，选择服务或广告。",tabS:"🛠️ 家庭服务",tabR:"🏠 房产",tabM:"👑 会员",srvStep:"1. 选择服务",reStep:"1. 房产与广告",addAdBtn:"+ 发布广告",propListT:"现有房源与广告",bookT:"2. 预约信息",payT:"EasyPaisa 与 JazzCash",navS:"服务",navB:"预约",suf:"已选"},
 da:{dir:"ltr",brand:"ALL Home Customer Services",sub:"Hjemmeservice, Ejendomme & Salg",heroT:"Welcome to the ALL Home Customer Services",heroS:"Alle hjemmefaciliteter, ejendomme og salgsannoncer med ét klik.",tabS:"🛠️ Hjemmeservice",tabR:"🏠 Ejendomme",tabM:"👑 Medlemskab",srvStep:"1. Vælg service",reStep:"1. Ejendomme & Salg",addAdBtn:"+ Indryk annonce",propListT:"Aktuelle annoncer",bookT:"2. Bookingdetaljer",payT:"EasyPaisa & JazzCash",navS:"Services",navB:"Booking",suf:"valgt"},
 ar:{dir:"rtl",brand:"ALL Home Customer Services",sub:"آل ہوم لخدمات العملاء والعقارات",heroT:"Welcome to the ALL Home Customer Services",heroS:"جميع التسهيلات المنزلية والعقارات وإعلانات البيع بنقرة واحدة.",tabS:"🛠️ الخدمات",tabR:"🏠 العقارات",tabM:"👑 العضوية",srvStep:"1. اختر الخدمة",reStep:"1. العقارات والإعلانات",addAdBtn:"+ أضف إعلانك",propListT:"الإعلانات المتاحة",bookT:"2. تفاصيل الحجز",payT:"إيزي بايسا وجاز كاش",navS:"الخدمات",navB:"الحجز",suf:"محدد"},
@@ -424,8 +454,9 @@ function saveMembers(){try{localStorage.setItem('ah_members',JSON.stringify(memb
 loadMembers();
 function saveCfg(){try{localStorage.setItem('ah_cfg',JSON.stringify({ep:C.ep,jc:C.jc,epQr:C.epQr,jcQr:C.jcQr,scriptUrl:C.scriptUrl,theme:st.theme,pin:C.pin,theme100:C.theme100,brandAlpha:C.brandAlpha,alphaFont:C.alphaFont,alphaStyle:C.alphaStyle,alphaSpacing:C.alphaSpacing,alphaCase:C.alphaCase}));}catch(e){}}
 try{var x=JSON.parse(localStorage.getItem('ah_cfg')||'null');if(x){if(x.ep)C.ep=x.ep;if(x.jc)C.jc=x.jc;if(x.epQr)C.epQr=x.epQr;if(x.jcQr)C.jcQr=x.jcQr;if(x.scriptUrl)C.scriptUrl=x.scriptUrl;if(x.theme)st.theme=x.theme;if(x.pin)C.pin=String(x.pin);if(x.theme100)C.theme100=parseInt(x.theme100,10)||1;if(x.brandAlpha)C.brandAlpha=x.brandAlpha;if(x.alphaFont)C.alphaFont=x.alphaFont;if(x.alphaStyle)C.alphaStyle=x.alphaStyle;if(x.alphaSpacing)C.alphaSpacing=x.alphaSpacing;if(x.alphaCase)C.alphaCase=x.alphaCase;}}catch(e){}
-var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر و مرمت"}];
+var CT=[{id:"all",n:"تمام"},{id:"e",n:"الیکٹریکل و اے سی"},{id:"p",n:"پلمبنگ"},{id:"c",n:"تعمیر، پینٹ و وائٹ واش"}];
 var RP=[{id:"ro",n:"📋 گھر کرائے پر دینا",enN:"Rent Out House",fee:500},{id:"ri",n:"🏡 گھر کرایہ پر لینا",enN:"Rent In House",fee:500},{id:"sl",n:"🏠 پراپرٹی فروخت",enN:"Sell Property",fee:500},{id:"by",n:"🔑 پراپرٹی خرید",enN:"Buy Property",fee:500}];
+var OUTSIDE_CATS=["electronics","vehicles","other_sale"];
 function todayStr(){return new Date().toISOString().slice(0,10);}
 function currentDateTimeStamp(){var dt=formatPakistanTimeDate();return dt.dateText+' | '+dt.timeText;}
 function addOneYear(ds){var d=ds?new Date(ds):new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
@@ -602,6 +633,53 @@ window._ahSendBuyerReq=function(adId){
   setTimeout(function(){openAdminWa(msg);},650);
 };
 
+function buildAdCardHtml(ad,idx){
+  var adKey=(ad.id||idx);
+  var isSolved=!!ad.solved;
+  var rawImgs=Array.isArray(ad.imgs)?ad.imgs:(ad.img?[{src:ad.img,name:'photo',uploadedAt:ad.stamp||''}]:[]);
+  var imgs=rawImgs.map(function(it){return typeof it==='string'?{src:it,name:'photo',uploadedAt:ad.stamp||''}:it;});
+  var vids=Array.isArray(ad.videos)?ad.videos.map(function(v){return typeof v==='string'?{src:v,name:'video',uploadedAt:ad.stamp||''}:v;}):[];
+  var vidLinks=Array.isArray(ad.vidLinks)?ad.vidLinks.map(function(l){return typeof l==='string'?{url:l,uploadedAt:ad.stamp||''}:l;}):[];
+  var cpNum=cleanPhone(ad.wa||C.adminWa);
+  var contactText="السلام علیکم! آپ کے اشتہار / چیز ("+ad.title+") خریدنے / رابطہ کرنے کے لیے پیغام ہے۔";
+  var thumbsHtml=imgs.length>1?'<div class="pc-thumbs">'+imgs.map(function(it){return '<img class="pc-thumb" src="'+it.src+'" alt="" title="'+(it.uploadedAt||'')+'">';}).join('')+'</div>':'';
+  var imgLogHtml=imgs.length?'<div><b>تصاویر ('+imgs.length+'):</b> '+imgs.map(function(it,i){return '#'+(i+1)+' ('+(it.name||'img')+' — '+(it.uploadedAt||ad.stamp||'')+')';}).join(' | ')+'</div>':'';
+  var vidLogHtml=(vids.length||vidLinks.length)?'<div><b>ویڈیوز ('+(vids.length+vidLinks.length)+'):</b> '+vids.map(function(v,i){return 'Video#'+(i+1)+' ('+(v.name||'vid')+' — '+(v.uploadedAt||ad.stamp||'')+')';}).concat(vidLinks.map(function(l,i){return 'Link#'+(i+1)+' ('+(l.uploadedAt||ad.stamp||'')+')';})).join(' | ')+'</div>':'';
+  var mediaLogHtml=(imgLogHtml||vidLogHtml)?'<div class="pc-media-log">'+imgLogHtml+vidLogHtml+'</div>':'';
+  var vidsHtml='';
+  if(vids.length || vidLinks.length){
+    vidsHtml='<div class="pc-vids">'+vids.map(function(v){return '<video src="'+v.src+'" controls playsinline preload="metadata"></video>';}).join('')+vidLinks.map(function(l){return '<a href="'+l.url+'" target="_blank" rel="noopener" style="font-size:11px;color:var(--a2);word-break:break-all">🎬 ویڈیو لنک ('+(l.uploadedAt||'')+'): '+l.url+'</a>';}).join('')+'</div>';
+  }
+  return '<div class="pc'+(isSolved?' solved':'')+'"><div style="padding:8px 11px;background:var(--inp);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><span class="badge '+(isSolved?'b-solved':'b-ok')+'">'+(isSolved?'✅ SOLVED':'🟢 ACTIVE')+'</span> '+(isSolved&&ad.solvedAt?'<span style="font-size:10px;color:#6ee7b7">'+ad.solvedAt+'</span>':'')+'</div><div style="display:flex;gap:5px"><button type="button" class="bt '+(isSolved?'bd':'bg')+'" onclick="window._ahToggleSolveAd('+adKey+')">'+(isSolved?'↩️ Unsolve':'✅ Solve')+'</button><button type="button" class="bt b-red" onclick="window._ahDeleteAd('+adKey+')">🗑️ Delete</button></div></div>'+(imgs[0]?'<img class="pc-hero" src="'+imgs[0].src+'" alt="">':'')+thumbsHtml+'<div style="padding:11px"><span class="badge b-ok">'+(ad.tag||'ایڈ')+'</span><b style="font-size:14px;display:block;margin-top:4px">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div>'+(ad.stamp?'<div class="ad-stamp">🕒 ایڈ اپلوڈ: '+ad.stamp+'</div>':'')+'<p style="font-size:12px;color:var(--mu);margin:5px 0;white-space:pre-line">'+ad.desc+'</p>'+(ad.wa?'<div style="font-size:11px;color:var(--mu);margin-bottom:6px">📲 ایڈ لگانے والے کا واٹس ایپ: <span dir="ltr">'+ad.wa+'</span></div>':'')+'<a href="https://wa.me/'+cpNum+'?text='+encodeURIComponent(contactText)+'" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 سیدھا ایڈ لگانے والے کے واٹس ایپ پر رابطہ کریں</a><div class="buyer-box"><b style="font-size:11px;color:var(--a2)">🛒 خریدنے کی ریکویسٹ بھیجیں (کوئی فیس نہیں — ایڈ والا + ایڈمن واٹس ایپ پر جائے گی):</b><input id="bn_'+adKey+'" placeholder="آپ کا نام *" class="f" style="padding:6px 8px;font-size:12px"><input id="bp_'+adKey+'" type="tel" dir="ltr" placeholder="آپ کا واٹس ایپ نمبر *" class="f" style="padding:6px 8px;font-size:12px"><input id="bm_'+adKey+'" placeholder="آفر / پیغام (اختیاری)" class="f" style="padding:6px 8px;font-size:12px"><button type="button" class="bt ba" style="width:100%;margin-top:6px;padding:7px" onclick="window._ahSendBuyerReq('+adKey+')">📤 خریدار ریکویسٹ بھیجیں (دونوں واٹس ایپ)</button></div></div>'+mediaLogHtml+vidsHtml+'</div>';
+}
+
+function rOutsideSale(){
+  if(!$('outsideSaleList'))return;
+  var list=C.props.filter(function(ad){
+    if(OUTSIDE_CATS.indexOf(ad.folder)<0)return false;
+    if(outCat!=='all' && ad.folder!==outCat)return false;
+    return true;
+  }).slice().sort(function(a,b){return (b.solved?1:0)-(a.solved?1:0);});
+  if(!list.length){$('outsideSaleList').innerHTML='<div class="fee-box" style="text-align:center">اس سیل فولڈر میں ابھی کوئی چیز موجود نہیں۔</div>';return;}
+  $('outsideSaleList').innerHTML=list.map(function(ad,idx){return buildAdCardHtml(ad,idx);}).join('');
+}
+
+document.querySelectorAll('.outside-cat-btn').forEach(function(btn){
+  btn.onclick=function(){
+    outCat=this.getAttribute('data-outcat')||'all';
+    document.querySelectorAll('.outside-cat-btn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-outcat')===outCat);});
+    rOutsideSale();
+  };
+});
+
+$('jumpOutsideSaleBtn').onclick=function(){
+  st.m='re';
+  md();
+  if($('adBox').classList.contains('h'))$('adBox').classList.remove('h');
+  if($('adCat')){$('adCat').value='electronics';$('adCat').onchange();}
+  $('adBox').scrollIntoView({behavior:'smooth'});
+};
+
 function rProps(){
   var list=C.props.filter(function(ad){
     if(st.folder!=='all' && ad.folder!==st.folder)return false;
@@ -610,26 +688,9 @@ function rProps(){
     return hay.indexOf(st.propQuery)>-1;
   });
   list=list.slice().sort(function(a,b){return (b.solved?1:0)-(a.solved?1:0);});
-  if(!list.length){$('propList').innerHTML='<div class="fee-box" style="text-align:center">اس فولڈر یا سرچ کے مطابق کوئی اشتہار / چیز نہیں ملی۔</div>';return;}
-  $('propList').innerHTML=list.map(function(ad,idx){
-    var adKey=(ad.id||idx);
-    var isSolved=!!ad.solved;
-    var rawImgs=Array.isArray(ad.imgs)?ad.imgs:(ad.img?[{src:ad.img,name:'photo',uploadedAt:ad.stamp||''}]:[]);
-    var imgs=rawImgs.map(function(it){return typeof it==='string'?{src:it,name:'photo',uploadedAt:ad.stamp||''}:it;});
-    var vids=Array.isArray(ad.videos)?ad.videos.map(function(v){return typeof v==='string'?{src:v,name:'video',uploadedAt:ad.stamp||''}:v;}):[];
-    var vidLinks=Array.isArray(ad.vidLinks)?ad.vidLinks.map(function(l){return typeof l==='string'?{url:l,uploadedAt:ad.stamp||''}:l;}):[];
-    var cpNum=cleanPhone(ad.wa||C.adminWa);
-    var contactText="السلام علیکم! آپ کے اشتہار / چیز ("+ad.title+") خریدنے / رابطہ کرنے کے لیے پیغام ہے۔";
-    var thumbsHtml=imgs.length>1?'<div class="pc-thumbs">'+imgs.map(function(it){return '<img class="pc-thumb" src="'+it.src+'" alt="" title="'+(it.uploadedAt||'')+'">';}).join('')+'</div>':'';
-    var imgLogHtml=imgs.length?'<div><b>تصاویر ('+imgs.length+'):</b> '+imgs.map(function(it,i){return '#'+(i+1)+' ('+(it.name||'img')+' — '+(it.uploadedAt||ad.stamp||'')+')';}).join(' | ')+'</div>':'';
-    var vidLogHtml=(vids.length||vidLinks.length)?'<div><b>ویڈیوز ('+(vids.length+vidLinks.length)+'):</b> '+vids.map(function(v,i){return 'Video#'+(i+1)+' ('+(v.name||'vid')+' — '+(v.uploadedAt||ad.stamp||'')+')';}).concat(vidLinks.map(function(l,i){return 'Link#'+(i+1)+' ('+(l.uploadedAt||ad.stamp||'')+')';})).join(' | ')+'</div>':'';
-    var mediaLogHtml=(imgLogHtml||vidLogHtml)?'<div class="pc-media-log">'+imgLogHtml+vidLogHtml+'</div>':'';
-    var vidsHtml='';
-    if(vids.length || vidLinks.length){
-      vidsHtml='<div class="pc-vids">'+vids.map(function(v){return '<video src="'+v.src+'" controls playsinline preload="metadata"></video>';}).join('')+vidLinks.map(function(l){return '<a href="'+l.url+'" target="_blank" rel="noopener" style="font-size:11px;color:var(--a2);word-break:break-all">🎬 ویڈیو لنک ('+(l.uploadedAt||'')+'): '+l.url+'</a>';}).join('')+'</div>';
-    }
-    return '<div class="pc'+(isSolved?' solved':'')+'"><div style="padding:8px 11px;background:var(--inp);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><span class="badge '+(isSolved?'b-solved':'b-ok')+'">'+(isSolved?'✅ SOLVED':'🟢 ACTIVE')+'</span> '+(isSolved&&ad.solvedAt?'<span style="font-size:10px;color:#6ee7b7">'+ad.solvedAt+'</span>':'')+'</div><div style="display:flex;gap:5px"><button type="button" class="bt '+(isSolved?'bd':'bg')+'" onclick="window._ahToggleSolveAd('+adKey+')">'+(isSolved?'↩️ Unsolve':'✅ Solve')+'</button><button type="button" class="bt b-red" onclick="window._ahDeleteAd('+adKey+')">🗑️ Delete</button></div></div>'+(imgs[0]?'<img class="pc-hero" src="'+imgs[0].src+'" alt="">':'')+thumbsHtml+'<div style="padding:11px"><span class="badge b-ok">'+(ad.tag||'ایڈ')+'</span><b style="font-size:14px;display:block;margin-top:4px">'+ad.title+'</b><div style="font-size:12px;color:#4ade80;font-weight:700">'+ad.price+'</div>'+(ad.stamp?'<div class="ad-stamp">🕒 ایڈ اپلوڈ: '+ad.stamp+'</div>':'')+'<p style="font-size:12px;color:var(--mu);margin:5px 0;white-space:pre-line">'+ad.desc+'</p>'+(ad.wa?'<div style="font-size:11px;color:var(--mu);margin-bottom:6px">📲 ایڈ لگانے والے کا واٹس ایپ: <span dir="ltr">'+ad.wa+'</span></div>':'')+'<a href="https://wa.me/'+cpNum+'?text='+encodeURIComponent(contactText)+'" target="_blank" rel="noopener" class="bt bg" style="display:block;text-align:center;padding:8px">💬 سیدھا ایڈ لگانے والے کے واٹس ایپ پر رابطہ کریں</a><div class="buyer-box"><b style="font-size:11px;color:var(--a2)">🛒 خریدنے کی ریکویسٹ بھیجیں (کوئی فیس نہیں — ایڈ والا + ایڈمن واٹس ایپ پر جائے گی):</b><input id="bn_'+adKey+'" placeholder="آپ کا نام *" class="f" style="padding:6px 8px;font-size:12px"><input id="bp_'+adKey+'" type="tel" dir="ltr" placeholder="آپ کا واٹس ایپ نمبر *" class="f" style="padding:6px 8px;font-size:12px"><input id="bm_'+adKey+'" placeholder="آفر / پیغام (اختیاری)" class="f" style="padding:6px 8px;font-size:12px"><button type="button" class="bt ba" style="width:100%;margin-top:6px;padding:7px" onclick="window._ahSendBuyerReq('+adKey+')">📤 خریدار ریکویسٹ بھیجیں (دونوں واٹس ایپ)</button></div></div>'+mediaLogHtml+vidsHtml+'</div>';
-  }).join('');
+  if(!list.length){$('propList').innerHTML='<div class="fee-box" style="text-align:center">اس فولڈر یا سرچ کے مطابق کوئی اشتہار / چیز نہیں ملی۔</div>';rOutsideSale();return;}
+  $('propList').innerHTML=list.map(function(ad,idx){return buildAdCardHtml(ad,idx);}).join('');
+  rOutsideSale();
 }
 function syncQrImages(){var epEl=$('frontEpQrImg'),jcEl=$('frontJcQrImg');if(epEl){if(C.epQr){epEl.src=C.epQr;epEl.classList.remove('h');}else{epEl.removeAttribute('src');epEl.classList.add('h');}}if(jcEl){if(C.jcQr){jcEl.src=C.jcQr;jcEl.classList.remove('h');}else{jcEl.removeAttribute('src');jcEl.classList.add('h');}}}
 function md(){var s=st.m==='srv',r=st.m==='re',m=st.m==='mem';$('sS').classList.toggle('h',!s);$('rS').classList.toggle('h',!r);$('memS').classList.toggle('h',!m);$('mS').className='t'+(s?' on':'');$('mR').className='t'+(r?' on':'');$('mM').className='t'+(m?' on':'');up();}
